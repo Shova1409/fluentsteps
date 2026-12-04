@@ -1,0 +1,1214 @@
+
+/* =========================================
+   FluentSteps — Interactive Lesson Engine
+   Version 1.0
+   ========================================= */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const $ = id => document.getElementById(id);
+
+    const params = new URLSearchParams(window.location.search);
+    const lessonId = params.get("id") || "a1-unit01-vocabulary";
+
+    let lesson;
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let selectedAnswer = "";
+    let answerHistory = [];
+    let sentenceWords = [];
+    let mediaRecorder = null;
+    let recordingStream = null;
+    let recordingUrl = null;
+    let recordingSession = 0;
+
+    /* =====================================
+       UTILITIES
+       ===================================== */
+
+    function normalize(value) {
+        return String(value ?? "")
+            .toLowerCase()
+            .trim()
+            .replace(/[’‘]/g, "'")
+            .replace(/[.!?]+$/, "")
+            .replace(/\s+/g, " ");
+    }
+
+    function shuffle(items) {
+
+        const result = [...items];
+
+        for (let i = result.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [result[i], result[j]] =
+                [result[j], result[i]];
+
+        }
+
+        return result;
+
+    }
+
+    function createElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
+
+        return element;
+
+    }
+
+    function createButton(text, className, action) {
+
+        const button = createElement(
+            "button",
+            className,
+            text
+        );
+
+        button.type = "button";
+        button.addEventListener("click", action);
+
+        return button;
+
+    }
+
+    function showSection(sectionId) {
+
+        [
+            "loading",
+            "learning-material",
+            "quiz",
+            "results",
+            "error-message"
+        ].forEach(id => {
+
+            $(id).hidden = id !== sectionId;
+
+        });
+
+    }
+
+    function showError(message) {
+
+        $("error-description").textContent = message;
+        showSection("error-message");
+
+    }
+
+    function scrollToTop() {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+    /* =====================================
+       LESSON LOADING
+       ===================================== */
+
+    function loadLesson() {
+
+        const database = window.FluentStepsLessons;
+
+        if (!database || !database[lessonId]) {
+
+            showError(
+                "This lesson is not available yet."
+            );
+
+            return;
+
+        }
+
+        lesson = database[lessonId];
+
+        if (!Array.isArray(lesson.questions) ||
+            lesson.questions.length === 0) {
+
+            showError(
+                "This lesson does not contain any exercises."
+            );
+
+            return;
+
+        }
+
+        document.title =
+            `${lesson.title} | FluentSteps`;
+
+        $("lesson-title").textContent =
+            lesson.title;
+
+        $("lesson-description").textContent =
+            lesson.description || "";
+
+        $("lesson-label").textContent =
+            `${lesson.level} · ${lesson.unit} · ${lesson.skill}`;
+
+        $("back-link").href =
+            lesson.backLink || "a1-unit01.html";
+
+        $("return-to-unit").href =
+            lesson.backLink || "a1-unit01.html";
+
+        if (lesson.material) {
+
+            $("material-title").textContent =
+                lesson.materialTitle || "Learn";
+
+            // Only use trusted, developer-written lesson HTML.
+            $("material-content").innerHTML =
+                lesson.material;
+
+            showSection("learning-material");
+
+        } else {
+
+            startLesson();
+
+        }
+
+    }
+
+    /* =====================================
+       START LESSON
+       ===================================== */
+
+    function startLesson() {
+
+        stopRecording();
+
+        questions = lesson.shuffleQuestions
+            ? shuffle(lesson.questions)
+            : [...lesson.questions];
+
+        currentIndex = 0;
+        score = 0;
+        answered = false;
+        selectedAnswer = "";
+        answerHistory = [];
+
+        showSection("quiz");
+        renderQuestion();
+        scrollToTop();
+
+    }
+
+    /* =====================================
+       DISPLAY QUESTION
+       ===================================== */
+
+    function renderQuestion() {
+
+        stopRecording();
+
+        if (currentIndex >= questions.length) {
+
+            showResults();
+            return;
+
+        }
+
+        const question = questions[currentIndex];
+
+        answered = false;
+        selectedAnswer = "";
+        sentenceWords = [];
+
+        $("question-counter").textContent =
+            `Question ${currentIndex + 1} of ${questions.length}`;
+
+        $("score").textContent = `Score: ${score}`;
+
+        $("progress-bar").style.width =
+            `${currentIndex / questions.length * 100}%`;
+
+        $("question-text").textContent =
+            question.question || "";
+
+        $("exercise-instructions").textContent =
+            question.instructions || "";
+
+        $("question-media").replaceChildren();
+        $("question-content").replaceChildren();
+        $("answer-area").replaceChildren();
+
+        $("feedback").textContent = "";
+        $("feedback").className = "";
+
+        $("next-question").disabled = true;
+
+        $("next-question").textContent =
+            currentIndex === questions.length - 1
+                ? "See results →"
+                : "Next question →";
+
+        $("check-answer").hidden = true;
+        $("check-answer").disabled = false;
+        $("check-answer").textContent = "Check answer";
+
+        renderMedia(question);
+
+        if (question.passage) {
+
+            $("question-content").appendChild(
+                createElement(
+                    "div",
+                    "reading-passage",
+                    question.passage
+                )
+            );
+
+        }
+
+        switch (question.type) {
+
+            case "multiple-choice":
+            case "picture":
+            case "true-false":
+            case "listening":
+                renderMultipleChoice(question);
+                break;
+
+            case "fill-blank":
+            case "text-input":
+                renderTextInput(question);
+                break;
+
+            case "sentence-building":
+                renderSentenceBuilding(question);
+                break;
+
+            case "writing":
+                renderWriting(question);
+                break;
+
+            case "speaking":
+                renderSpeaking(question);
+                break;
+
+            default:
+
+                showError(
+                    "Unsupported exercise type: " +
+                    question.type
+                );
+
+        }
+
+    }
+
+    /* =====================================
+       IMAGES AND AUDIO
+       ===================================== */
+
+    function renderMedia(question) {
+
+        const media = $("question-media");
+
+        if (question.emoji) {
+
+            media.appendChild(
+                createElement(
+                    "div",
+                    "question-emoji",
+                    question.emoji
+                )
+            );
+
+        }
+
+        if (question.image) {
+
+            const image = document.createElement("img");
+
+            image.src = question.image;
+            image.alt =
+                question.imageAlt || "Exercise picture";
+
+            media.appendChild(image);
+
+        }
+
+        if (question.audioText) {
+
+            const audioButton = createButton(
+                "🔊 Listen",
+                "audio-button",
+                () => speak(question.audioText)
+            );
+
+            media.appendChild(audioButton);
+
+        }
+
+        if (question.audioFile) {
+
+            const audio = document.createElement("audio");
+
+            audio.src = question.audioFile;
+            audio.controls = true;
+
+            media.appendChild(audio);
+
+        }
+
+    }
+
+    function speak(text) {
+
+        if (!("speechSynthesis" in window)) {
+
+            showFeedback(
+                "Audio pronunciation is not supported by this browser.",
+                "info"
+            );
+
+            return;
+
+        }
+
+        window.speechSynthesis.cancel();
+
+        const speech =
+            new SpeechSynthesisUtterance(text);
+
+        speech.lang = "en-GB";
+        speech.rate = 0.85;
+
+        window.speechSynthesis.speak(speech);
+
+    }
+
+    /* =====================================
+       MULTIPLE CHOICE
+       ===================================== */
+
+    function renderMultipleChoice(question) {
+
+        const options = question.type === "true-false"
+            ? ["True", "False"]
+            : shuffle(question.options || []);
+
+        options.forEach(option => {
+
+            const button = createButton(
+                option,
+                "answer-option",
+                () => {
+
+                    if (answered) return;
+
+                    selectedAnswer = option;
+
+                    checkAnswer();
+
+                }
+            );
+
+            $("answer-area").appendChild(button);
+
+        });
+
+    }
+
+    /* =====================================
+       TEXT INPUT
+       ===================================== */
+
+    function renderTextInput(question) {
+
+        const input = document.createElement("input");
+
+        input.type = "text";
+        input.className = "text-answer";
+        input.placeholder = "Type your answer here...";
+        input.autocomplete = "off";
+        input.spellcheck = false;
+
+        input.setAttribute(
+            "aria-label",
+            "Your answer"
+        );
+
+        input.addEventListener("input", () => {
+
+            selectedAnswer = input.value;
+
+            $("check-answer").disabled =
+                !selectedAnswer.trim();
+
+        });
+
+        input.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" &&
+                selectedAnswer.trim() &&
+                !answered) {
+
+                checkAnswer();
+
+            }
+
+        });
+
+        $("answer-area").appendChild(input);
+
+        $("check-answer").hidden = false;
+        $("check-answer").disabled = true;
+
+    }
+
+    /* =====================================
+       SENTENCE BUILDING
+       ===================================== */
+
+    function renderSentenceBuilding(question) {
+
+        const sentenceArea =
+            createElement("div", "sentence-area");
+
+        const wordBank =
+            createElement("div", "word-bank");
+
+        const words = shuffle(question.words || []);
+
+        words.forEach((word, index) => {
+
+            const button = createButton(
+                word,
+                "word-button",
+                () => {
+
+                    if (answered) return;
+
+                    sentenceWords.push({
+                        word,
+                        index,
+                        button
+                    });
+
+                    button.disabled = true;
+
+                    updateSentence();
+
+                }
+            );
+
+            wordBank.appendChild(button);
+
+        });
+
+        function updateSentence() {
+
+            sentenceArea.replaceChildren();
+
+            sentenceWords.forEach((item, index) => {
+
+                const button = createButton(
+                    item.word,
+                    "word-button",
+                    () => {
+
+                        if (answered) return;
+
+                        item.button.disabled = false;
+
+                        sentenceWords.splice(index, 1);
+
+                        updateSentence();
+
+                    }
+                );
+
+                sentenceArea.appendChild(button);
+
+            });
+
+            selectedAnswer = sentenceWords
+                .map(item => item.word)
+                .join(" ");
+
+            $("check-answer").disabled =
+                sentenceWords.length === 0;
+
+        }
+
+        const resetButton = createButton(
+            "Clear sentence",
+            "secondary-button",
+            () => {
+
+                if (answered) return;
+
+                sentenceWords.forEach(item => {
+
+                    item.button.disabled = false;
+
+                });
+
+                sentenceWords = [];
+
+                updateSentence();
+
+            }
+        );
+
+        $("answer-area").append(
+            sentenceArea,
+            wordBank,
+            resetButton
+        );
+
+        $("check-answer").hidden = false;
+        $("check-answer").disabled = true;
+
+    }
+
+    /* =====================================
+       WRITING
+       ===================================== */
+
+    function renderWriting(question) {
+
+        const textarea = document.createElement("textarea");
+
+        textarea.placeholder =
+            "Write your answer here...";
+
+        textarea.setAttribute(
+            "aria-label",
+            "Your written answer"
+        );
+
+        const wordCounter =
+            createElement("p", "", "Words: 0");
+
+        textarea.addEventListener("input", () => {
+
+            selectedAnswer = textarea.value;
+
+            const wordCount = textarea.value
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean)
+                .length;
+
+            wordCounter.textContent =
+                `Words: ${wordCount}`;
+
+            $("check-answer").disabled =
+                wordCount < (question.minWords || 1);
+
+        });
+
+        $("answer-area").append(
+            textarea,
+            wordCounter
+        );
+
+        $("check-answer").hidden = false;
+        $("check-answer").disabled = true;
+        $("check-answer").textContent =
+            "Compare with model answer";
+
+    }
+
+    /* =====================================
+       SPEAKING
+       ===================================== */
+
+    function renderSpeaking(question) {
+
+        const instruction = createElement(
+            "p",
+            "",
+            "Say your answer aloud. You can record yourself or practise without recording."
+        );
+
+        const recordButton = createButton(
+            "🎙 Start recording",
+            "record-button",
+            () => toggleRecording(recordButton)
+        );
+
+        $("answer-area").append(
+            instruction,
+            recordButton
+        );
+
+        $("check-answer").hidden = false;
+        $("check-answer").textContent =
+            "I have finished speaking";
+
+    }
+
+    async function toggleRecording(button) {
+
+        if (mediaRecorder &&
+            mediaRecorder.state === "recording") {
+
+            mediaRecorder.stop();
+            button.textContent = "🎙 Record again";
+            button.classList.remove("recording");
+
+            return;
+
+        }
+
+        if (!navigator.mediaDevices?.getUserMedia ||
+            !window.MediaRecorder) {
+
+            showFeedback(
+                "Voice recording is unavailable. You can still practise speaking aloud.",
+                "info"
+            );
+
+            return;
+
+        }
+
+        const session = ++recordingSession;
+
+        button.disabled = true;
+
+        try {
+
+            const stream =
+                await navigator.mediaDevices.getUserMedia({
+                    audio: true
+                });
+
+            if (session !== recordingSession || answered) {
+
+                stream.getTracks().forEach(track => track.stop());
+                return;
+
+            }
+
+            recordingStream = stream;
+
+            const recorder =
+                new MediaRecorder(stream);
+
+            mediaRecorder = recorder;
+
+            const chunks = [];
+
+            recorder.ondataavailable = event => {
+
+                if (event.data.size > 0) {
+                    chunks.push(event.data);
+                }
+
+            };
+
+            recorder.onstop = () => {
+
+                stream.getTracks().forEach(
+                    track => track.stop()
+                );
+
+                if (session !== recordingSession) return;
+
+                const blob = new Blob(chunks, {
+                    type: recorder.mimeType
+                });
+
+                if (recordingUrl) {
+                    URL.revokeObjectURL(recordingUrl);
+                }
+
+                recordingUrl = URL.createObjectURL(blob);
+
+                const oldAudio =
+                    $("answer-area").querySelector("audio");
+
+                if (oldAudio) oldAudio.remove();
+
+                const audio =
+                    document.createElement("audio");
+
+                audio.controls = true;
+                audio.src = recordingUrl;
+
+                $("answer-area").appendChild(audio);
+
+            };
+
+            recorder.start();
+
+            button.textContent = "⏹ Stop recording";
+            button.classList.add("recording");
+
+        } catch (error) {
+
+            if (session === recordingSession) {
+
+                stopRecording();
+
+                showFeedback(
+                    "Recording could not start. Check your microphone permissions.",
+                    "info"
+                );
+
+            }
+
+        } finally {
+
+            if (button.isConnected && !answered) {
+                button.disabled = false;
+            }
+
+        }
+
+    }
+
+    function stopRecording() {
+
+        recordingSession++;
+
+        if (mediaRecorder &&
+            mediaRecorder.state !== "inactive") {
+
+            mediaRecorder.stop();
+
+        }
+
+        if (recordingStream) {
+
+            recordingStream.getTracks().forEach(
+                track => track.stop()
+            );
+
+        }
+
+        if (recordingUrl) {
+
+            URL.revokeObjectURL(recordingUrl);
+            recordingUrl = null;
+
+        }
+
+        mediaRecorder = null;
+        recordingStream = null;
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+    }
+
+    /* =====================================
+       ANSWER CHECKING
+       ===================================== */
+
+    function checkAnswer() {
+
+        if (answered) return;
+
+        const question = questions[currentIndex];
+
+        const openEnded =
+            question.type === "writing" ||
+            question.type === "speaking";
+
+        if (!openEnded && !selectedAnswer.trim()) return;
+
+        if (question.type === "writing" &&
+            selectedAnswer.trim().split(/\s+/)
+                .filter(Boolean).length <
+                (question.minWords || 1)) return;
+
+        if (question.type === "speaking") {
+
+            if (mediaRecorder &&
+                mediaRecorder.state === "recording") {
+
+                mediaRecorder.stop();
+
+            }
+
+            selectedAnswer = "Speaking practice completed";
+
+        }
+
+        answered = true;
+
+        const acceptedAnswers =
+            Array.isArray(question.answer)
+                ? question.answer
+                : [question.answer];
+
+        const correct = !openEnded &&
+            acceptedAnswers.some(answer =>
+                normalize(answer) ===
+                normalize(selectedAnswer)
+            );
+
+        const expectedAnswer = openEnded
+            ? question.modelAnswer || "Self-assessment"
+            : acceptedAnswers.join(" / ");
+
+        if (correct) {
+            score++;
+        }
+
+        answerHistory.push({
+
+            question: question.question,
+            userAnswer: selectedAnswer,
+            correctAnswer: expectedAnswer,
+            correct,
+            openEnded,
+            explanation: question.explanation || ""
+
+        });
+
+        if (openEnded) {
+
+            showFeedback(
+                "Model answer: " + expectedAnswer +
+                (question.explanation
+                    ? " — " + question.explanation
+                    : ""),
+                "info"
+            );
+
+        } else if (correct) {
+
+            showFeedback(
+                "✓ Correct! " +
+                (question.explanation || ""),
+                "correct"
+            );
+
+        } else {
+
+            showFeedback(
+                "Not quite. Correct answer: " +
+                expectedAnswer + ". " +
+                (question.explanation || ""),
+                "incorrect"
+            );
+
+        }
+
+        $("answer-area")
+            .querySelectorAll("button")
+            .forEach(button => {
+
+                button.disabled = true;
+
+                if (button.classList.contains(
+                    "answer-option"
+                )) {
+
+                    const isCorrect = acceptedAnswers.some(
+                        answer =>
+                            normalize(answer) ===
+                            normalize(button.textContent)
+                    );
+
+                    if (isCorrect) {
+
+                        button.classList.add("correct");
+
+                    } else if (
+                        normalize(button.textContent) ===
+                        normalize(selectedAnswer)
+                    ) {
+
+                        button.classList.add("incorrect");
+
+                    }
+
+                }
+
+            });
+
+        $("answer-area")
+            .querySelectorAll("input, textarea")
+            .forEach(input => input.disabled = true);
+
+        $("score").textContent = `Score: ${score}`;
+
+        $("progress-bar").style.width =
+            `${(currentIndex + 1) / questions.length * 100}%`;
+
+        $("check-answer").disabled = true;
+        $("next-question").disabled = false;
+
+    }
+
+    function showFeedback(message, type) {
+
+        $("feedback").textContent = message;
+        $("feedback").className = type;
+
+    }
+
+    /* =====================================
+       RESULTS
+       ===================================== */
+
+    function showResults() {
+
+        stopRecording();
+
+        const gradedQuestions =
+            answerHistory.filter(
+                item => !item.openEnded
+            ).length;
+
+        const practiceQuestions =
+            answerHistory.filter(
+                item => item.openEnded
+            ).length;
+
+        const percentage = gradedQuestions > 0
+            ? Math.round(score / gradedQuestions * 100)
+            : null;
+
+        let message;
+
+        if (percentage === null) {
+
+            message = "Well done! You completed your practice.";
+
+        } else if (percentage === 100) {
+
+            message = "Excellent! Perfect score!";
+
+        } else if (percentage >= 80) {
+
+            message = "Great work! Keep it up!";
+
+        } else if (percentage >= 60) {
+
+            message = "Good progress! Review your mistakes.";
+
+        } else {
+
+            message = "Keep practising. Every step counts!";
+
+        }
+
+        $("result-message").textContent = message;
+
+        $("final-score").textContent =
+            gradedQuestions > 0
+                ? `${score} / ${gradedQuestions}`
+                : "✓";
+
+        $("result-percentage").textContent =
+            percentage === null
+                ? `${practiceQuestions} practice tasks completed`
+                : `${percentage}%` +
+                    (practiceQuestions > 0
+                        ? ` · ${practiceQuestions} practice tasks completed`
+                        : "");
+
+        renderReview();
+
+        saveProgress(percentage, gradedQuestions);
+
+        showSection("results");
+
+        scrollToTop();
+
+    }
+
+    /* =====================================
+       ANSWER REVIEW
+       ===================================== */
+
+    function renderReview() {
+
+        const review = $("answer-review");
+
+        review.replaceChildren();
+
+        review.appendChild(
+            createElement("h3", "", "Answer review")
+        );
+
+        answerHistory.forEach((item, index) => {
+
+            const status = item.openEnded
+                ? ""
+                : item.correct
+                    ? "correct"
+                    : "incorrect";
+
+            const card = createElement(
+                "div",
+                `review-item ${status}`
+            );
+
+            const title = createElement(
+                "strong",
+                "",
+                `${index + 1}. ${item.question || "Exercise"}`
+            );
+
+            const userAnswer = createElement(
+                "p",
+                "",
+                `Your answer: ${item.userAnswer || "—"}`
+            );
+
+            const correctAnswer = createElement(
+                "p",
+                "",
+                `${item.openEnded ? "Model answer" : "Correct answer"}: ${item.correctAnswer}`
+            );
+
+            card.append(
+                title,
+                userAnswer,
+                correctAnswer
+            );
+
+            if (item.explanation) {
+
+                card.appendChild(
+                    createElement(
+                        "p",
+                        "",
+                        item.explanation
+                    )
+                );
+
+            }
+
+            review.appendChild(card);
+
+        });
+
+    }
+
+    /* =====================================
+       SAVE STUDENT PROGRESS
+       ===================================== */
+
+    function saveProgress(percentage, total) {
+
+        try {
+
+            const storageKey = "fluentsteps-progress";
+
+            const stored =
+                JSON.parse(
+                    localStorage.getItem(storageKey) || "{}"
+                );
+
+            const progress =
+                stored && typeof stored === "object"
+                    ? stored
+                    : {};
+
+            const previous = progress[lessonId] || {};
+
+            progress[lessonId] = {
+
+                title: lesson.title,
+                completed: true,
+                score,
+                total,
+                percentage,
+
+                bestPercentage:
+                    percentage === null
+                        ? previous.bestPercentage ?? null
+                        : Math.max(
+                            previous.bestPercentage || 0,
+                            percentage
+                        ),
+
+                attempts:
+                    (previous.attempts || 0) + 1,
+
+                lastCompleted:
+                    new Date().toISOString()
+
+            };
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(progress)
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Progress could not be saved.",
+                error
+            );
+
+            $("result-message").textContent +=
+                " Progress could not be saved on this device.";
+
+        }
+
+    }
+
+    /* =====================================
+       EVENT LISTENERS
+       ===================================== */
+
+    $("start-practice").addEventListener(
+        "click",
+        startLesson
+    );
+
+    $("check-answer").addEventListener(
+        "click",
+        checkAnswer
+    );
+
+    $("next-question").addEventListener(
+        "click",
+        () => {
+
+            if (!answered) return;
+
+            currentIndex++;
+
+            renderQuestion();
+
+        }
+    );
+
+    $("restart-lesson").addEventListener(
+        "click",
+        startLesson
+    );
+
+    window.addEventListener(
+        "pagehide",
+        stopRecording
+    );
+
+    /* INITIALISE APPLICATION */
+
+    loadLesson();
+
+});
