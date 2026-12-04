@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Lesson | FluentSteps</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="navigation">
+
+        <a class="logo" href="index.html">
+            👣 FluentSteps
+        </a>
+
+        <a class="back-link" id="back-link" href="a1-unit01.html">
+            ← Back to Unit
+        </a>
+
+    </div>
+
+</header>
+
+<main class="lesson-container">
+
+    <section class="lesson-header">
+
+        <div class="lesson-label" id="lesson-label">
+            A1 · UNIT 01
+        </div>
+
+        <h1 id="lesson-title">
+            Interactive Lesson
+        </h1>
+
+        <p id="lesson-description">
+            Learn and practise English.
+        </p>
+
+    </section>
+
+    <!-- Learning material -->
+
+    <section id="learning-material" class="lesson-card" hidden>
+
+        <h2 id="material-title">
+            Learn
+        </h2>
+
+        <div id="material-content"></div>
+
+        <button id="start-practice" class="primary-button">
+            Start practice →
+        </button>
+
+    </section>
+
+    <!-- Interactive exercises -->
+
+    <section id="quiz" class="lesson-card" hidden>
+
+        <div class="quiz-information">
+
+            <span id="question-counter">
+                Question 1 of 10
+            </span>
+
+            <span id="score">
+                Score: 0
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div id="progress-bar" class="progress-bar"></div>
+
+        </div>
+
+        <div id="exercise-instructions"></div>
+
+        <div id="question-media"></div>
+
+        <h2 id="question-text"></h2>
+
+        <div id="question-content"></div>
+
+        <div id="answer-area"></div>
+
+        <div id="feedback" aria-live="polite"></div>
+
+        <div class="quiz-actions">
+
+            <button id="check-answer" class="primary-button" hidden>
+                Check answer
+            </button>
+
+            <button id="next-question" class="primary-button" disabled>
+                Next question →
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Lesson results -->
+
+    <section id="results" class="lesson-card results-card" hidden>
+
+        <div class="result-icon">
+            🏆
+        </div>
+
+        <h2>Lesson completed!</h2>
+
+        <p id="result-message"></p>
+
+        <div id="final-score" class="final-score"></div>
+
+        <div id="result-percentage"></div>
+
+        <div id="answer-review"></div>
+
+        <div class="result-actions">
+
+            <button id="restart-lesson" class="primary-button">
+                Try again
+            </button>
+
+            <a id="return-to-unit"
+               class="secondary-button"
+               href="a1-unit01.html">
+
+                Return to Unit
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Loading message -->
+
+    <section id="loading" class="lesson-card">
+
+        <h2>Preparing your lesson...</h2>
+
+        <p>The interactive lesson will appear here.</p>
+
+    </section>
+
+    <!-- Error message -->
+
+    <section id="error-message" class="lesson-card" hidden>
+
+        <h2>Lesson unavailable</h2>
+
+        <p id="error-description">
+            This lesson could not be loaded.
+        </p>
+
+        <a href="a1.html" class="secondary-button">
+            Return to A1 dashboard
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+
+    © 2026 FluentSteps | Small steps. Big progress.
+
+</footer>
+
+<script src="lessons.js" defer></script>
+<script src="engine.js" defer></script>
+
+</body>
+</html>
