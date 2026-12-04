@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 Vocabulary | FluentSteps</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    margin: 0;
+}
+
+header {
+    background: #4f46e5;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.back {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.lesson {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: 0 5px 25px #0000000d;
+    text-align: center;
+}
+
+.subtitle {
+    color: #64748b;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 10px;
+}
+
+.progress {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #4f46e5;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.picture {
+    font-size: 110px;
+    background: #f1f5f9;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.answer {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 10px;
+    color: #1e293b;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: #4f46e5;
+    background: #eef2ff;
+}
+
+.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.incorrect {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.feedback {
+    min-height: 30px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.primary {
+    width: 100%;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.audio {
+    background: #eef2ff;
+    color: #4f46e5;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-top: 10px;
+}
+
+.result-score {
+    font-size: 55px;
+    color: #4f46e5;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .lesson {
+        padding: 18px;
+    }
+
+    .picture {
+        font-size: 85px;
+    }
+
+    .answer {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>👣 FluentSteps</header>
+
+<div class="container">
+
+<a class="back" href="index.html">← Back to homepage</a>
+
+<div class="lesson">
+
+<h2>A1 Vocabulary</h2>
+<p class="subtitle">Lesson 1 — Home & Furniture</p>
+
+<div id="quiz">
+
+    <div class="progress-info">
+        <span id="question-number"></span>
+        <span id="score">Score: 0</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <h2>What is this?</h2>
+
+    <div class="picture" id="picture"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"
+         aria-live="polite"></div>
+
+    <button class="audio" id="audio"
+            onclick="speak()" hidden>
+        🔊 Listen to pronunciation
+    </button>
+
+    <button class="primary" id="next"
+            onclick="nextQuestion()" disabled>
+        Next question →
+    </button>
+
+</div>
+
+<div id="results" hidden>
+
+    <div style="font-size:80px">🏆</div>
+
+    <h2>Lesson completed!</h2>
+
+    <div class="result-score" id="final-score"></div>
+
+    <p id="result-message"></p>
+
+    <button class="primary" onclick="restart()">
+        Try again
+    </button>
+
+    <p>
+        <a class="back" href="index.html">
+            Return to homepage
+        </a>
+    </p>
+
+</div>
+
+</div>
+</div>
+
+<footer>
+    © 2026 FluentSteps | Small steps. Big progress.
+</footer>
+
+<script>
+
+const questions = [
+    {
+        picture: "🪑",
+        answer: "Chair",
+        options: ["Table", "Chair", "Bed", "Door"]
+    },
+    {
+        picture: "🛏️",
+        answer: "Bed",
+        options: ["Sofa", "Desk", "Bed", "Chair"]
+    },
+    {
+        picture: "🚪",
+        answer: "Door",
+        options: ["Door", "Window", "Mirror", "Table"]
+    },
+    {
+        picture: "🛋️",
+        answer: "Sofa",
+        options: ["Bed", "Chair", "Desk", "Sofa"]
+    },
+    {
+        picture: "🪟",
+        answer: "Window",
+        options: ["Mirror", "Window", "Door", "Clock"]
+    },
+    {
+        picture: "🪞",
+        answer: "Mirror",
+        options: ["Mirror", "Picture", "Window", "Lamp"]
+    },
+    {
+        picture: "🕰️",
+        answer: "Clock",
+        options: ["Lamp", "Radio", "Clock", "Mirror"]
+    },
+    {
+        picture: "📺",
+        answer: "Television",
+        options: ["Computer", "Radio", "Phone", "Television"]
+    },
+    {
+        picture: "🚿",
+        answer: "Shower",
+        options: ["Shower", "Toilet", "Kitchen", "Bed"]
+    },
+    {
+        picture: "🚽",
+        answer: "Toilet",
+        options: ["Chair", "Toilet", "Shower", "Sofa"]
+    }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("question-number").textContent =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("score").textContent =
+        "Score: " + score;
+
+    document.getElementById("progress").style.width =
+        (current / questions.length * 100) + "%";
+
+    document.getElementById("picture").textContent = q.picture;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("audio").hidden = true;
+
+    document.getElementById("next").disabled = true;
+
+    document.getElementById("next").textContent =
+        current === questions.length - 1
+        ? "See results"
+        : "Next question →";
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(button, option);
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(button, option) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correctAnswer = questions[current].answer;
+
+    const feedback = document.getElementById("feedback");
+
+    document.querySelectorAll(".answer").forEach(btn => {
+
+        btn.disabled = true;
+
+        if (btn.textContent === correctAnswer) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    if (option === correctAnswer) {
+
+        score++;
+
+        feedback.textContent = "✓ Excellent! Correct answer.";
+
+        feedback.style.color = "#16a34a";
+
+    } else {
+
+        button.classList.add("incorrect");
+
+        feedback.textContent =
+            "The correct answer is: " + correctAnswer;
+
+        feedback.style.color = "#dc2626";
+
+    }
+
+    document.getElementById("score").textContent =
+        "Score: " + score;
+
+    document.getElementById("progress").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("audio").hidden = false;
+
+    document.getElementById("next").disabled = false;
+
+}
+
+function speak() {
+
+    if (!answered) return;
+
+    if (!("speechSynthesis" in window)) {
+        alert("Audio pronunciation is not supported by this browser.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        questions[current].answer
+    );
+
+    speech.lang = "en-GB";
+    speech.rate = 0.8;
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResults();
+
+    }
+
+}
+
+function showResults() {
+
+    document.getElementById("quiz").hidden = true;
+
+    document.getElementById("results").hidden = false;
+
+    document.getElementById("final-score").textContent =
+        score + " / " + questions.length;
+
+    const percentage = score / questions.length * 100;
+
+    let message;
+
+    if (percentage === 100) {
+        message = "Amazing! You got every answer correct!";
+    } else if (percentage >= 70) {
+        message = "Great job! Keep practising.";
+    } else {
+        message = "Good effort! Try again to improve your score.";
+    }
+
+    document.getElementById("result-message").textContent =
+        percentage + "% — " + message;
+
+}
+
+function restart() {
+
+    current = 0;
+    score = 0;
+
+    document.getElementById("quiz").hidden = false;
+
+    document.getElementById("results").hidden = true;
+
+    loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
