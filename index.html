@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FluentSteps – Learn English</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+header {
+    background: white;
+    padding: 22px;
+    text-align: center;
+    color: #4f46e5;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.start-button {
+    display: inline-block;
+    background: white;
+    color: #4f46e5;
+    padding: 15px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 30px 15px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px #00000008;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.level {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.a1 { color: #15803d; }
+.a2 { color: #2563eb; }
+.b1 { color: #b45309; }
+.b2 { color: #7e22ce; }
+
+.emoji {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+
+<header>👣 FluentSteps</header>
+
+<div class="hero">
+    <h1>Small steps. Big progress.</h1>
+    <p>Learn English with fun, interactive daily exercises.</p>
+    <a class="start-button" href="#levels">Start Learning</a>
+</div>
+
+<section id="levels">
+    <h2>Choose your English level</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="level a1">A1</div>
+            <h3>Beginner</h3>
+        </div>
+
+        <div class="card">
+            <div class="level a2">A2</div>
+            <h3>Elementary</h3>
+        </div>
+
+        <div class="card">
+            <div class="level b1">B1</div>
+            <h3>Intermediate</h3>
+        </div>
+
+        <div class="card">
+            <div class="level b2">B2</div>
+            <h3>Upper Intermediate</h3>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Practice your skills</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="emoji">📚</div>
+            <h3>Vocabulary</h3>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💬</div>
+            <h3>Speaking</h3>
+        </div>
+
+        <div class="card">
+            <div class="emoji">✏️</div>
+            <h3>Grammar</h3>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎧</div>
+            <h3>Listening</h3>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 FluentSteps | Small steps. Big progress.
+</footer>
+
+</body>
+</html>
