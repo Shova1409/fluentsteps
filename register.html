@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | FluentSteps</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            font-size: 48px;
+        }
+
+        .brand h1 {
+            color: #4f46e5;
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .brand p {
+            color: #64748b;
+        }
+
+        .register-card {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(79, 70, 229, 0.12);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #4f46e5;
+            border-color: transparent;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 15px;
+            border: none;
+            background: transparent;
+            color: #4f46e5;
+            cursor: pointer;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background: #4338ca;
+        }
+
+        .register-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .login-link,
+        .back-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="brand">
+            <div class="logo">🎓</div>
+            <h1>FluentSteps</h1>
+            <p>Small steps. Big progress.</p>
+        </div>
+
+        <div class="register-card">
+
+            <h2>Create your account</h2>
+
+            <p class="subtitle">
+                Start your English learning journey.
+            </p>
+
+            <div id="message"
+                 class="message"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <form id="register-form">
+
+                <div class="field">
+
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        minlength="3"
+                        maxlength="30"
+                        required
+                    >
+
+                    <div class="hint">
+                        Use 3–30 letters, numbers or underscores.
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            maxlength="72"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="toggle-password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <div class="hint">
+                        Use at least 8 characters.
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="confirm-password">
+                        Confirm password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        placeholder="Repeat your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="registration-code">
+                        Teacher registration code
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registration-code"
+                        placeholder="Enter your teacher's code"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div class="hint">
+                        Ask your teacher for a registration code.
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="register-button"
+                    id="register-button"
+                >
+                    Create account
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                Already registered?
+                <a href="login.html">Log in</a>
+            </div>
+
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">← Back to homepage</a>
+        </div>
+
+        <footer>
+            FluentSteps © 2026
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+
+    <script>
+        const form =
+            document.getElementById("register-form");
+
+        const message =
+            document.getElementById("message");
+
+        const registerButton =
+            document.getElementById("register-button");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const confirmPasswordInput =
+            document.getElementById("confirm-password");
+
+        const togglePassword =
+            document.getElementById("toggle-password");
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = "message " + type;
+        }
+
+        togglePassword.addEventListener("click", () => {
+
+            const hidden =
+                passwordInput.type === "password";
+
+            passwordInput.type =
+                hidden ? "text" : "password";
+
+            confirmPasswordInput.type =
+                hidden ? "text" : "password";
+
+            togglePassword.textContent =
+                hidden ? "Hide" : "Show";
+        });
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            message.className = "message";
+
+            const username = document
+                .getElementById("username")
+                .value.trim().toLowerCase();
+
+            const password = passwordInput.value;
+
+            const confirmPassword =
+                confirmPasswordInput.value;
+
+            const registrationCode = document
+                .getElementById("registration-code")
+                .value.trim();
+
+            if (!/^[a-z0-9_]{3,30}$/.test(username)) {
+
+                showMessage(
+                    "Use 3–30 letters, numbers or underscores.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (
+                password.length < 8 ||
+                password.length > 72 ||
+                new TextEncoder().encode(password).length > 72
+            ) {
+
+                showMessage(
+                    "Use at least 8 characters and no more than 72 UTF-8 bytes.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "Passwords do not match.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (!registrationCode) {
+
+                showMessage(
+                    "Please enter your teacher's registration code.",
+                    "error"
+                );
+
+                return;
+            }
+
+            registerButton.disabled = true;
+
+            registerButton.textContent =
+                "Creating account...";
+
+            let registered = false;
+
+            try {
+
+                const { data, error } =
+                    await window.supabaseClient.functions.invoke(
+                        "register-student",
+                        {
+                            body: {
+                                username: username,
+                                password: password,
+                                registrationCode: registrationCode
+                            }
+                        }
+                    );
+
+                if (error) {
+
+                    let errorMessage =
+                        "Registration failed. Please try again.";
+
+                    if (error.context instanceof Response) {
+
+                        try {
+
+                            const response =
+                                await error.context.json();
+
+                            if (typeof response.message === "string") {
+                                errorMessage = response.message;
+                            }
+
+                        } catch (_) {
+                            // Use the default error message.
+                        }
+                    }
+
+                    throw new Error(errorMessage);
+                }
+
+                registered = true;
+
+                showMessage(
+                    "Account created successfully! Redirecting to login...",
+                    "success"
+                );
+
+                form.reset();
+
+                setTimeout(() => {
+
+                    window.location.replace("login.html");
+
+                }, 1800);
+
+            } catch (error) {
+
+                showMessage(
+                    error.message || "Registration failed.",
+                    "error"
+                );
+
+            } finally {
+
+                if (!registered) {
+
+                    registerButton.disabled = false;
+
+                    registerButton.textContent =
+                        "Create account";
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
