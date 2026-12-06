@@ -1315,3 +1315,627 @@ Object.assign(window.FluentStepsLessons, {
 
 });
 
+
+/* =========================================
+   UNIT 01 — READING
+   ========================================= */
+
+Object.assign(window.FluentStepsLessons, {
+
+    "a1-unit01-reading": {
+
+        level: "A1",
+        unit: "UNIT 01",
+        skill: "READING",
+
+        title: "Reading — Home & Furniture",
+
+        description:
+            "Improve your reading comprehension through everyday texts about homes, rooms and furniture.",
+
+        backLink: "a1-unit01.html",
+
+        materialTitle: "Prepare for reading practice",
+
+        shuffleQuestions: false,
+
+        material: `
+
+            <h3>📖 Learning objectives</h3>
+
+            <p>By the end of this lesson, you will be able to:</p>
+
+            <ul>
+                <li>Understand simple descriptions of homes.</li>
+                <li>Find specific information in short texts.</li>
+                <li>Understand everyday advertisements.</li>
+                <li>Recognise familiar vocabulary in context.</li>
+                <li>Identify true and false information.</li>
+            </ul>
+
+            <h3>1. Key vocabulary</h3>
+
+            <table>
+                <tr><th>Word</th><th>Meaning</th></tr>
+                <tr><td>Comfortable</td><td>Nice to sit or relax in</td></tr>
+                <tr><td>Bright</td><td>Full of light</td></tr>
+                <tr><td>Quiet</td><td>Without much noise</td></tr>
+                <tr><td>Spacious</td><td>Having a lot of space</td></tr>
+                <tr><td>Modern</td><td>New or recent in style</td></tr>
+                <tr><td>Rent</td><td>Pay money to use a home</td></tr>
+                <tr><td>Furnished</td><td>With furniture included</td></tr>
+                <tr><td>Near</td><td>Not far away</td></tr>
+                <tr><td>Share</td><td>Use something together</td></tr>
+                <tr><td>Neighbour</td><td>A person who lives near you</td></tr>
+            </table>
+
+            <h3>2. Reading strategies</h3>
+
+            <div class="rule-box">
+
+                <strong>Skimming</strong>
+
+                <p>
+                    Read quickly to understand the main idea.
+                </p>
+
+                <strong>Scanning</strong>
+
+                <p>
+                    Look for specific information, such as
+                    numbers, names, colours or prices.
+                </p>
+
+                <strong>Reading carefully</strong>
+
+                <p>
+                    Read important sentences again before
+                    choosing your answer.
+                </p>
+
+            </div>
+
+            <h3>3. Lesson structure</h3>
+
+            <table>
+                <tr>
+                    <th>Part</th>
+                    <th>Reading text</th>
+                    <th>Questions</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>My bedroom</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Emma's apartment</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>A house for rent</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>My family's home</td>
+                    <td>5</td>
+                </tr>
+            </table>
+
+            <div class="tip-box">
+
+                <strong>Reading tip:</strong>
+
+                You do not need to translate every word.
+                Read the question and look for the
+                information you need in the text.
+
+            </div>
+
+        `,
+
+        questions: [
+
+            /* =====================================
+               PART 1 — MY BEDROOM
+               ===================================== */
+
+            ...[
+
+                {
+                    type: "multiple-choice",
+
+                    question: "What colour are the bedroom walls?",
+
+                    options: [
+                        "Green",
+                        "White",
+                        "Blue",
+                        "Yellow"
+                    ],
+
+                    answer: "White",
+
+                    explanation:
+                        "The text says that the walls are white."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "Where is the bed?",
+
+                    options: [
+                        "Next to the window",
+                        "Behind the door",
+                        "Under the desk",
+                        "Next to the wardrobe"
+                    ],
+
+                    answer: "Next to the window",
+
+                    explanation:
+                        "There is a bed next to the window."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "What is on the desk?",
+
+                    options: [
+                        "A television",
+                        "A clock and a mirror",
+                        "A computer and some books",
+                        "A telephone and a lamp"
+                    ],
+
+                    answer: "A computer and some books",
+
+                    explanation:
+                        "The text says there is a computer and there are some books on the desk."
+                },
+
+                {
+                    type: "true-false",
+
+                    question:
+                        "There is a television in the bedroom.",
+
+                    answer: "False",
+
+                    explanation:
+                        "The writer says there isn't a television in the room."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "Why does the writer like the bedroom?",
+
+                    options: [
+                        "It is very large",
+                        "It has a television",
+                        "It is quiet and comfortable",
+                        "It has two windows"
+                    ],
+
+                    answer: "It is quiet and comfortable",
+
+                    explanation:
+                        "The writer likes the bedroom because it is quiet and comfortable."
+                }
+
+            ].map(question => ({
+
+                ...question,
+
+                instructions:
+                    "Part 1 of 4 — Read the text and answer the question.",
+
+                passage: `
+                    MY BEDROOM
+
+                    My bedroom is small but nice.
+                    The walls are white, and there is
+                    a blue carpet on the floor.
+
+                    There is a bed next to the window.
+                    There is a desk and a chair.
+                    There is a computer on the desk,
+                    and there are some books.
+
+                    My clothes are in a large wardrobe.
+                    There isn't a television in my room.
+
+                    I like my bedroom because it is
+                    quiet and comfortable.
+                `
+
+            })),
+
+            /* =====================================
+               PART 2 — EMMA'S APARTMENT
+               ===================================== */
+
+            ...[
+
+                {
+                    type: "multiple-choice",
+
+                    question: "Where does Emma live?",
+
+                    options: [
+                        "London",
+                        "Paris",
+                        "Manchester",
+                        "Prague"
+                    ],
+
+                    answer: "London",
+
+                    explanation:
+                        "Emma lives in a small apartment in London."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "Who lives with Emma?",
+
+                    options: [
+                        "Her brother",
+                        "Her parents",
+                        "Her sister",
+                        "Her friend"
+                    ],
+
+                    answer: "Her sister",
+
+                    explanation:
+                        "Emma shares the apartment with her sister."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "How many bedrooms are there?",
+
+                    options: [
+                        "One",
+                        "Two",
+                        "Three",
+                        "Four"
+                    ],
+
+                    answer: "Two",
+
+                    explanation:
+                        "The apartment has two bedrooms."
+                },
+
+                {
+                    type: "true-false",
+
+                    question:
+                        "There is a large garden outside the apartment.",
+
+                    answer: "False",
+
+                    explanation:
+                        "There isn't a garden, but there is a small balcony."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "What does Emma do on the balcony?",
+
+                    options: [
+                        "She cooks dinner",
+                        "She watches television",
+                        "She drinks coffee",
+                        "She washes clothes"
+                    ],
+
+                    answer: "She drinks coffee",
+
+                    explanation:
+                        "Emma drinks coffee on the balcony every morning."
+                }
+
+            ].map(question => ({
+
+                ...question,
+
+                instructions:
+                    "Part 2 of 4 — Read about Emma's apartment.",
+
+                passage: `
+                    EMMA'S APARTMENT
+
+                    My name is Emma. I live in a small
+                    apartment in London with my sister.
+
+                    There are two bedrooms, a bathroom,
+                    a kitchen and a living room.
+
+                    The living room is bright.
+                    There is a grey sofa, a small table
+                    and a television.
+
+                    Our kitchen is modern.
+                    There is a fridge, an oven and
+                    a washing machine.
+
+                    We haven't got a garden, but there
+                    is a small balcony.
+
+                    I drink coffee on the balcony
+                    every morning.
+                `
+
+            })),
+
+            /* =====================================
+               PART 3 — A HOUSE FOR RENT
+               ===================================== */
+
+            ...[
+
+                {
+                    type: "multiple-choice",
+
+                    question: "How many bedrooms does the house have?",
+
+                    options: [
+                        "One",
+                        "Two",
+                        "Three",
+                        "Four"
+                    ],
+
+                    answer: "Three",
+
+                    explanation:
+                        "The advertisement says the house has three bedrooms."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "How much is the monthly rent?",
+
+                    options: [
+                        "£700",
+                        "£800",
+                        "£900",
+                        "£1,200"
+                    ],
+
+                    answer: "£900",
+
+                    explanation:
+                        "The monthly rent is £900."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "Where is the garden?",
+
+                    options: [
+                        "In front of the house",
+                        "Behind the house",
+                        "Next to the kitchen",
+                        "Opposite the supermarket"
+                    ],
+
+                    answer: "Behind the house",
+
+                    explanation:
+                        "There is a small garden behind the house."
+                },
+
+                {
+                    type: "true-false",
+
+                    question:
+                        "The house is near a supermarket.",
+
+                    answer: "True",
+
+                    explanation:
+                        "The advertisement says the house is near a supermarket and a bus stop."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "What is included in the house?",
+
+                    options: [
+                        "A car",
+                        "Furniture",
+                        "A swimming pool",
+                        "Free food"
+                    ],
+
+                    answer: "Furniture",
+
+                    explanation:
+                        "The house is furnished. This means furniture is included."
+                }
+
+            ].map(question => ({
+
+                ...question,
+
+                instructions:
+                    "Part 3 of 4 — Read the rental advertisement.",
+
+                passage: `
+                    HOUSE FOR RENT
+
+                    Beautiful three-bedroom house
+                    in a quiet area.
+
+                    FEATURES:
+
+                    - Three bedrooms
+                    - Two bathrooms
+                    - Modern kitchen
+                    - Spacious living room
+                    - Small garden behind the house
+                    - Garage
+
+                    The house is fully furnished.
+
+                    It is near a supermarket
+                    and a bus stop.
+
+                    Monthly rent: £900
+
+                    Available from 1 September.
+
+                    Contact us for more information.
+                `
+
+            })),
+
+            /* =====================================
+               PART 4 — MY FAMILY'S HOME
+               ===================================== */
+
+            ...[
+
+                {
+                    type: "multiple-choice",
+
+                    question: "How many people live in the house?",
+
+                    options: [
+                        "Three",
+                        "Four",
+                        "Five",
+                        "Six"
+                    ],
+
+                    answer: "Four",
+
+                    explanation:
+                        "Daniel lives with his parents and his younger sister. There are four people."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "What rooms are upstairs?",
+
+                    options: [
+                        "The kitchen and dining room",
+                        "The living room and kitchen",
+                        "Three bedrooms and a bathroom",
+                        "Two bedrooms and a kitchen"
+                    ],
+
+                    answer: "Three bedrooms and a bathroom",
+
+                    explanation:
+                        "There are three bedrooms and a bathroom upstairs."
+                },
+
+                {
+                    type: "true-false",
+
+                    question:
+                        "The family eats dinner together in the dining room.",
+
+                    answer: "True",
+
+                    explanation:
+                        "The text says the family eats dinner together in the dining room."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "What does Daniel's mother do in the garden?",
+
+                    options: [
+                        "She plays football",
+                        "She grows flowers",
+                        "She reads books",
+                        "She washes the car"
+                    ],
+
+                    answer: "She grows flowers",
+
+                    explanation:
+                        "Daniel's mother grows flowers in the garden."
+                },
+
+                {
+                    type: "multiple-choice",
+
+                    question: "What is Daniel's favourite place?",
+
+                    options: [
+                        "The kitchen",
+                        "The bathroom",
+                        "The dining room",
+                        "His bedroom"
+                    ],
+
+                    answer: "His bedroom",
+
+                    explanation:
+                        "Daniel's favourite place is his bedroom, where he reads and studies."
+                }
+
+            ].map(question => ({
+
+                ...question,
+
+                instructions:
+                    "Part 4 of 4 — Read about Daniel's family home.",
+
+                passage: `
+                    MY FAMILY'S HOME
+
+                    Hello! My name is Daniel.
+                    I live with my parents and my
+                    younger sister in a house.
+
+                    Our house has two floors.
+
+                    Downstairs, there is a kitchen,
+                    a dining room and a living room.
+
+                    Upstairs, there are three bedrooms
+                    and a bathroom.
+
+                    Every evening, we eat dinner
+                    together in the dining room.
+
+                    There is a large garden behind
+                    our house. My mother grows flowers
+                    there, and my sister plays outside.
+
+                    My favourite place is my bedroom.
+                    I read books and study at my desk.
+
+                    I love our home because it is
+                    comfortable and we are happy there.
+                `
+
+            }))
+
+        ]
+
+    }
+
+});
