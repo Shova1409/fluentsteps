@@ -1,7 +1,7 @@
 
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 1.0
+   Version 2.0 — Cloud Progress
    ========================================= */
 
 "use strict";
@@ -25,6 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let recordingStream = null;
     let recordingUrl = null;
     let recordingSession = 0;
+
+    let studentId = null;
+    let resultsShown = false;
+    let savingProgress = false;
 
     /* =====================================
        UTILITIES
@@ -120,6 +124,53 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
+       AUTHENTICATION
+       ===================================== */
+
+    async function initialiseApplication() {
+
+        showSection("loading");
+
+        try {
+
+            if (!window.supabaseClient) {
+
+                throw new Error(
+                    "Supabase client is not available."
+                );
+
+            }
+
+            const { data, error } =
+                await window.supabaseClient.auth.getUser();
+
+            if (error || !data?.user) {
+
+                window.location.replace("login.html");
+                return;
+
+            }
+
+            studentId = data.user.id;
+
+            loadLesson();
+
+        } catch (error) {
+
+            console.error(
+                "Application initialisation failed.",
+                error
+            );
+
+            showError(
+                "Unable to connect to FluentSteps. Please refresh the page and try again."
+            );
+
+        }
+
+    }
+
+    /* =====================================
        LESSON LOADING
        ===================================== */
 
@@ -193,6 +244,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function startLesson() {
 
+        if (savingProgress) return;
+
         stopRecording();
 
         questions = lesson.shuffleQuestions
@@ -204,6 +257,10 @@ document.addEventListener("DOMContentLoaded", () => {
         answered = false;
         selectedAnswer = "";
         answerHistory = [];
+        sentenceWords = [];
+        resultsShown = false;
+
+        $("restart-lesson").disabled = false;
 
         showSection("quiz");
         renderQuestion();
@@ -822,9 +879,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function checkAnswer() {
 
-        if (answered) return;
+        if (answered || resultsShown) return;
 
         const question = questions[currentIndex];
+
+        if (!question) return;
 
         const openEnded =
             question.type === "writing" ||
@@ -971,6 +1030,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function showResults() {
 
+        if (resultsShown) return;
+
+        resultsShown = true;
+
         stopRecording();
 
         const gradedQuestions =
@@ -1028,11 +1091,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         renderReview();
 
-        saveProgress(percentage, gradedQuestions);
-
         showSection("results");
 
         scrollToTop();
+
+        saveProgress(percentage, gradedQuestions);
 
     }
 
@@ -1106,65 +1169,132 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       SAVE STUDENT PROGRESS
+       SAVE STUDENT PROGRESS TO SUPABASE
        ===================================== */
 
-    function saveProgress(percentage, total) {
+    async function saveProgress(percentage, total) {
+
+        if (savingProgress) return;
+
+        const resultMessage = $("result-message");
+        const originalMessage = resultMessage.textContent;
+
+        if (total === 0 || percentage === null) {
+
+            resultMessage.textContent =
+                originalMessage +
+                " Unscored practice is not yet saved to your account.";
+
+            return;
+
+        }
+
+        savingProgress = true;
+
+        $("restart-lesson").disabled = true;
+
+        const result = {
+
+            lessonId: lessonId,
+            score: score,
+            totalQuestions: total
+
+        };
+
+        resultMessage.textContent =
+            originalMessage + " Saving your progress...";
 
         try {
 
-            const storageKey = "fluentsteps-progress";
+            if (!window.supabaseClient) {
 
-            const stored =
-                JSON.parse(
-                    localStorage.getItem(storageKey) || "{}"
+                throw new Error(
+                    "Supabase client is unavailable."
                 );
 
-            const progress =
-                stored && typeof stored === "object"
-                    ? stored
-                    : {};
+            }
 
-            const previous = progress[lessonId] || {};
+            const { data: userData, error: userError } =
+                await window.supabaseClient.auth.getUser();
 
-            progress[lessonId] = {
+            if (userError || !userData?.user) {
 
-                title: lesson.title,
-                completed: true,
-                score,
-                total,
-                percentage,
+                throw new Error(
+                    "Student session is unavailable."
+                );
 
-                bestPercentage:
-                    percentage === null
-                        ? previous.bestPercentage ?? null
-                        : Math.max(
-                            previous.bestPercentage || 0,
-                            percentage
-                        ),
+            }
 
-                attempts:
-                    (previous.attempts || 0) + 1,
+            if (userData.user.id !== studentId) {
 
-                lastCompleted:
-                    new Date().toISOString()
+                throw new Error(
+                    "The student account has changed."
+                );
 
-            };
+            }
 
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify(progress)
-            );
+            const { data: sessionData, error: sessionError } =
+                await window.supabaseClient.auth.getSession();
+
+            const session = sessionData?.session;
+
+            if (sessionError ||
+                !session?.access_token ||
+                session.user?.id !== studentId) {
+
+                throw new Error(
+                    "Student session could not be verified."
+                );
+
+            }
+
+            const { data, error } =
+                await window.supabaseClient.functions.invoke(
+                    "save-progress",
+                    {
+
+                        headers: {
+
+                            Authorization:
+                                `Bearer ${session.access_token}`
+
+                        },
+
+                        body: result
+
+                    }
+                );
+
+            if (error) throw error;
+
+            if (!data || !data.progress) {
+
+                throw new Error(
+                    "Progress save could not be confirmed."
+                );
+
+            }
+
+            resultMessage.textContent =
+                originalMessage +
+                " ✓ Progress saved to your account.";
 
         } catch (error) {
 
-            console.warn(
-                "Progress could not be saved.",
+            console.error(
+                "Cloud progress save failed.",
                 error
             );
 
-            $("result-message").textContent +=
-                " Progress could not be saved on this device.";
+            resultMessage.textContent =
+                originalMessage +
+                " ⚠ Progress could not be confirmed as saved. Please check your connection.";
+
+        } finally {
+
+            savingProgress = false;
+
+            $("restart-lesson").disabled = false;
 
         }
 
@@ -1188,7 +1318,13 @@ document.addEventListener("DOMContentLoaded", () => {
         "click",
         () => {
 
-            if (!answered) return;
+            if (!answered ||
+                resultsShown ||
+                savingProgress) return;
+
+            answered = false;
+
+            $("next-question").disabled = true;
 
             currentIndex++;
 
@@ -1207,8 +1343,22 @@ document.addEventListener("DOMContentLoaded", () => {
         stopRecording
     );
 
-    /* INITIALISE APPLICATION */
+    window.addEventListener(
+        "beforeunload",
+        event => {
 
-    loadLesson();
+            if (!savingProgress) return;
+
+            event.preventDefault();
+            event.returnValue = "";
+
+        }
+    );
+
+    /* =====================================
+       INITIALISE APPLICATION
+       ===================================== */
+
+    initialiseApplication();
 
 });
