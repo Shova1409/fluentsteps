@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Home & Furniture | FluentSteps</title>
 
 <style>
@@ -12,6 +13,10 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 body {
@@ -33,6 +38,7 @@ header {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -42,10 +48,37 @@ header {
     text-decoration: none;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
 .back {
     color: #4f46e5;
     font-weight: bold;
     text-decoration: none;
+}
+
+.logout {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: #e2e8f0;
+}
+
+.logout:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .hero {
@@ -76,6 +109,16 @@ header {
     line-height: 1.6;
 }
 
+.welcome {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
 .container {
     max-width: 1000px;
     margin: auto;
@@ -86,6 +129,85 @@ header {
     font-size: 25px;
     margin-bottom: 20px;
 }
+
+/* UNIT PROGRESS */
+
+.unit-progress {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 12px #00000005;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.progress-heading h2 {
+    font-size: 21px;
+}
+
+.progress-percentage {
+    color: #4f46e5;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.progress-track {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #4f46e5, #818cf8);
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-caption {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.statistic {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.statistic-value {
+    color: #4f46e5;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.statistic-label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* LEARNING OBJECTIVES */
 
 .objectives {
     background: white;
@@ -112,6 +234,8 @@ header {
     font-weight: bold;
 }
 
+/* SKILL CARDS */
+
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -131,6 +255,10 @@ header {
 
 .skill-card.available {
     border: 2px solid #818cf8;
+}
+
+.skill-card.completed {
+    border: 2px solid #22c55e;
 }
 
 .skill-card.available:hover {
@@ -169,6 +297,74 @@ header {
     flex: 1;
 }
 
+.skill-status {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-not-started {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.status-locked {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.skill-progress {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 18px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.score-row:last-child {
+    margin-bottom: 0;
+}
+
+.score-row strong {
+    color: #1e293b;
+}
+
+.score-row .best-score {
+    color: #15803d;
+}
+
+.mini-progress-track {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.mini-progress-bar {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 10px;
+}
+
 .button {
     display: block;
     text-align: center;
@@ -194,6 +390,8 @@ header {
     border-radius: 10px;
     font-size: 14px;
 }
+
+/* FINAL ASSESSMENT */
 
 .assessment {
     display: flex;
@@ -234,6 +432,30 @@ header {
     line-height: 1.6;
 }
 
+.loading-box {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+.loading-box h2 {
+    color: #4f46e5;
+    margin-bottom: 15px;
+}
+
+.error-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
 footer {
     text-align: center;
     color: #64748b;
@@ -242,12 +464,15 @@ footer {
 }
 
 @media (max-width: 800px) {
+
     .skills-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
 @media (max-width: 520px) {
+
     .skills-grid {
         grid-template-columns: 1fr;
     }
@@ -260,6 +485,26 @@ footer {
         font-size: 21px;
     }
 
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .statistics {
+        gap: 8px;
+    }
+
+    .statistic {
+        padding: 15px 5px;
+    }
+
+    .statistic-value {
+        font-size: 23px;
+    }
+
+    .statistic-label {
+        font-size: 11px;
+    }
+
     .assessment {
         flex-wrap: wrap;
     }
@@ -267,6 +512,7 @@ footer {
     .assessment .coming-soon {
         width: 100%;
     }
+
 }
 
 </style>
@@ -282,9 +528,20 @@ footer {
             👣 FluentSteps
         </a>
 
-        <a class="back" href="a1.html">
-            ← A1 Units
-        </a>
+        <div class="nav-actions">
+
+            <a class="back" href="a1.html">
+                ← A1 Units
+            </a>
+
+            <button id="logout-button"
+                    class="logout"
+                    type="button"
+                    hidden>
+                Log out
+            </button>
+
+        </div>
 
     </div>
 
@@ -305,94 +562,213 @@ footer {
             and everyday objects.
         </p>
 
+        <div id="welcome-message"
+             class="welcome"
+             hidden>
+        </div>
+
     </div>
 
 </section>
 
 <main class="container">
 
-    <h2 class="section-title">
-        Learning objectives
-    </h2>
+    <!-- LOADING -->
 
-    <div class="objectives">
+    <div id="loading" class="loading-box">
 
-        <div class="objective">
-            <span class="check">✓</span>
-            <span>
-                Identify common furniture and
-                household objects.
-            </span>
-        </div>
+        <h2>Loading your progress...</h2>
 
-        <div class="objective">
-            <span class="check">✓</span>
-            <span>
-                Describe rooms in your home.
-            </span>
-        </div>
-
-        <div class="objective">
-            <span class="check">✓</span>
-            <span>
-                Use "there is" and "there are" correctly.
-            </span>
-        </div>
-
-        <div class="objective">
-            <span class="check">✓</span>
-            <span>
-                Understand and describe the location
-                of objects.
-            </span>
-        </div>
-
-        <div class="objective">
-            <span class="check">✓</span>
-            <span>
-                Speak and write simple sentences
-                about your home.
-            </span>
-        </div>
+        <p>Connecting to your FluentSteps account.</p>
 
     </div>
 
-    <h2 class="section-title">
-        Practise your skills
-    </h2>
+    <!-- ERROR MESSAGE -->
 
-    <div class="skills-grid" id="skills"></div>
+    <div id="error-message"
+         class="error-box"
+         role="alert"
+         hidden>
+    </div>
 
-    <div class="assessment">
+    <!-- STUDENT DASHBOARD -->
 
-        <div class="trophy">🏆</div>
+    <div id="dashboard" hidden>
 
-        <div class="assessment-content">
+        <!-- UNIT PROGRESS -->
 
-            <h3>07 · Final assessment</h3>
+        <section class="unit-progress">
 
-            <p>
-                Review your vocabulary, grammar
-                and comprehension skills.
+            <div class="progress-heading">
+
+                <h2>Your unit progress</h2>
+
+                <span id="unit-percentage"
+                      class="progress-percentage">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="progress-track"
+                 id="unit-progress-track"
+                 role="progressbar"
+                 aria-label="Unit completion"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div id="unit-progress-bar"
+                     class="progress-bar">
+                </div>
+
+            </div>
+
+            <p id="progress-caption"
+               class="progress-caption">
+
+                0 of 6 skill modules completed
+
             </p>
 
-            <p>Estimated time: 15 minutes</p>
+            <div class="statistics">
+
+                <div class="statistic">
+
+                    <div id="completed-count"
+                         class="statistic-value">
+                        0/6
+                    </div>
+
+                    <div class="statistic-label">
+                        Completed
+                    </div>
+
+                </div>
+
+                <div class="statistic">
+
+                    <div id="average-score"
+                         class="statistic-value">
+                        —
+                    </div>
+
+                    <div class="statistic-label">
+                        Average best score
+                    </div>
+
+                </div>
+
+                <div class="statistic">
+
+                    <div id="total-attempts"
+                         class="statistic-value">
+                        0
+                    </div>
+
+                    <div class="statistic-label">
+                        Total attempts
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING OBJECTIVES -->
+
+        <h2 class="section-title">
+            Learning objectives
+        </h2>
+
+        <div class="objectives">
+
+            <div class="objective">
+                <span class="check">✓</span>
+                <span>
+                    Identify common furniture and
+                    household objects.
+                </span>
+            </div>
+
+            <div class="objective">
+                <span class="check">✓</span>
+                <span>
+                    Describe rooms in your home.
+                </span>
+            </div>
+
+            <div class="objective">
+                <span class="check">✓</span>
+                <span>
+                    Use "there is" and "there are" correctly.
+                </span>
+            </div>
+
+            <div class="objective">
+                <span class="check">✓</span>
+                <span>
+                    Understand and describe the location
+                    of objects.
+                </span>
+            </div>
+
+            <div class="objective">
+                <span class="check">✓</span>
+                <span>
+                    Speak and write simple sentences
+                    about your home.
+                </span>
+            </div>
 
         </div>
 
-        <span class="coming-soon">
-            🔒 Coming soon
-        </span>
+        <!-- SKILL MODULES -->
 
-    </div>
+        <h2 class="section-title">
+            Practise your skills
+        </h2>
 
-    <div class="status-box">
+        <div class="skills-grid" id="skills"></div>
 
-        <strong>Course development:</strong>
+        <!-- FINAL ASSESSMENT -->
 
-        The vocabulary quiz is available.
-        More vocabulary activities and the remaining
-        skill modules will be added soon.
+        <div class="assessment">
+
+            <div class="trophy">🏆</div>
+
+            <div class="assessment-content">
+
+                <h3>07 · Final assessment</h3>
+
+                <p>
+                    Review your vocabulary, grammar
+                    and comprehension skills.
+                </p>
+
+                <p>Estimated time: 15 minutes</p>
+
+            </div>
+
+            <span class="coming-soon">
+                🔒 Coming soon
+            </span>
+
+        </div>
+
+        <div class="status-box">
+
+            <strong>Course development:</strong>
+
+            Vocabulary and Grammar are available.
+            Your progress is automatically saved to your
+            FluentSteps account.
+
+            Listening, Reading, Speaking, Writing and
+            the final assessment will be added soon.
+
+        </div>
 
     </div>
 
@@ -402,108 +778,597 @@ footer {
     © 2026 FluentSteps | Small steps. Big progress.
 </footer>
 
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-client.js"></script>
+
 <script>
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+/* =====================================
+   SKILL DEFINITIONS
+   ===================================== */
 
 const skills = [
 
     {
+        id: "a1-unit01-vocabulary",
         icon: "📚",
         title: "Vocabulary",
         duration: "15 min",
         description:
             "Learn furniture and household objects through pictures, pronunciation and interactive exercises.",
-        link: "a1-vocabulary.html"
+        available: true
     },
 
     {
+        id: "a1-unit01-grammar",
         icon: "✏️",
         title: "Grammar",
         duration: "15 min",
         description:
-            "Learn there is, there are and prepositions of place through explanations and practice."
+            "Learn there is, there are and prepositions of place through explanations and practice.",
+        available: true
     },
 
     {
+        id: "a1-unit01-listening",
         icon: "🎧",
         title: "Listening",
         duration: "10 min",
         description:
-            "Listen to people describing their homes and answer comprehension questions."
+            "Listen to people describing their homes and answer comprehension questions.",
+        available: false
     },
 
     {
+        id: "a1-unit01-reading",
         icon: "📖",
         title: "Reading",
         duration: "10 min",
         description:
-            "Read short texts about houses and rooms, then test your understanding."
+            "Read short texts about houses and rooms, then test your understanding.",
+        available: false
     },
 
     {
+        id: "a1-unit01-speaking",
         icon: "💬",
         title: "Speaking",
         duration: "15 min",
         description:
-            "Describe pictures, answer questions and practise everyday conversations about your home."
+            "Describe pictures, answer questions and practise everyday conversations about your home.",
+        available: false
     },
 
     {
+        id: "a1-unit01-writing",
         icon: "📝",
         title: "Writing",
         duration: "10 min",
         description:
-            "Build sentences and write a short paragraph describing your home."
+            "Build sentences and write a short paragraph describing your home.",
+        available: false
     }
 
 ];
 
-const container = document.getElementById("skills");
+let progressByLesson = new Map();
 
-skills.forEach((skill, index) => {
+/* =====================================
+   UTILITIES
+   ===================================== */
 
-    const number = String(index + 1).padStart(2, "0");
+function formatPercentage(value) {
 
-    const card = document.createElement("article");
+    if (value === null || value === undefined) {
+        return "—";
+    }
 
-    card.className = skill.link
-        ? "skill-card available"
-        : "skill-card";
+    const number = Number(value);
 
-    card.innerHTML = `
+    if (!Number.isFinite(number)) {
+        return "—";
+    }
 
-        <div class="skill-top">
+    return `${Math.round(number)}%`;
 
-            <span class="skill-icon">
-                ${skill.icon}
-            </span>
+}
 
-            <span class="duration">
-                ${skill.duration}
-            </span>
+function showError(message) {
 
-        </div>
+    $("loading").hidden = true;
 
-        <h3>${number} · ${skill.title}</h3>
+    $("error-message").textContent = message;
 
-        <p class="skill-description">
-            ${skill.description}
-        </p>
+    $("error-message").hidden = false;
 
-        ${
-            skill.link
-            ? `<a class="button" href="${skill.link}">
-                   Start practice →
-               </a>`
-            : `<span class="coming-soon">
-                   🔒 Coming soon
-               </span>`
+}
+
+function safePercentage(value) {
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) return 0;
+
+    return Math.max(0, Math.min(100, number));
+
+}
+
+/* =====================================
+   LOAD STUDENT DASHBOARD
+   ===================================== */
+
+async function loadDashboard() {
+
+    $("dashboard").hidden = true;
+    $("welcome-message").hidden = true;
+    $("loading").hidden = false;
+    $("error-message").hidden = true;
+
+    progressByLesson = new Map();
+
+    try {
+
+        if (!window.supabaseClient) {
+
+            throw new Error(
+                "Supabase connection is unavailable."
+            );
+
         }
 
-    `;
+        const client = window.supabaseClient;
 
-    container.appendChild(card);
+        // Verify the authenticated student.
+
+        const { data: userData, error: userError } =
+            await client.auth.getUser();
+
+        if (userError || !userData?.user) {
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        const user = userData.user;
+
+        $("logout-button").hidden = false;
+
+        // Retrieve the student's profile.
+
+        const { data: profile, error: profileError } =
+            await client
+                .from("profiles")
+                .select("id, username, current_level")
+                .eq("id", user.id)
+                .single();
+
+        if (profileError) throw profileError;
+
+        if (!profile) {
+
+            throw new Error(
+                "Student profile was not found."
+            );
+
+        }
+
+        $("welcome-message").textContent =
+            `👋 Welcome, ${profile.username}!`;
+
+        $("welcome-message").hidden = false;
+
+        // Retrieve only the six Unit 01 skill records.
+
+        const lessonIds = skills.map(skill => skill.id);
+
+        const { data: progress, error: progressError } =
+            await client
+                .from("lesson_progress")
+                .select(`
+                    lesson_id,
+                    completed,
+                    score,
+                    total_questions,
+                    percentage,
+                    best_percentage,
+                    attempts,
+                    last_completed
+                `)
+                .eq("user_id", user.id)
+                .in("lesson_id", lessonIds);
+
+        if (progressError) throw progressError;
+
+        // Verify the account has not changed during loading.
+
+        const { data: sessionData, error: sessionError } =
+            await client.auth.getSession();
+
+        if (
+            sessionError ||
+            sessionData?.session?.user?.id !== user.id
+        ) {
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        (progress || []).forEach(record => {
+
+            progressByLesson.set(
+                record.lesson_id,
+                record
+            );
+
+        });
+
+        renderUnitProgress();
+
+        renderSkills();
+
+        $("loading").hidden = true;
+
+        $("dashboard").hidden = false;
+
+    } catch (error) {
+
+        console.error(
+            "Dashboard could not be loaded.",
+            error
+        );
+
+        showError(
+            "Your progress could not be loaded. Please refresh the page and try again."
+        );
+
+    }
+
+}
+
+/* =====================================
+   UNIT STATISTICS
+   ===================================== */
+
+function renderUnitProgress() {
+
+    const records = skills
+        .map(skill => progressByLesson.get(skill.id))
+        .filter(Boolean);
+
+    const completedRecords = records.filter(
+        record => record.completed === true
+    );
+
+    const completedCount = completedRecords.length;
+
+    const totalSkills = skills.length;
+
+    const completionPercentage = Math.round(
+        completedCount / totalSkills * 100
+    );
+
+    const totalAttempts = records.reduce(
+        (sum, record) =>
+            sum + (Number(record.attempts) || 0),
+        0
+    );
+
+    const scoredRecords = completedRecords.filter(
+        record =>
+            Number(record.total_questions) > 0 &&
+            record.best_percentage !== null &&
+            record.best_percentage !== undefined
+    );
+
+    const averageBestScore = scoredRecords.length > 0
+        ? Math.round(
+            scoredRecords.reduce(
+                (sum, record) =>
+                    sum + safePercentage(record.best_percentage),
+                0
+            ) / scoredRecords.length
+        )
+        : null;
+
+    $("unit-percentage").textContent =
+        `${completionPercentage}%`;
+
+    $("unit-progress-bar").style.width =
+        `${completionPercentage}%`;
+
+    $("unit-progress-track").setAttribute(
+        "aria-valuenow",
+        String(completionPercentage)
+    );
+
+    $("progress-caption").textContent =
+        `${completedCount} of ${totalSkills} skill modules completed`;
+
+    $("completed-count").textContent =
+        `${completedCount}/${totalSkills}`;
+
+    $("average-score").textContent =
+        averageBestScore === null
+            ? "—"
+            : `${averageBestScore}%`;
+
+    $("total-attempts").textContent =
+        String(totalAttempts);
+
+}
+
+/* =====================================
+   RENDER SKILL CARDS
+   ===================================== */
+
+function renderSkills() {
+
+    const container = $("skills");
+
+    container.replaceChildren();
+
+    skills.forEach((skill, index) => {
+
+        const number = String(index + 1)
+            .padStart(2, "0");
+
+        const progress =
+            progressByLesson.get(skill.id);
+
+        const completed =
+            progress?.completed === true;
+
+        const card =
+            document.createElement("article");
+
+        card.className = "skill-card";
+
+        if (skill.available) {
+
+            card.classList.add("available");
+
+        }
+
+        if (completed) {
+
+            card.classList.add("completed");
+
+        }
+
+        let statusClass;
+        let statusText;
+
+        if (completed) {
+
+            statusClass = "status-completed";
+            statusText = "✓ Completed";
+
+        } else if (skill.available) {
+
+            statusClass = "status-not-started";
+            statusText = "Not started";
+
+        } else {
+
+            statusClass = "status-locked";
+            statusText = "Not available yet";
+
+        }
+
+        let progressHTML = "";
+
+        if (progress) {
+
+            const bestScore = safePercentage(
+                progress.best_percentage
+            );
+
+            const attempts = Math.max(
+                0,
+                Number(progress.attempts) || 0
+            );
+
+            const hasScoredQuestions =
+                Number(progress.total_questions) > 0;
+
+            progressHTML = `
+
+                <div class="skill-progress">
+
+                    <div class="score-row">
+
+                        <span>Best score</span>
+
+                        <strong class="best-score">
+                            ${hasScoredQuestions
+                                ? formatPercentage(progress.best_percentage)
+                                : "—"}
+                        </strong>
+
+                    </div>
+
+                    ${hasScoredQuestions ? `
+
+                        <div class="mini-progress-track">
+
+                            <div class="mini-progress-bar"
+                                 style="width: ${bestScore}%">
+                            </div>
+
+                        </div>
+
+                    ` : ""}
+
+                    <div class="score-row">
+
+                        <span>Latest score</span>
+
+                        <strong>
+                            ${hasScoredQuestions
+                                ? formatPercentage(progress.percentage)
+                                : "—"}
+                        </strong>
+
+                    </div>
+
+                    <div class="score-row">
+
+                        <span>Attempts</span>
+
+                        <strong>
+                            ${attempts}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+        const lessonLink =
+            `lesson.html?id=${encodeURIComponent(skill.id)}`;
+
+        card.innerHTML = `
+
+            <div class="skill-top">
+
+                <span class="skill-icon">
+                    ${skill.icon}
+                </span>
+
+                <span class="duration">
+                    ${skill.duration}
+                </span>
+
+            </div>
+
+            <h3>
+                ${number} · ${skill.title}
+            </h3>
+
+            <p class="skill-description">
+                ${skill.description}
+            </p>
+
+            <span class="skill-status ${statusClass}">
+                ${statusText}
+            </span>
+
+            ${progressHTML}
+
+            ${skill.available
+
+                ? `<a class="button" href="${lessonLink}">
+                       ${completed
+                           ? "Practise again →"
+                           : "Start practice →"}
+                   </a>`
+
+                : `<span class="coming-soon">
+                       🔒 Coming soon
+                   </span>`
+
+            }
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+/* =====================================
+   LOGOUT
+   ===================================== */
+
+$("logout-button").addEventListener(
+    "click",
+    async () => {
+
+        const button = $("logout-button");
+
+        button.disabled = true;
+
+        button.textContent = "Logging out...";
+
+        try {
+
+            const { error } =
+                await window.supabaseClient.auth.signOut({
+                    scope: "local"
+                });
+
+            if (error) throw error;
+
+            progressByLesson.clear();
+
+            $("dashboard").hidden = true;
+
+            $("welcome-message").hidden = true;
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+
+            console.error(
+                "Logout failed.",
+                error
+            );
+
+            showError(
+                "Unable to log out. Please try again."
+            );
+
+            button.disabled = false;
+
+            button.textContent = "Log out";
+
+        }
+
+    }
+);
+
+/* =====================================
+   REFRESH WHEN RETURNING TO PAGE
+   ===================================== */
+
+window.addEventListener("pageshow", event => {
+
+    if (event.persisted) {
+
+        loadDashboard();
+
+    }
 
 });
+
+window.addEventListener("pagehide", () => {
+
+    $("dashboard").hidden = true;
+
+    $("welcome-message").hidden = true;
+
+    progressByLesson.clear();
+
+});
+
+/* =====================================
+   INITIALISE
+   ===================================== */
+
+loadDashboard();
 
 </script>
 
