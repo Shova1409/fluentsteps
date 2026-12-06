@@ -1939,3 +1939,552 @@ Object.assign(window.FluentStepsLessons, {
     }
 
 });
+
+
+/* =========================================
+   UNIT 01 — SPEAKING
+   ========================================= */
+
+Object.assign(window.FluentStepsLessons, {
+
+    "a1-unit01-speaking": {
+
+        level: "A1",
+        unit: "UNIT 01",
+        skill: "SPEAKING",
+
+        title: "Speaking — Home & Furniture",
+
+        description:
+            "Build your speaking confidence through pronunciation, everyday conversations and descriptions of homes.",
+
+        backLink: "a1-unit01.html",
+
+        materialTitle: "Prepare for speaking practice",
+
+        shuffleQuestions: false,
+
+        material: `
+
+            <h3>🎤 Learning objectives</h3>
+
+            <p>By the end of this lesson, you will be able to:</p>
+
+            <ul>
+                <li>Pronounce common furniture words.</li>
+                <li>Describe rooms using simple sentences.</li>
+                <li>Ask and answer questions about homes.</li>
+                <li>Use there is and there are correctly.</li>
+                <li>Speak independently about your home.</li>
+            </ul>
+
+            <h3>1. Useful speaking phrases</h3>
+
+            <table>
+                <tr>
+                    <th>Purpose</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>Describe your home</td>
+                    <td>I live in a small apartment.</td>
+                </tr>
+                <tr>
+                    <td>Describe furniture</td>
+                    <td>There is a sofa in the living room.</td>
+                </tr>
+                <tr>
+                    <td>Describe several objects</td>
+                    <td>There are four chairs.</td>
+                </tr>
+                <tr>
+                    <td>Describe location</td>
+                    <td>The lamp is next to the bed.</td>
+                </tr>
+                <tr>
+                    <td>Express preferences</td>
+                    <td>My favourite room is the kitchen.</td>
+                </tr>
+                <tr>
+                    <td>Give a reason</td>
+                    <td>I like it because it is comfortable.</td>
+                </tr>
+            </table>
+
+            <h3>2. How to practise</h3>
+
+            <ol>
+                <li>Read the speaking task.</li>
+                <li>Listen to the example when available.</li>
+                <li>Record your own voice.</li>
+                <li>Listen to your recording.</li>
+                <li>Compare your answer with the model.</li>
+                <li>Repeat difficult words and sentences.</li>
+            </ol>
+
+            <h3>3. Lesson structure</h3>
+
+            <table>
+                <tr>
+                    <th>Part</th>
+                    <th>Activity</th>
+                    <th>Exercises</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Vocabulary pronunciation</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Sentence practice</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Everyday conversations</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Independent speaking</td>
+                    <td>5</td>
+                </tr>
+            </table>
+
+            <div class="tip-box">
+
+                <strong>Speaking tip:</strong>
+
+                Speak slowly and clearly.
+                Focus on communication rather than
+                having a perfect accent.
+
+            </div>
+
+            <div class="rule-box">
+
+                <strong>Microphone permission</strong>
+
+                <p>
+                    Allow microphone access when your
+                    browser asks for permission.
+                </p>
+
+                <p>
+                    Your recordings are for personal
+                    practice and are not uploaded
+                    to the FluentSteps database.
+                </p>
+
+                <p>
+                    Speaking exercises are self-assessed.
+                    Pronunciation is not automatically graded.
+                </p>
+
+            </div>
+
+        `,
+
+        questions: [
+
+            /* =====================================
+               PART 1 — VOCABULARY PRONUNCIATION
+               ===================================== */
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Part 1 of 4 — Listen, repeat and record.",
+
+                emoji: "🛋️",
+
+                question: "Say the word: Sofa",
+
+                audioText: "Sofa",
+
+                modelAnswer: "Sofa",
+
+                explanation:
+                    "Practise saying the word slowly and clearly."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the word.",
+
+                emoji: "🪑",
+
+                question: "Say the word: Chair",
+
+                audioText: "Chair",
+
+                modelAnswer: "Chair",
+
+                explanation:
+                    "Listen carefully to the vowel sound."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the word.",
+
+                emoji: "🛏️",
+
+                question: "Say the word: Bedroom",
+
+                audioText: "Bedroom",
+
+                modelAnswer: "Bedroom",
+
+                explanation:
+                    "The main stress is on the first syllable."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the word.",
+
+                question: "Say the word: Wardrobe",
+
+                audioText: "Wardrobe",
+
+                modelAnswer: "Wardrobe",
+
+                explanation:
+                    "Say both syllables clearly."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the phrase.",
+
+                question: "Say the phrase: Washing machine",
+
+                audioText: "Washing machine",
+
+                modelAnswer: "Washing machine",
+
+                explanation:
+                    "Practise saying both words together naturally."
+            },
+
+            /* =====================================
+               PART 2 — SENTENCE PRACTICE
+               ===================================== */
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Part 2 of 4 — Listen and repeat the complete sentence.",
+
+                question:
+                    "There is a sofa in the living room.",
+
+                audioText:
+                    "There is a sofa in the living room.",
+
+                modelAnswer:
+                    "There is a sofa in the living room.",
+
+                explanation:
+                    "Use there is when describing one object."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the complete sentence.",
+
+                question:
+                    "There are four chairs in the kitchen.",
+
+                audioText:
+                    "There are four chairs in the kitchen.",
+
+                modelAnswer:
+                    "There are four chairs in the kitchen.",
+
+                explanation:
+                    "Use there are when describing plural objects."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the complete sentence.",
+
+                question:
+                    "The lamp is next to the bed.",
+
+                audioText:
+                    "The lamp is next to the bed.",
+
+                modelAnswer:
+                    "The lamp is next to the bed.",
+
+                explanation:
+                    "Next to means beside something."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the complete sentence.",
+
+                question:
+                    "There isn't a television in my bedroom.",
+
+                audioText:
+                    "There isn't a television in my bedroom.",
+
+                modelAnswer:
+                    "There isn't a television in my bedroom.",
+
+                explanation:
+                    "Practise using the negative form there isn't."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Listen and repeat the complete sentence.",
+
+                question:
+                    "My favourite room is the kitchen.",
+
+                audioText:
+                    "My favourite room is the kitchen.",
+
+                modelAnswer:
+                    "My favourite room is the kitchen.",
+
+                explanation:
+                    "Use favourite to talk about something you like most."
+            },
+
+            /* =====================================
+               PART 3 — EVERYDAY CONVERSATIONS
+               ===================================== */
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Part 3 of 4 — Listen to the question and answer aloud.",
+
+                question:
+                    "Do you live in a house or an apartment?",
+
+                audioText:
+                    "Do you live in a house or an apartment?",
+
+                modelAnswer:
+                    "I live in an apartment.",
+
+                explanation:
+                    "Give a complete sentence using I live in."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Answer the question using your own information.",
+
+                question:
+                    "How many bedrooms are there in your home?",
+
+                audioText:
+                    "How many bedrooms are there in your home?",
+
+                modelAnswer:
+                    "There are two bedrooms in my home.",
+
+                explanation:
+                    "Use there is for one bedroom and there are for two or more."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Answer the question using your own information.",
+
+                question:
+                    "What is in your living room?",
+
+                audioText:
+                    "What is in your living room?",
+
+                modelAnswer:
+                    "There is a sofa, a television and a small table.",
+
+                explanation:
+                    "Name two or three objects in your living room."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Answer the question in a complete sentence.",
+
+                question:
+                    "Where do you keep your clothes?",
+
+                audioText:
+                    "Where do you keep your clothes?",
+
+                modelAnswer:
+                    "I keep my clothes in a wardrobe.",
+
+                explanation:
+                    "Use in to describe where your clothes are."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Answer the question and give a reason.",
+
+                question:
+                    "What is your favourite room and why?",
+
+                audioText:
+                    "What is your favourite room and why?",
+
+                modelAnswer:
+                    "My favourite room is my bedroom because it is quiet and comfortable.",
+
+                explanation:
+                    "Use because to explain your answer."
+            },
+
+            /* =====================================
+               PART 4 — INDEPENDENT SPEAKING
+               ===================================== */
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Part 4 of 4 — Speak for 20 to 30 seconds.",
+
+                emoji: "🛏️",
+
+                question:
+                    "Describe your bedroom.",
+
+                passage:
+                    "Talk about its size, colours, furniture and the location of objects.",
+
+                modelAnswer:
+                    "My bedroom is small but comfortable. There is a bed next to the window. There is a desk and a chair. My clothes are in a wardrobe. The walls are white.",
+
+                explanation:
+                    "Try to use at least four complete sentences."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Speak for 20 to 30 seconds.",
+
+                emoji: "🍳",
+
+                question:
+                    "Describe your kitchen.",
+
+                passage:
+                    "Talk about the furniture, kitchen appliances and what you do there.",
+
+                modelAnswer:
+                    "My kitchen is bright. There is a fridge and an oven. There are four chairs and a table. I cook dinner in the kitchen every evening.",
+
+                explanation:
+                    "Include furniture and everyday activities."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Imagine you are talking to a landlord.",
+
+                emoji: "🏡",
+
+                question:
+                    "Ask three questions about a house for rent.",
+
+                passage:
+                    "Ask about bedrooms, furniture and the monthly rent.",
+
+                modelAnswer:
+                    "How many bedrooms are there? Is there any furniture? How much is the monthly rent?",
+
+                explanation:
+                    "Practise forming three different questions."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Speak for 30 to 45 seconds.",
+
+                question:
+                    "Describe your dream home.",
+
+                passage:
+                    "Talk about the rooms, furniture, garden and location.",
+
+                modelAnswer:
+                    "My dream home is a big house. There are four bedrooms and two bathrooms. There is a modern kitchen and a large living room. There is a beautiful garden behind the house.",
+
+                explanation:
+                    "Use your imagination and familiar vocabulary."
+            },
+
+            {
+                type: "speaking",
+
+                instructions:
+                    "Final speaking challenge — Speak for 30 to 60 seconds.",
+
+                emoji: "🏠",
+
+                question:
+                    "Tell me about your home.",
+
+                passage:
+                    "Where do you live? Who lives with you? How many rooms are there? What is your favourite room? Why do you like your home?",
+
+                modelAnswer:
+                    "I live in an apartment with my family. There are two bedrooms, a kitchen, a bathroom and a living room. My favourite room is the living room because I can relax there. There is a comfortable sofa and a television. I like my home because my family is there.",
+
+                explanation:
+                    "Try to speak independently without reading the model answer."
+            }
+
+        ]
+
+    }
+
+});
