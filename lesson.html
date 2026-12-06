@@ -120,7 +120,7 @@
 
         <h2>Lesson completed!</h2>
 
-        <p id="result-message"></p>
+        <p id="result-message" aria-live="polite"></p>
 
         <div id="final-score" class="final-score"></div>
 
@@ -152,7 +152,7 @@
 
         <h2>Preparing your lesson...</h2>
 
-        <p>The interactive lesson will appear here.</p>
+        <p>Connecting to your FluentSteps account.</p>
 
     </section>
 
@@ -180,7 +180,23 @@
 
 </footer>
 
+<!-- =====================================
+     SUPABASE CONNECTION
+     ===================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    defer>
+</script>
+
+<script src="supabase-client.js" defer></script>
+
+<!-- =====================================
+     LESSON DATABASE AND ENGINE
+     ===================================== -->
+
 <script src="lessons.js" defer></script>
+
 <script src="engine.js" defer></script>
 
 </body>
