@@ -659,3 +659,659 @@ window.FluentStepsLessons = {
     }
 
 };
+
+
+/* =========================================
+   UNIT 01 — LISTENING
+   ========================================= */
+
+Object.assign(window.FluentStepsLessons, {
+
+    "a1-unit01-listening": {
+
+        level: "A1",
+        unit: "UNIT 01",
+        skill: "LISTENING",
+
+        title: "Listening — Home & Furniture",
+
+        description:
+            "Develop your listening skills through words, sentences, conversations and descriptions of homes.",
+
+        backLink: "a1-unit01.html",
+
+        materialTitle: "Prepare for listening practice",
+
+        shuffleQuestions: false,
+
+        material: `
+
+            <h3>🎧 Learning objectives</h3>
+
+            <p>By the end of this lesson, you will be able to:</p>
+
+            <ul>
+                <li>Recognise common furniture and household words.</li>
+                <li>Understand simple descriptions of rooms.</li>
+                <li>Identify numbers, colours and locations.</li>
+                <li>Understand short everyday conversations.</li>
+                <li>Find important information in spoken English.</li>
+            </ul>
+
+            <h3>1. Key vocabulary</h3>
+
+            <table>
+                <tr>
+                    <th>Word</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>Upstairs</td>
+                    <td>On a higher floor</td>
+                </tr>
+                <tr>
+                    <td>Downstairs</td>
+                    <td>On a lower floor</td>
+                </tr>
+                <tr>
+                    <td>Next to</td>
+                    <td>Beside something</td>
+                </tr>
+                <tr>
+                    <td>Opposite</td>
+                    <td>Facing something</td>
+                </tr>
+                <tr>
+                    <td>Between</td>
+                    <td>In the middle of two things</td>
+                </tr>
+                <tr>
+                    <td>Behind</td>
+                    <td>At the back of something</td>
+                </tr>
+                <tr>
+                    <td>In front of</td>
+                    <td>Before something in position</td>
+                </tr>
+                <tr>
+                    <td>Favourite</td>
+                    <td>The thing you like most</td>
+                </tr>
+            </table>
+
+            <h3>2. Useful listening phrases</h3>
+
+            <div class="example-box">
+
+                <p>There is a sofa in the living room.</p>
+
+                <p>There are two bedrooms upstairs.</p>
+
+                <p>The lamp is next to the bed.</p>
+
+                <p>My favourite room is the kitchen.</p>
+
+                <p>We live in a small apartment.</p>
+
+            </div>
+
+            <h3>3. Lesson structure</h3>
+
+            <table>
+                <tr>
+                    <th>Part</th>
+                    <th>Activity</th>
+                    <th>Questions</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Recognise words</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Understand sentences</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Understand conversations</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Understand descriptions</td>
+                    <td>5</td>
+                </tr>
+            </table>
+
+            <h3>4. How to practise</h3>
+
+            <div class="rule-box">
+
+                <p>1. Read the question carefully.</p>
+
+                <p>2. Press the Listen button.</p>
+
+                <p>3. Listen for important words.</p>
+
+                <p>4. Listen again if necessary.</p>
+
+                <p>5. Select the correct answer.</p>
+
+                <p>6. Read the explanation after answering.</p>
+
+            </div>
+
+            <div class="tip-box">
+
+                <strong>Listening tip:</strong>
+
+                You do not need to understand every word.
+                Focus on the information you need to answer
+                the question, such as a number, colour,
+                object or location.
+
+            </div>
+
+        `,
+
+        questions: [
+
+            /* =====================================
+               PART 1 — RECOGNISE WORDS
+               ===================================== */
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 1 of 4 — Recognise words. Listen and select the word you hear.",
+
+                audioText: "Wardrobe",
+
+                question: "Which word do you hear?",
+
+                options: [
+                    "Window",
+                    "Wardrobe",
+                    "Bathroom",
+                    "Bookshelf"
+                ],
+
+                answer: "Wardrobe",
+
+                explanation:
+                    "You heard: Wardrobe. A wardrobe is used for keeping clothes."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 1 of 4 — Recognise words.",
+
+                audioText: "Curtains",
+
+                question: "Which word do you hear?",
+
+                options: [
+                    "Carpet",
+                    "Cupboard",
+                    "Curtains",
+                    "Kitchen"
+                ],
+
+                answer: "Curtains",
+
+                explanation:
+                    "You heard: Curtains. Curtains are used to cover windows."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 1 of 4 — Recognise words.",
+
+                audioText: "Armchair",
+
+                question: "Which word do you hear?",
+
+                options: [
+                    "Armchair",
+                    "Apartment",
+                    "Carpet",
+                    "Bathroom"
+                ],
+
+                answer: "Armchair",
+
+                explanation:
+                    "You heard: Armchair. An armchair is a comfortable chair with arms."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 1 of 4 — Recognise words.",
+
+                audioText: "Dining room",
+
+                question: "Which room do you hear?",
+
+                options: [
+                    "Living room",
+                    "Bedroom",
+                    "Bathroom",
+                    "Dining room"
+                ],
+
+                answer: "Dining room",
+
+                explanation:
+                    "You heard: Dining room. This is a room where people eat meals."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 1 of 4 — Recognise words.",
+
+                audioText: "Washing machine",
+
+                question: "Which household object do you hear?",
+
+                options: [
+                    "Washing machine",
+                    "Bookshelf",
+                    "Fridge",
+                    "Oven"
+                ],
+
+                answer: "Washing machine",
+
+                explanation:
+                    "You heard: Washing machine. We use it to wash clothes."
+            },
+
+            /* =====================================
+               PART 2 — UNDERSTAND SENTENCES
+               ===================================== */
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 2 of 4 — Understand sentences. Listen for the correct information.",
+
+                audioText:
+                    "There is a blue sofa in the living room.",
+
+                question: "What colour is the sofa?",
+
+                options: [
+                    "Green",
+                    "Blue",
+                    "Brown",
+                    "White"
+                ],
+
+                answer: "Blue",
+
+                explanation:
+                    "The speaker says: There is a blue sofa in the living room."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 2 of 4 — Understand sentences.",
+
+                audioText:
+                    "There are four chairs in the kitchen.",
+
+                question: "How many chairs are there?",
+
+                options: [
+                    "Two",
+                    "Three",
+                    "Four",
+                    "Five"
+                ],
+
+                answer: "Four",
+
+                explanation:
+                    "The speaker says there are four chairs in the kitchen."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 2 of 4 — Understand sentences.",
+
+                audioText:
+                    "The shoes are under the bed.",
+
+                question: "Where are the shoes?",
+
+                options: [
+                    "On the bed",
+                    "Under the bed",
+                    "Next to the door",
+                    "In the wardrobe"
+                ],
+
+                answer: "Under the bed",
+
+                explanation:
+                    "The speaker says: The shoes are under the bed."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 2 of 4 — Understand sentences.",
+
+                audioText:
+                    "There is a large mirror next to the bathroom door.",
+
+                question: "Where is the mirror?",
+
+                options: [
+                    "Above the bed",
+                    "Behind the sofa",
+                    "Next to the bathroom door",
+                    "Under the table"
+                ],
+
+                answer: "Next to the bathroom door",
+
+                explanation:
+                    "The mirror is next to the bathroom door. Next to means beside."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 2 of 4 — Understand sentences.",
+
+                audioText:
+                    "There are two bedrooms upstairs and a kitchen downstairs.",
+
+                question: "What is downstairs?",
+
+                options: [
+                    "The kitchen",
+                    "Two bedrooms",
+                    "The bathroom",
+                    "The garden"
+                ],
+
+                answer: "The kitchen",
+
+                explanation:
+                    "The bedrooms are upstairs, but the kitchen is downstairs."
+            },
+
+            /* =====================================
+               PART 3 — UNDERSTAND CONVERSATIONS
+               ===================================== */
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 3 of 4 — Understand conversations. Listen to the question and reply.",
+
+                audioText:
+                    "Where are my keys? ... They are on the kitchen table.",
+
+                question: "Where are the keys?",
+
+                options: [
+                    "In the bedroom",
+                    "On the kitchen table",
+                    "Under the sofa",
+                    "Next to the television"
+                ],
+
+                answer: "On the kitchen table",
+
+                explanation:
+                    "Conversation: Where are my keys? They are on the kitchen table."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 3 of 4 — Understand conversations.",
+
+                audioText:
+                    "Is there a television in your bedroom? ... No, there isn't. There is a television in the living room.",
+
+                question: "Where is the television?",
+
+                options: [
+                    "In the bedroom",
+                    "In the kitchen",
+                    "In the living room",
+                    "In the bathroom"
+                ],
+
+                answer: "In the living room",
+
+                explanation:
+                    "There is no television in the bedroom. The television is in the living room."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 3 of 4 — Understand conversations.",
+
+                audioText:
+                    "How many bedrooms are there in your house? ... There are three bedrooms.",
+
+                question: "How many bedrooms are there?",
+
+                options: [
+                    "One",
+                    "Two",
+                    "Three",
+                    "Four"
+                ],
+
+                answer: "Three",
+
+                explanation:
+                    "The answer to the question is: There are three bedrooms."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 3 of 4 — Understand conversations.",
+
+                audioText:
+                    "What is your favourite room? ... My favourite room is the kitchen. I love cooking.",
+
+                question: "What is the person's favourite room?",
+
+                options: [
+                    "The bedroom",
+                    "The kitchen",
+                    "The bathroom",
+                    "The living room"
+                ],
+
+                answer: "The kitchen",
+
+                explanation:
+                    "The person's favourite room is the kitchen because they love cooking."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 3 of 4 — Understand conversations.",
+
+                audioText:
+                    "Do you have a garden? ... No, but we have a small balcony.",
+
+                question: "What does the person have?",
+
+                options: [
+                    "A large garden",
+                    "A small garden",
+                    "A small balcony",
+                    "A garage"
+                ],
+
+                answer: "A small balcony",
+
+                explanation:
+                    "The person does not have a garden, but they have a small balcony."
+            },
+
+            /* =====================================
+               PART 4 — UNDERSTAND DESCRIPTIONS
+               ===================================== */
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 4 of 4 — Understand descriptions. Listen carefully to the whole description.",
+
+                audioText:
+                    "Hello. My name is Emma. I live in a small apartment. There are two bedrooms, a kitchen and a living room. My favourite room is the living room.",
+
+                question: "Where does Emma live?",
+
+                options: [
+                    "In a large house",
+                    "In a small apartment",
+                    "In a hotel",
+                    "In a big apartment"
+                ],
+
+                answer: "In a small apartment",
+
+                explanation:
+                    "Emma says: I live in a small apartment."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 4 of 4 — Understand descriptions.",
+
+                audioText:
+                    "This is my bedroom. There is a large bed next to the window. There is a small desk and a chair. My books are on the desk.",
+
+                question: "Where are the books?",
+
+                options: [
+                    "On the bed",
+                    "In the wardrobe",
+                    "On the desk",
+                    "Under the chair"
+                ],
+
+                answer: "On the desk",
+
+                explanation:
+                    "The speaker says: My books are on the desk."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 4 of 4 — Understand descriptions.",
+
+                audioText:
+                    "Our kitchen is small but nice. There is a white fridge and a black oven. There is a round table with three chairs.",
+
+                question: "What colour is the oven?",
+
+                options: [
+                    "White",
+                    "Black",
+                    "Blue",
+                    "Grey"
+                ],
+
+                answer: "Black",
+
+                explanation:
+                    "The fridge is white, but the oven is black."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 4 of 4 — Understand descriptions.",
+
+                audioText:
+                    "My living room is very comfortable. There is a green sofa opposite the television. There are two lamps next to the sofa. There is a carpet on the floor.",
+
+                question: "How many lamps are there?",
+
+                options: [
+                    "One",
+                    "Two",
+                    "Three",
+                    "Four"
+                ],
+
+                answer: "Two",
+
+                explanation:
+                    "There are two lamps next to the sofa."
+            },
+
+            {
+                type: "listening",
+
+                instructions:
+                    "Part 4 of 4 — Understand descriptions.",
+
+                audioText:
+                    "We live in a house with three bedrooms. There is a small garden behind the house. There is a garage next to the house. My favourite place is the garden because I like flowers.",
+
+                question: "Where is the garden?",
+
+                options: [
+                    "In front of the house",
+                    "Next to the garage",
+                    "Behind the house",
+                    "Between two houses"
+                ],
+
+                answer: "Behind the house",
+
+                explanation:
+                    "The speaker says: There is a small garden behind the house."
+            }
+
+        ]
+
+    }
+
+});
+
