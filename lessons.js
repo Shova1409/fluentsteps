@@ -343,123 +343,9 @@ window.FluentStepsLessons = {
         shuffleQuestions: false,
 
         material: `
-
-            <h3>1. There is / There are</h3>
-
-            <p>
-                We use there is and there are to say
-                that something exists in a place.
-            </p>
-
-            <div class="rule-box">
-
-                <strong>There is + singular noun</strong>
-
-                <p>There is a sofa in the living room.</p>
-                <p>There is a bed in the bedroom.</p>
-
-                <strong>There are + plural noun</strong>
-
-                <p>There are two chairs in the kitchen.</p>
-                <p>There are three windows in my house.</p>
-
-            </div>
-
-            <h3>2. Negative sentences</h3>
-
-            <table>
-
-                <tr>
-                    <th>Positive</th>
-                    <th>Negative</th>
-                </tr>
-
-                <tr>
-                    <td>There is a TV.</td>
-                    <td>There isn't a TV.</td>
-                </tr>
-
-                <tr>
-                    <td>There are chairs.</td>
-                    <td>There aren't any chairs.</td>
-                </tr>
-
-            </table>
-
-            <h3>3. Questions</h3>
-
-            <div class="example-box">
-
-                <p>Is there a garden?</p>
-                <p>Yes, there is.</p>
-                <p>No, there isn't.</p>
-
-                <p>Are there two bedrooms?</p>
-                <p>Yes, there are.</p>
-                <p>No, there aren't.</p>
-
-            </div>
-
-            <h3>4. Prepositions of place</h3>
-
-            <table>
-
-                <tr>
-                    <th>Preposition</th>
-                    <th>Example</th>
-                </tr>
-
-                <tr>
-                    <td>In</td>
-                    <td>The books are in the cupboard.</td>
-                </tr>
-
-                <tr>
-                    <td>On</td>
-                    <td>The lamp is on the table.</td>
-                </tr>
-
-                <tr>
-                    <td>Under</td>
-                    <td>The shoes are under the bed.</td>
-                </tr>
-
-                <tr>
-                    <td>Next to</td>
-                    <td>The chair is next to the desk.</td>
-                </tr>
-
-                <tr>
-                    <td>Behind</td>
-                    <td>The garden is behind the house.</td>
-                </tr>
-
-                <tr>
-                    <td>In front of</td>
-                    <td>The car is in front of the house.</td>
-                </tr>
-
-                <tr>
-                    <td>Between</td>
-                    <td>The table is between two chairs.</td>
-                </tr>
-
-                <tr>
-                    <td>Above</td>
-                    <td>The clock is above the door.</td>
-                </tr>
-
-            </table>
-
-            <div class="tip-box">
-
-                <strong>Remember:</strong>
-
-                Use there is with one thing and
-                there are with two or more things.
-
-            </div>
-
+<style>
+.grammar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 28px}.grammar-card{border:1px solid #e2e8f0;border-radius:16px;padding:14px;text-align:center;background:white;min-width:0}.grammar-card img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#f5f3ff}.grammar-card strong{display:block;color:#4338ca;font-size:19px;margin:8px 0}.grammar-card p{margin:8px 0}.grammar-listen{padding:7px 12px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer}.grammar-rule{padding:16px;border-radius:12px;margin:12px 0;background:#f5f3ff}.grammar-rule.positive{background:#ecfdf5}.grammar-rule.negative{background:#fff1f2}.grammar-rule.question{background:#eff6ff}@media(max-width:520px){.grammar-grid{grid-template-columns:1fr}}
+</style><h3>1. There is / There are</h3><p>Use these structures to say that something exists in a place.</p><div class="grammar-grid"><div class="grammar-card"><img src="assets/grammar/there-is.webp" alt="There is a sofa in the living room." loading="lazy"><strong>There is + singular noun</strong><p>There is a sofa in the living room.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="There is a sofa in the living room.">🔊 Listen</button><p>One thing.</p></div><div class="grammar-card"><img src="assets/grammar/there-are.webp" alt="There are chairs in the dining room." loading="lazy"><strong>There are + plural noun</strong><p>There are chairs in the dining room.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="There are chairs in the dining room.">🔊 Listen</button><p>Two or more things.</p></div></div><h3>2. Positive sentences</h3><div class="grammar-rule positive"><p>There is a bed in the bedroom. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="There is a bed in the bedroom.">🔊 Listen</button></p><p>There are two chairs in the kitchen. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="There are two chairs in the kitchen.">🔊 Listen</button></p></div><h3>3. Negative sentences</h3><div class="grammar-rule negative"><p>There isn't a TV. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="There isn't a TV.">🔊 Listen</button></p><p>There aren't any chairs. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="There aren't any chairs.">🔊 Listen</button></p></div><h3>4. Questions and short answers</h3><div class="grammar-rule question"><p>Is there a garden? <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="Is there a garden?">🔊 Listen</button></p><p>Yes, there is. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="Yes, there is.">🔊 Listen</button></p><p>No, there isn't. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="No, there isn't.">🔊 Listen</button></p><p>Are there two bedrooms? <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="Are there two bedrooms?">🔊 Listen</button></p><p>Yes, there are. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="Yes, there are.">🔊 Listen</button></p><p>No, there aren't. <button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="No, there aren't.">🔊 Listen</button></p></div><h3>5. Prepositions of place</h3><p>Look at the cat and learn where it is.</p><div class="grammar-grid"><div class="grammar-card"><img src="assets/grammar/in.webp" alt="The cat is in the box." loading="lazy"><strong>In</strong><p>The cat is in the box.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is in the box.">🔊 Listen</button><p></p></div><div class="grammar-card"><img src="assets/grammar/on.webp" alt="The cat is on the box." loading="lazy"><strong>On</strong><p>The cat is on the box.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is on the box.">🔊 Listen</button><p></p></div><div class="grammar-card"><img src="assets/grammar/under.webp" alt="The cat is under the table." loading="lazy"><strong>Under</strong><p>The cat is under the table.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is under the table.">🔊 Listen</button><p></p></div><div class="grammar-card"><img src="assets/grammar/next-to.webp" alt="The cat is next to the box." loading="lazy"><strong>Next to</strong><p>The cat is next to the box.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is next to the box.">🔊 Listen</button><p></p></div><div class="grammar-card"><img src="assets/grammar/behind.webp" alt="The cat is behind the box." loading="lazy"><strong>Behind</strong><p>The cat is behind the box.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is behind the box.">🔊 Listen</button><p></p></div><div class="grammar-card"><img src="assets/grammar/in-front-of.webp" alt="The cat is in front of the box." loading="lazy"><strong>In front of</strong><p>The cat is in front of the box.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is in front of the box.">🔊 Listen</button><p></p></div><div class="grammar-card"><img src="assets/grammar/between.webp" alt="The cat is between two boxes." loading="lazy"><strong>Between</strong><p>The cat is between two boxes.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is between two boxes.">🔊 Listen</button><p></p></div><div class="grammar-card"><img src="assets/grammar/above.webp" alt="The cat is above the box." loading="lazy"><strong>Above</strong><p>The cat is above the box.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="The cat is above the box.">🔊 Listen</button><p></p></div></div><h3>6. Describe a room</h3><div class="grammar-card"><img src="assets/grammar/living-room.webp" alt="There is a sofa in the living room." loading="lazy"><strong>Look and listen</strong><p>There is a sofa in the living room.</p><button type="button" class="grammar-listen" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.sentence);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}" data-sentence="There is a sofa in the living room.">🔊 Listen</button><p>Try to describe three more things in the picture.</p></div><div class="tip-box"><strong>Remember:</strong> Use there is with a singular countable noun and there are with plural nouns.</div>
         `,
 
         questions: [
@@ -558,53 +444,15 @@ window.FluentStepsLessons = {
                 explanation: "Four chairs is plural."
             },
 
-            {
-                type: "multiple-choice",
-                question: "The lamp is resting _____ the table.",
-                options: ["on", "in", "under"],
-                answer: "on",
-                explanation: "On means touching the top surface."
-            },
+            {"type": "picture", "image": "assets/grammar/on.webp", "imageAlt": "A cat and the box", "question": "The cat is _____ the box.", "options": ["on", "in", "under"], "answer": "on", "explanation": "The cat is on the box."},
 
-            {
-                type: "multiple-choice",
-                question: "The milk is _____ the fridge.",
-                options: ["on", "in", "above"],
-                answer: "in",
-                explanation: "In means inside something."
-            },
+            {"type": "picture", "image": "assets/grammar/in.webp", "imageAlt": "A cat and the box", "question": "The cat is _____ the box.", "options": ["in", "on", "under"], "answer": "in", "explanation": "The cat is in the box."},
 
-            {
-                type: "multiple-choice",
-                question: "The shoes are below the bed, on the floor. They are _____ the bed.",
-                options: ["under", "on", "above"],
-                answer: "under",
-                explanation: "Under means below something."
-            },
+            {"type": "picture", "image": "assets/grammar/under.webp", "imageAlt": "A cat and the table", "question": "The cat is _____ the table.", "options": ["under", "in", "on"], "answer": "under", "explanation": "The cat is under the table."},
 
-            {
-                type: "multiple-choice",
-                question: "The chair is beside the desk. It is _____ the desk.",
-                options: [
-                    "next to",
-                    "under",
-                    "in"
-                ],
-                answer: "next to",
-                explanation: "Next to means beside something."
-            },
+            {"type": "picture", "image": "assets/grammar/next-to.webp", "imageAlt": "A cat and the box", "question": "The cat is _____ the box.", "options": ["next to", "in", "on"], "answer": "next to", "explanation": "The cat is next to the box."},
 
-            {
-                type: "multiple-choice",
-                question: "The table has a chair on each side. It is _____ the chairs.",
-                options: [
-                    "above",
-                    "between",
-                    "under"
-                ],
-                answer: "between",
-                explanation: "Between means in the middle of two things."
-            },
+            {"type": "picture", "image": "assets/grammar/between.webp", "imageAlt": "A cat and two boxes", "question": "The cat is _____ two boxes.", "options": ["between", "in", "on"], "answer": "between", "explanation": "The cat is between two boxes."},
 
             {
                 type: "sentence-building",
