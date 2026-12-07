@@ -1,4 +1,3 @@
-
 /* =========================================
    FluentSteps — Educational Content
    A1 · Unit 01 · Home & Furniture
@@ -547,135 +546,7 @@ Object.assign(window.FluentStepsLessons, {
         shuffleQuestions: false,
 
         material: `
-
-            <h3>🎧 Learning objectives</h3>
-
-            <p>By the end of this lesson, you will be able to:</p>
-
-            <ul>
-                <li>Recognise common furniture and household words.</li>
-                <li>Understand simple descriptions of rooms.</li>
-                <li>Identify numbers, colours and locations.</li>
-                <li>Understand short everyday conversations.</li>
-                <li>Find important information in spoken English.</li>
-            </ul>
-
-            <h3>1. Key vocabulary</h3>
-
-            <table>
-                <tr>
-                    <th>Word</th>
-                    <th>Meaning</th>
-                </tr>
-                <tr>
-                    <td>Upstairs</td>
-                    <td>On a higher floor</td>
-                </tr>
-                <tr>
-                    <td>Downstairs</td>
-                    <td>On a lower floor</td>
-                </tr>
-                <tr>
-                    <td>Next to</td>
-                    <td>Beside something</td>
-                </tr>
-                <tr>
-                    <td>Opposite</td>
-                    <td>Facing something</td>
-                </tr>
-                <tr>
-                    <td>Between</td>
-                    <td>In the middle of two things</td>
-                </tr>
-                <tr>
-                    <td>Behind</td>
-                    <td>At the back of something</td>
-                </tr>
-                <tr>
-                    <td>In front of</td>
-                    <td>Before something in position</td>
-                </tr>
-                <tr>
-                    <td>Favourite</td>
-                    <td>The thing you like most</td>
-                </tr>
-            </table>
-
-            <h3>2. Useful listening phrases</h3>
-
-            <div class="example-box">
-
-                <p>There is a sofa in the living room.</p>
-
-                <p>There are two bedrooms upstairs.</p>
-
-                <p>The lamp is next to the bed.</p>
-
-                <p>My favourite room is the kitchen.</p>
-
-                <p>We live in a small apartment.</p>
-
-            </div>
-
-            <h3>3. Lesson structure</h3>
-
-            <table>
-                <tr>
-                    <th>Part</th>
-                    <th>Activity</th>
-                    <th>Questions</th>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td>Recognise words</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Understand sentences</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Understand conversations</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Understand descriptions</td>
-                    <td>5</td>
-                </tr>
-            </table>
-
-            <h3>4. How to practise</h3>
-
-            <div class="rule-box">
-
-                <p>1. Read the question carefully.</p>
-
-                <p>2. Press the Listen button.</p>
-
-                <p>3. Listen for important words.</p>
-
-                <p>4. Listen again if necessary.</p>
-
-                <p>5. Select the correct answer.</p>
-
-                <p>6. Read the explanation after answering.</p>
-
-            </div>
-
-            <div class="tip-box">
-
-                <strong>Listening tip:</strong>
-
-                You do not need to understand every word.
-                Focus on the information you need to answer
-                the question, such as a number, colour,
-                object or location.
-
-            </div>
-
+<style>.listen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 24px}.listen-card{border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:white;min-width:0}.listen-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f5f3ff;border-radius:10px}.listen-card strong{display:block;color:#4338ca;margin:8px 0}.listen-card p{margin:8px 0}.listen-demo{padding:8px 12px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer}.listen-stage{font-size:13px;color:#4338ca;font-weight:600}@media(max-width:520px){.listen-grid{grid-template-columns:1fr}}</style><h3>🎧 Your listening journey</h3><p>Practise recognising words, understanding sentences and finding key information in conversations and descriptions.</p><div class="listen-grid"><div class="listen-card"><img src="assets/vocabulary/wardrobe.webp" alt="" loading="lazy"><span class="listen-stage">PART 1 · 5 QUESTIONS</span><strong>Listen and identify</strong><p>Choose the picture that matches the word.</p></div><div class="listen-card"><img src="assets/vocabulary/sofa.webp" alt="" loading="lazy"><span class="listen-stage">PART 2 · 5 QUESTIONS</span><strong>Understand sentences</strong><p>Listen for colours, numbers and locations.</p></div><div class="listen-card"><img src="assets/vocabulary/kitchen.webp" alt="" loading="lazy"><span class="listen-stage">PART 3 · 5 QUESTIONS</span><strong>Everyday conversations</strong><p>Listen to a question and its reply.</p></div><div class="listen-card"><img src="assets/vocabulary/house.webp" alt="" loading="lazy"><span class="listen-stage">PART 4 · 5 QUESTIONS</span><strong>Understand descriptions</strong><p>Find important details in a longer recording.</p></div></div><h3>1. Warm up your ears</h3><p>Listen to each expression and repeat it aloud.</p><div class="listen-grid"><div class="listen-card"><strong>Upstairs</strong><p>On a higher floor</p><button type="button" class="listen-demo" data-audio="Upstairs" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><strong>Downstairs</strong><p>On a lower floor</p><button type="button" class="listen-demo" data-audio="Downstairs" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/grammar/next-to.webp" alt="" loading="lazy"><strong>Next to</strong><p>Beside something</p><button type="button" class="listen-demo" data-audio="Next to" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><strong>Opposite</strong><p>Facing something</p><button type="button" class="listen-demo" data-audio="Opposite" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/grammar/between.webp" alt="" loading="lazy"><strong>Between</strong><p>In the middle of two things</p><button type="button" class="listen-demo" data-audio="Between" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/grammar/behind.webp" alt="" loading="lazy"><strong>Behind</strong><p>At the back of something</p><button type="button" class="listen-demo" data-audio="Behind" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/grammar/in-front-of.webp" alt="" loading="lazy"><strong>In front of</strong><p>Before something in position</p><button type="button" class="listen-demo" data-audio="In front of" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><strong>Favourite</strong><p>The thing you like most</p><button type="button" class="listen-demo" data-audio="Favourite" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div></div><h3>2. Listen to useful sentences</h3><div class="listen-grid"><div class="listen-card"><img src="assets/vocabulary/living-room.webp" alt="" loading="lazy"><p>There is a sofa in the living room.</p><button type="button" class="listen-demo" data-audio="There is a sofa in the living room." onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/vocabulary/bedroom.webp" alt="" loading="lazy"><p>There are two bedrooms upstairs.</p><button type="button" class="listen-demo" data-audio="There are two bedrooms upstairs." onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/vocabulary/lamp.webp" alt="" loading="lazy"><p>The lamp is next to the bed.</p><button type="button" class="listen-demo" data-audio="The lamp is next to the bed." onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/vocabulary/kitchen.webp" alt="" loading="lazy"><p>My favourite room is the kitchen.</p><button type="button" class="listen-demo" data-audio="My favourite room is the kitchen." onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="listen-card"><img src="assets/vocabulary/apartment.webp" alt="" loading="lazy"><p>We live in a small apartment.</p><button type="button" class="listen-demo" data-audio="We live in a small apartment." onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div></div><h3>3. How to practise</h3><div class="tip-box"><p>Read the question, listen at normal speed, and replay at slow speed if needed. Focus on the key words rather than every word. Choose an answer, then read the transcript and explanation.</p><strong>20 questions · 4 parts · Progress saved to your account</strong></div>
         `,
 
         questions: [
@@ -688,11 +559,11 @@ Object.assign(window.FluentStepsLessons, {
                 type: "listening",
 
                 instructions:
-                    "Part 1 of 4 — Recognise words. Listen and select the word you hear.",
+                    "Part 1 of 4 — Listen and identify. Select the matching picture.",
 
                 audioText: "Wardrobe",
 
-                question: "Which word do you hear?",
+                question: "Which picture matches the word?",
 
                 options: [
                     "Window",
@@ -700,6 +571,7 @@ Object.assign(window.FluentStepsLessons, {
                     "Bathroom",
                     "Bookshelf"
                 ],
+                optionImages: {"Window": "assets/vocabulary/window.webp", "Wardrobe": "assets/vocabulary/wardrobe.webp", "Bathroom": "assets/vocabulary/bathroom.webp", "Bookshelf": "assets/vocabulary/bookshelf.webp"},
 
                 answer: "Wardrobe",
 
@@ -711,11 +583,11 @@ Object.assign(window.FluentStepsLessons, {
                 type: "listening",
 
                 instructions:
-                    "Part 1 of 4 — Recognise words.",
+                    "Part 1 of 4 — Listen and identify. Select the matching picture.",
 
                 audioText: "Curtains",
 
-                question: "Which word do you hear?",
+                question: "Which picture matches the word?",
 
                 options: [
                     "Carpet",
@@ -723,6 +595,7 @@ Object.assign(window.FluentStepsLessons, {
                     "Curtains",
                     "Kitchen"
                 ],
+                optionImages: {"Carpet": "assets/vocabulary/carpet.webp", "Cupboard": "assets/vocabulary/cupboard.webp", "Curtains": "assets/vocabulary/curtains.webp", "Kitchen": "assets/vocabulary/kitchen.webp"},
 
                 answer: "Curtains",
 
@@ -734,11 +607,11 @@ Object.assign(window.FluentStepsLessons, {
                 type: "listening",
 
                 instructions:
-                    "Part 1 of 4 — Recognise words.",
+                    "Part 1 of 4 — Listen and identify. Select the matching picture.",
 
                 audioText: "Armchair",
 
-                question: "Which word do you hear?",
+                question: "Which picture matches the word?",
 
                 options: [
                     "Armchair",
@@ -746,6 +619,7 @@ Object.assign(window.FluentStepsLessons, {
                     "Carpet",
                     "Bathroom"
                 ],
+                optionImages: {"Armchair": "assets/vocabulary/armchair.webp", "Apartment": "assets/vocabulary/apartment.webp", "Carpet": "assets/vocabulary/carpet.webp", "Bathroom": "assets/vocabulary/bathroom.webp"},
 
                 answer: "Armchair",
 
@@ -757,11 +631,11 @@ Object.assign(window.FluentStepsLessons, {
                 type: "listening",
 
                 instructions:
-                    "Part 1 of 4 — Recognise words.",
+                    "Part 1 of 4 — Listen and identify. Select the matching picture.",
 
                 audioText: "Dining room",
 
-                question: "Which room do you hear?",
+                question: "Which room matches the audio?",
 
                 options: [
                     "Living room",
@@ -769,6 +643,7 @@ Object.assign(window.FluentStepsLessons, {
                     "Bathroom",
                     "Dining room"
                 ],
+                optionImages: {"Living room": "assets/vocabulary/living-room.webp", "Bedroom": "assets/vocabulary/bedroom.webp", "Bathroom": "assets/vocabulary/bathroom.webp", "Dining room": "assets/vocabulary/dining-room.webp"},
 
                 answer: "Dining room",
 
@@ -780,11 +655,11 @@ Object.assign(window.FluentStepsLessons, {
                 type: "listening",
 
                 instructions:
-                    "Part 1 of 4 — Recognise words.",
+                    "Part 1 of 4 — Listen and identify. Select the matching picture.",
 
                 audioText: "Washing machine",
 
-                question: "Which household object do you hear?",
+                question: "Which object matches the audio?",
 
                 options: [
                     "Washing machine",
@@ -792,6 +667,7 @@ Object.assign(window.FluentStepsLessons, {
                     "Fridge",
                     "Oven"
                 ],
+                optionImages: {"Washing machine": "assets/vocabulary/washing-machine.webp", "Bookshelf": "assets/vocabulary/bookshelf.webp", "Fridge": "assets/vocabulary/fridge.webp", "Oven": "assets/vocabulary/oven.webp"},
 
                 answer: "Washing machine",
 
@@ -935,6 +811,7 @@ Object.assign(window.FluentStepsLessons, {
 
                 audioText:
                     "Where are my keys? ... They are on the kitchen table.",
+                dialogue: ["Where are my keys?", "They are on the kitchen table."],
 
                 question: "Where are the keys?",
 
@@ -959,6 +836,7 @@ Object.assign(window.FluentStepsLessons, {
 
                 audioText:
                     "Is there a television in your bedroom? ... No, there isn't. There is a television in the living room.",
+                dialogue: ["Is there a television in your bedroom?", "No, there isn't. There is a television in the living room."],
 
                 question: "Where is the television?",
 
@@ -983,6 +861,7 @@ Object.assign(window.FluentStepsLessons, {
 
                 audioText:
                     "How many bedrooms are there in your house? ... There are three bedrooms.",
+                dialogue: ["How many bedrooms are there in your house?", "There are three bedrooms."],
 
                 question: "How many bedrooms are there?",
 
@@ -1007,6 +886,7 @@ Object.assign(window.FluentStepsLessons, {
 
                 audioText:
                     "What is your favourite room? ... My favourite room is the kitchen. I love cooking.",
+                dialogue: ["What is your favourite room?", "My favourite room is the kitchen. I love cooking."],
 
                 question: "What is the person's favourite room?",
 
@@ -1031,6 +911,7 @@ Object.assign(window.FluentStepsLessons, {
 
                 audioText:
                     "Do you have a garden? ... No, but we have a small balcony.",
+                dialogue: ["Do you have a garden?", "No, but we have a small balcony."],
 
                 question: "What does the person have?",
 
