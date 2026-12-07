@@ -1622,125 +1622,8 @@ Object.assign(window.FluentStepsLessons, {
         shuffleQuestions: false,
 
         material: `
-
-            <h3>🎤 Learning objectives</h3>
-
-            <p>By the end of this lesson, you will be able to:</p>
-
-            <ul>
-                <li>Pronounce common furniture words.</li>
-                <li>Describe rooms using simple sentences.</li>
-                <li>Ask and answer questions about homes.</li>
-                <li>Use there is and there are correctly.</li>
-                <li>Speak independently about your home.</li>
-            </ul>
-
-            <h3>1. Useful speaking phrases</h3>
-
-            <table>
-                <tr>
-                    <th>Purpose</th>
-                    <th>Example</th>
-                </tr>
-                <tr>
-                    <td>Describe your home</td>
-                    <td>I live in a small apartment.</td>
-                </tr>
-                <tr>
-                    <td>Describe furniture</td>
-                    <td>There is a sofa in the living room.</td>
-                </tr>
-                <tr>
-                    <td>Describe several objects</td>
-                    <td>There are four chairs.</td>
-                </tr>
-                <tr>
-                    <td>Describe location</td>
-                    <td>The lamp is next to the bed.</td>
-                </tr>
-                <tr>
-                    <td>Express preferences</td>
-                    <td>My favourite room is the kitchen.</td>
-                </tr>
-                <tr>
-                    <td>Give a reason</td>
-                    <td>I like it because it is comfortable.</td>
-                </tr>
-            </table>
-
-            <h3>2. How to practise</h3>
-
-            <ol>
-                <li>Read the speaking task.</li>
-                <li>Listen to the example when available.</li>
-                <li>Record your own voice.</li>
-                <li>Listen to your recording.</li>
-                <li>Compare your answer with the model.</li>
-                <li>Repeat difficult words and sentences.</li>
-            </ol>
-
-            <h3>3. Lesson structure</h3>
-
-            <table>
-                <tr>
-                    <th>Part</th>
-                    <th>Activity</th>
-                    <th>Exercises</th>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td>Vocabulary pronunciation</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Sentence practice</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Everyday conversations</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Independent speaking</td>
-                    <td>5</td>
-                </tr>
-            </table>
-
-            <div class="tip-box">
-
-                <strong>Speaking tip:</strong>
-
-                Speak slowly and clearly.
-                Focus on communication rather than
-                having a perfect accent.
-
-            </div>
-
-            <div class="rule-box">
-
-                <strong>Microphone permission</strong>
-
-                <p>
-                    Allow microphone access when your
-                    browser asks for permission.
-                </p>
-
-                <p>
-                    Your recordings are for personal
-                    practice and are not uploaded
-                    to the FluentSteps database.
-                </p>
-
-                <p>
-                    Speaking exercises are self-assessed.
-                    Pronunciation is not automatically graded.
-                </p>
-
-            </div>
-
+<style>.speak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 24px}.speak-card{border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:white;min-width:0}.speak-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f5f3ff;border-radius:10px}.speak-card strong{display:block;color:#4338ca;margin:8px 0}.speak-card p{margin:8px 0}.speak-audio{padding:8px 12px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer;margin:4px}.speak-check label{display:flex;align-items:flex-start;gap:8px;margin:10px 0}.speak-check input{width:18px;height:18px;flex-shrink:0}@media(max-width:520px){.speak-grid{grid-template-columns:1fr}}</style>
+<h3>🎙️ Your speaking journey</h3><p>Listen, repeat, record and speak about your home in simple English.</p><div class="speak-grid"><div class="speak-card"><img src="assets/vocabulary/sofa.webp" alt="" loading="lazy"><strong>PART 1 · Pronunciation</strong><p>5 tasks — Listen and repeat words.</p></div><div class="speak-card"><img src="assets/vocabulary/bedroom.webp" alt="" loading="lazy"><strong>PART 2 · Sentence practice</strong><p>5 tasks — Say complete sentences.</p></div><div class="speak-card"><img src="assets/vocabulary/apartment.webp" alt="" loading="lazy"><strong>PART 3 · Everyday conversations</strong><p>5 tasks — Answer questions about your home.</p></div><div class="speak-card"><img src="assets/vocabulary/house.webp" alt="" loading="lazy"><strong>PART 4 · Independent speaking</strong><p>5 tasks — Describe your home and ask questions.</p></div></div><h3>1. Warm up your voice</h3><p>Listen at normal or slow speed. Repeat each word aloud.</p><div class="speak-grid"><div class="speak-card"><img src="assets/vocabulary/sofa.webp" alt="" loading="lazy"><strong>Sofa</strong><p>Two syllables: SO-fa.</p><button type="button" class="speak-audio" data-audio="Sofa" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="Sofa" data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/chair.webp" alt="" loading="lazy"><strong>Chair</strong><p>One syllable.</p><button type="button" class="speak-audio" data-audio="Chair" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="Chair" data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/bedroom.webp" alt="" loading="lazy"><strong>Bedroom</strong><p>Stress BED.</p><button type="button" class="speak-audio" data-audio="Bedroom" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="Bedroom" data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/wardrobe.webp" alt="" loading="lazy"><strong>Wardrobe</strong><p>Stress WAR.</p><button type="button" class="speak-audio" data-audio="Wardrobe" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="Wardrobe" data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/washing-machine.webp" alt="" loading="lazy"><strong>Washing machine</strong><p>Say both words clearly.</p><button type="button" class="speak-audio" data-audio="Washing machine" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="Washing machine" data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div></div><h3>2. Useful speaking phrases</h3><div class="speak-grid"><div class="speak-card"><img src="assets/vocabulary/apartment.webp" alt="" loading="lazy"><strong>I live in an apartment.</strong><p>Say where you live.</p><button type="button" class="speak-audio" data-audio="I live in an apartment." data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="I live in an apartment." data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/living-room.webp" alt="" loading="lazy"><strong>There is a sofa in the living room.</strong><p>Describe one object.</p><button type="button" class="speak-audio" data-audio="There is a sofa in the living room." data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="There is a sofa in the living room." data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/dining-room.webp" alt="" loading="lazy"><strong>There are two chairs.</strong><p>Describe more than one object.</p><button type="button" class="speak-audio" data-audio="There are two chairs." data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="There are two chairs." data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/bedroom.webp" alt="" loading="lazy"><strong>My favourite room is my bedroom.</strong><p>Say which room you like.</p><button type="button" class="speak-audio" data-audio="My favourite room is my bedroom." data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="My favourite room is my bedroom." data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/house.webp" alt="" loading="lazy"><strong>Is there a garden?</strong><p>Ask about a home.</p><button type="button" class="speak-audio" data-audio="Is there a garden?" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="Is there a garden?" data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div><div class="speak-card"><img src="assets/vocabulary/kitchen.webp" alt="" loading="lazy"><strong>How many rooms are there?</strong><p>Ask about the number of rooms.</p><button type="button" class="speak-audio" data-audio="How many rooms are there?" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Listen</button><button type="button" class="speak-audio" data-audio="How many rooms are there?" data-rate="0.65" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🐢 Slow</button></div></div><h3>3. Practise a conversation</h3><div class="speak-card"><img src="assets/vocabulary/house.webp" alt="House"><p><strong>A: Do you live in a house or an apartment?</strong></p><button type="button" class="speak-audio" data-audio="Do you live in a house or an apartment?" data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Question</button><p>Answer aloud first.</p><details><summary>Show example answer</summary><p>B: I live in a house.</p><button type="button" class="speak-audio" data-audio="I live in a house." data-rate="0.85" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.audio);u.lang='en-GB';u.rate=Number(this.dataset.rate);window.speechSynthesis.speak(u);}">🔊 Answer</button></details></div><h3>4. How to practise</h3><div class="tip-box"><p>Listen to the prompt, speak aloud, record if you wish, and play back your recording. Compare with the model answer. Your own answers can be different.</p><p>Recordings are for local practice. Pronunciation is not automatically graded. Completion is saved to your account.</p></div><h3>5. Self-assessment</h3><p>Use this checklist before or after practice. These checks are not saved.</p><div class="speak-check"><label><input type="checkbox">I can say furniture words clearly.</label><label><input type="checkbox">I can use there is and there are.</label><label><input type="checkbox">I can answer simple questions about my home.</label><label><input type="checkbox">I can describe a room in several sentences.</label></div>
         `,
 
         questions: [
@@ -1751,6 +1634,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/sofa.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Part 1 of 4 — Listen, repeat and record.",
@@ -1769,6 +1654,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/chair.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the word.",
@@ -1787,6 +1674,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/bedroom.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the word.",
@@ -1805,6 +1694,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/wardrobe.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the word.",
@@ -1821,6 +1712,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/washing-machine.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the phrase.",
@@ -1841,6 +1734,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/living-room.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Part 2 of 4 — Listen and repeat the complete sentence.",
@@ -1860,6 +1755,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/kitchen.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the complete sentence.",
@@ -1879,6 +1776,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/lamp.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the complete sentence.",
@@ -1898,6 +1797,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/bedroom.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the complete sentence.",
@@ -1917,6 +1818,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/kitchen.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Listen and repeat the complete sentence.",
@@ -1940,6 +1843,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/apartment.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Part 3 of 4 — Listen to the question and answer aloud.",
@@ -1959,6 +1864,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/bedroom.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Answer the question using your own information.",
@@ -1978,6 +1885,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/living-room.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Answer the question using your own information.",
@@ -1997,6 +1906,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/wardrobe.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Answer the question in a complete sentence.",
@@ -2016,6 +1927,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/bedroom.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Answer the question and give a reason.",
@@ -2039,6 +1952,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/bedroom.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Part 4 of 4 — Speak for 20 to 30 seconds.",
@@ -2060,6 +1975,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/kitchen.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Speak for 20 to 30 seconds.",
@@ -2081,6 +1998,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/house.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Imagine you are talking to a landlord.",
@@ -2102,6 +2021,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/house.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Speak for 30 to 45 seconds.",
@@ -2121,6 +2042,8 @@ Object.assign(window.FluentStepsLessons, {
 
             {
                 type: "speaking",
+                image: "assets/vocabulary/house.webp",
+                imageAlt: "Speaking topic illustration",
 
                 instructions:
                     "Final speaking challenge — Speak for 30 to 60 seconds.",
