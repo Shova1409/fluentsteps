@@ -1,7 +1,6 @@
-
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.1 — Enhanced Listening and Cloud Progress
+   Version 2.2 — Graded and Self-assessed Cloud Progress
    ========================================= */
 
 "use strict";
@@ -293,7 +292,9 @@ document.addEventListener("DOMContentLoaded", () => {
         $("question-counter").textContent =
             `Question ${currentIndex + 1} of ${questions.length}`;
 
-        $("score").textContent = `Score: ${score}`;
+        $("score").textContent = questions.every(q => q.type === "speaking" || q.type === "writing")
+            ? `Tasks completed: ${answerHistory.length}/${questions.length}`
+            : `Score: ${score}`;
 
         $("progress-bar").style.width =
             `${currentIndex / questions.length * 100}%`;
@@ -406,7 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (question.audioText || question.dialogue) {
-            const enhanced = question.type === "listening";
+            const enhanced = question.type === "listening" || question.type === "speaking";
             const lines = question.dialogue || (enhanced
                 ? question.audioText.split(/\s*\.\.\.\s*/).filter(Boolean)
                 : [question.audioText]);
@@ -1034,7 +1035,9 @@ document.addEventListener("DOMContentLoaded", () => {
             $("question-content").appendChild(transcript);
         }
 
-        $("score").textContent = `Score: ${score}`;
+        $("score").textContent = questions.every(q => q.type === "speaking" || q.type === "writing")
+            ? `Tasks completed: ${answerHistory.length}/${questions.length}`
+            : `Score: ${score}`;
 
         $("progress-bar").style.width =
             `${(currentIndex + 1) / questions.length * 100}%`;
@@ -1122,7 +1125,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         scrollToTop();
 
-        saveProgress(percentage, gradedQuestions);
+        saveProgress(percentage, gradedQuestions, practiceQuestions);
 
     }
 
@@ -1200,34 +1203,28 @@ document.addEventListener("DOMContentLoaded", () => {
        SAVE STUDENT PROGRESS TO SUPABASE
        ===================================== */
 
-    async function saveProgress(percentage, total) {
+    async function saveProgress(percentage, total, practiceTasks) {
 
         if (savingProgress) return;
 
         const resultMessage = $("result-message");
         const originalMessage = resultMessage.textContent;
 
-        if (total === 0 || percentage === null) {
+        const isPractice = total === 0 && percentage === null;
 
-            resultMessage.textContent =
-                originalMessage +
-                " Unscored practice is not yet saved to your account.";
-
+        if (answerHistory.length !== questions.length ||
+            (isPractice && practiceTasks !== questions.length)) {
+            resultMessage.textContent = originalMessage +
+                " Progress not saved: the lesson is incomplete.";
             return;
-
         }
 
         savingProgress = true;
-
         $("restart-lesson").disabled = true;
 
-        const result = {
-
-            lessonId: lessonId,
-            score: score,
-            totalQuestions: total
-
-        };
+        const result = isPractice
+            ? { lessonId, assessmentType: "practice", practiceTasks }
+            : { lessonId, assessmentType: "graded", score, totalQuestions: total };
 
         resultMessage.textContent =
             originalMessage + " Saving your progress...";
@@ -1295,7 +1292,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (error) throw error;
 
-            if (!data || !data.progress) {
+            if (!data?.progress || data.assessmentType !== result.assessmentType) {
 
                 throw new Error(
                     "Progress save could not be confirmed."
@@ -1304,8 +1301,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             resultMessage.textContent =
-                originalMessage +
-                " ✓ Progress saved to your account.";
+                originalMessage + (isPractice
+                ? " ✓ Practice completion saved to your account."
+                : " ✓ Progress saved to your account.");
 
         } catch (error) {
 
