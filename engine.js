@@ -1,7 +1,7 @@
 
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.0 — Cloud Progress
+   Version 2.1 — Enhanced Listening and Cloud Progress
    ========================================= */
 
 "use strict";
@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let recordingUrl = null;
     let recordingSession = 0;
 
+    let speechRun = 0;
     let studentId = null;
     let resultsShown = false;
     let savingProgress = false;
@@ -404,16 +405,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        if (question.audioText) {
-
-            const audioButton = createButton(
-                "🔊 Listen",
-                "audio-button",
-                () => speak(question.audioText)
-            );
-
-            media.appendChild(audioButton);
-
+        if (question.audioText || question.dialogue) {
+            const enhanced = question.type === "listening";
+            const lines = question.dialogue || (enhanced
+                ? question.audioText.split(/\s*\.\.\.\s*/).filter(Boolean)
+                : [question.audioText]);
+            const controls = createElement("div", "listening-controls");
+            controls.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;justify-content:center";
+            controls.appendChild(createButton(enhanced ? "🔊 Listen / replay" : "🔊 Listen", "audio-button", () => speak(lines, enhanced ? 1 : 0.85)));
+            if (enhanced) controls.appendChild(createButton("🐢 Slow / replay", "audio-button", () => speak(lines, 0.7)));
+            media.appendChild(controls);
         }
 
         if (question.audioFile) {
@@ -429,29 +430,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    function speak(text) {
-
+    function speak(text, rate = 0.85) {
         if (!("speechSynthesis" in window)) {
-
-            showFeedback(
-                "Audio pronunciation is not supported by this browser.",
-                "info"
-            );
-
+            if (!answered) showFeedback("Audio is not supported by this browser.", "info");
             return;
-
         }
-
-        window.speechSynthesis.cancel();
-
-        const speech =
-            new SpeechSynthesisUtterance(text);
-
-        speech.lang = "en-GB";
-        speech.rate = 0.85;
-
-        window.speechSynthesis.speak(speech);
-
+        const synth = window.speechSynthesis;
+        const run = ++speechRun;
+        synth.cancel();
+        const lines = Array.isArray(text) ? text : [text];
+        const voices = synth.getVoices();
+        const british = voices.filter(v => v.lang.toLowerCase() === "en-gb");
+        const english = voices.filter(v => /^en(?:-|$)/i.test(v.lang));
+        const pool = british.length >= 2 ? british : english;
+        function play(index) {
+            if (run !== speechRun || index >= lines.length) return;
+            const utterance = new SpeechSynthesisUtterance(lines[index]);
+            utterance.lang = "en-GB";
+            utterance.rate = rate;
+            if (pool.length) utterance.voice = pool[index % Math.min(pool.length, 2)];
+            utterance.onend = () => play(index + 1);
+            utterance.onerror = event => {
+                if (run === speechRun && !answered && !["canceled", "interrupted"].includes(event.error))
+                    showFeedback("Audio playback failed. Please try again.", "info");
+            };
+            synth.speak(utterance);
+        }
+        play(0);
     }
 
     /* =====================================
@@ -480,6 +485,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
+            button.dataset.answer = option;
+            const picture = question.optionImages?.[option];
+            if (picture) {
+                button.textContent = "";
+                button.setAttribute("aria-label", option);
+                const image = document.createElement("img");
+                image.src = picture;
+                image.alt = option;
+                image.style.cssText = "width:100%;max-width:180px;aspect-ratio:4/3;object-fit:contain;display:block;margin:auto;border-radius:10px";
+                image.onerror = () => { button.textContent = option; };
+                button.appendChild(image);
+            }
             $("answer-area").appendChild(button);
 
         });
@@ -867,6 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mediaRecorder = null;
         recordingStream = null;
 
+        speechRun++;
         if ("speechSynthesis" in window) {
             window.speechSynthesis.cancel();
         }
@@ -937,7 +955,8 @@ document.addEventListener("DOMContentLoaded", () => {
             correctAnswer: expectedAnswer,
             correct,
             openEnded,
-            explanation: question.explanation || ""
+            explanation: question.explanation || "",
+            transcript: question.type === "listening" ? (question.dialogue?.join("\n") || question.audioText || "") : ""
 
         });
 
@@ -983,7 +1002,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const isCorrect = acceptedAnswers.some(
                         answer =>
                             normalize(answer) ===
-                            normalize(button.textContent)
+                            normalize(button.dataset.answer ?? button.textContent)
                     );
 
                     if (isCorrect) {
@@ -991,7 +1010,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         button.classList.add("correct");
 
                     } else if (
-                        normalize(button.textContent) ===
+                        normalize(button.dataset.answer ?? button.textContent) ===
                         normalize(selectedAnswer)
                     ) {
 
@@ -1006,6 +1025,14 @@ document.addEventListener("DOMContentLoaded", () => {
         $("answer-area")
             .querySelectorAll("input, textarea")
             .forEach(input => input.disabled = true);
+
+        if (question.type === "listening" && (question.audioText || question.dialogue)) {
+            const transcript = createElement("div", "reading-passage");
+            transcript.append(createElement("strong", "", "Audio transcript"),
+                createElement("p", "", question.dialogue ? question.dialogue.join("\n") : question.audioText));
+            transcript.style.whiteSpace = "pre-line";
+            $("question-content").appendChild(transcript);
+        }
 
         $("score").textContent = `Score: ${score}`;
 
@@ -1162,6 +1189,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
+            if (item.transcript) card.appendChild(createElement("p", "", "Transcript: " + item.transcript));
             review.appendChild(card);
 
         });
