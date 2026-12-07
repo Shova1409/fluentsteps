@@ -32,49 +32,49 @@ window.FluentStepsLessons = {
             <h3>🏠 Rooms and parts of a home</h3>
 
             <table>
-                <tr><th>Word</th><th>Meaning</th></tr>
-                <tr><td>House</td><td>A building where people live</td></tr>
-                <tr><td>Apartment</td><td>A home inside a larger building</td></tr>
-                <tr><td>Living room</td><td>A room for relaxing</td></tr>
-                <tr><td>Bedroom</td><td>A room for sleeping</td></tr>
-                <tr><td>Kitchen</td><td>A room for cooking</td></tr>
-                <tr><td>Bathroom</td><td>A room for washing</td></tr>
-                <tr><td>Dining room</td><td>A room for eating meals</td></tr>
-                <tr><td>Hallway</td><td>A passage between rooms</td></tr>
-                <tr><td>Balcony</td><td>An outdoor platform above the ground</td></tr>
-                <tr><td>Garden</td><td>An outdoor area with plants</td></tr>
+                <tr><th>Picture</th><th>Word</th><th>Meaning</th></tr>
+                <tr><td><img src="assets/vocabulary/house.webp" alt="House" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>House</strong><br><button type="button" aria-label="Listen to House" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('House');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A building where people live</td></tr>
+                <tr><td><img src="assets/vocabulary/apartment.webp" alt="Apartment" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Apartment</strong><br><button type="button" aria-label="Listen to Apartment" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Apartment');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A home inside a larger building</td></tr>
+                <tr><td><img src="assets/vocabulary/living-room.webp" alt="Living room" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Living room</strong><br><button type="button" aria-label="Listen to Living room" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Living room');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A room for relaxing</td></tr>
+                <tr><td><img src="assets/vocabulary/bedroom.webp" alt="Bedroom" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Bedroom</strong><br><button type="button" aria-label="Listen to Bedroom" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Bedroom');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A room for sleeping</td></tr>
+                <tr><td><img src="assets/vocabulary/kitchen.webp" alt="Kitchen" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Kitchen</strong><br><button type="button" aria-label="Listen to Kitchen" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Kitchen');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A room for cooking</td></tr>
+                <tr><td><img src="assets/vocabulary/bathroom.webp" alt="Bathroom" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Bathroom</strong><br><button type="button" aria-label="Listen to Bathroom" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Bathroom');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A room for washing</td></tr>
+                <tr><td><img src="assets/vocabulary/dining-room.webp" alt="Dining room" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Dining room</strong><br><button type="button" aria-label="Listen to Dining room" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Dining room');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A room for eating meals</td></tr>
+                <tr><td><img src="assets/vocabulary/hallway.webp" alt="Hallway" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Hallway</strong><br><button type="button" aria-label="Listen to Hallway" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Hallway');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A passage between rooms</td></tr>
+                <tr><td><img src="assets/vocabulary/balcony.webp" alt="Balcony" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Balcony</strong><br><button type="button" aria-label="Listen to Balcony" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Balcony');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>An outdoor platform above the ground</td></tr>
+                <tr><td><img src="assets/vocabulary/garden.webp" alt="Garden" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Garden</strong><br><button type="button" aria-label="Listen to Garden" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Garden');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>An outdoor area with plants</td></tr>
             </table>
 
             <h3>🛋 Furniture</h3>
 
             <table>
-                <tr><th>Word</th><th>Meaning</th></tr>
-                <tr><td>Sofa</td><td>A comfortable seat for several people</td></tr>
-                <tr><td>Armchair</td><td>A comfortable chair with arms</td></tr>
-                <tr><td>Chair</td><td>A seat for one person</td></tr>
-                <tr><td>Table</td><td>Furniture used for eating or working</td></tr>
-                <tr><td>Bed</td><td>Furniture used for sleeping</td></tr>
-                <tr><td>Wardrobe</td><td>Furniture for keeping clothes</td></tr>
-                <tr><td>Desk</td><td>A table used for studying or working</td></tr>
-                <tr><td>Bookshelf</td><td>Furniture for keeping books</td></tr>
-                <tr><td>Cupboard</td><td>Furniture for storing things</td></tr>
-                <tr><td>Mirror</td><td>Something you can see yourself in</td></tr>
+                <tr><th>Picture</th><th>Word</th><th>Meaning</th></tr>
+                <tr><td><img src="assets/vocabulary/sofa.webp" alt="Sofa" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Sofa</strong><br><button type="button" aria-label="Listen to Sofa" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Sofa');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A comfortable seat for several people</td></tr>
+                <tr><td><img src="assets/vocabulary/armchair.webp" alt="Armchair" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Armchair</strong><br><button type="button" aria-label="Listen to Armchair" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Armchair');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A comfortable chair with arms</td></tr>
+                <tr><td><img src="assets/vocabulary/chair.webp" alt="Chair" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Chair</strong><br><button type="button" aria-label="Listen to Chair" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Chair');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A seat for one person</td></tr>
+                <tr><td><img src="assets/vocabulary/table.webp" alt="Table" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Table</strong><br><button type="button" aria-label="Listen to Table" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Table');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Furniture used for eating or working</td></tr>
+                <tr><td><img src="assets/vocabulary/bed.webp" alt="Bed" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Bed</strong><br><button type="button" aria-label="Listen to Bed" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Bed');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Furniture used for sleeping</td></tr>
+                <tr><td><img src="assets/vocabulary/wardrobe.webp" alt="Wardrobe" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Wardrobe</strong><br><button type="button" aria-label="Listen to Wardrobe" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Wardrobe');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Furniture for keeping clothes</td></tr>
+                <tr><td><img src="assets/vocabulary/desk.webp" alt="Desk" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Desk</strong><br><button type="button" aria-label="Listen to Desk" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Desk');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A table used for studying or working</td></tr>
+                <tr><td><img src="assets/vocabulary/bookshelf.webp" alt="Bookshelf" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Bookshelf</strong><br><button type="button" aria-label="Listen to Bookshelf" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Bookshelf');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Furniture for keeping books</td></tr>
+                <tr><td><img src="assets/vocabulary/cupboard.webp" alt="Cupboard" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Cupboard</strong><br><button type="button" aria-label="Listen to Cupboard" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Cupboard');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Furniture for storing things</td></tr>
+                <tr><td><img src="assets/vocabulary/mirror.webp" alt="Mirror" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Mirror</strong><br><button type="button" aria-label="Listen to Mirror" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Mirror');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Something you can see yourself in</td></tr>
             </table>
 
             <h3>💡 Household objects</h3>
 
             <table>
-                <tr><th>Word</th><th>Meaning</th></tr>
-                <tr><td>Lamp</td><td>Something that gives light</td></tr>
-                <tr><td>Carpet</td><td>A soft covering for a floor</td></tr>
-                <tr><td>Curtains</td><td>Material that covers windows</td></tr>
-                <tr><td>Clock</td><td>Something that shows the time</td></tr>
-                <tr><td>Fridge</td><td>Something that keeps food cold</td></tr>
-                <tr><td>Oven</td><td>Something used for cooking food</td></tr>
-                <tr><td>Washing machine</td><td>A machine for washing clothes</td></tr>
-                <tr><td>Shower</td><td>Something used for washing your body</td></tr>
-                <tr><td>Window</td><td>An opening with glass</td></tr>
-                <tr><td>Door</td><td>Something you open to enter a room</td></tr>
+                <tr><th>Picture</th><th>Word</th><th>Meaning</th></tr>
+                <tr><td><img src="assets/vocabulary/lamp.webp" alt="Lamp" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Lamp</strong><br><button type="button" aria-label="Listen to Lamp" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Lamp');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Something that gives light</td></tr>
+                <tr><td><img src="assets/vocabulary/carpet.webp" alt="Carpet" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Carpet</strong><br><button type="button" aria-label="Listen to Carpet" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Carpet');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A soft covering for a floor</td></tr>
+                <tr><td><img src="assets/vocabulary/curtains.webp" alt="Curtains" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Curtains</strong><br><button type="button" aria-label="Listen to Curtains" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Curtains');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Material that covers windows</td></tr>
+                <tr><td><img src="assets/vocabulary/clock.webp" alt="Clock" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Clock</strong><br><button type="button" aria-label="Listen to Clock" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Clock');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Something that shows the time</td></tr>
+                <tr><td><img src="assets/vocabulary/fridge.webp" alt="Fridge" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Fridge</strong><br><button type="button" aria-label="Listen to Fridge" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Fridge');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Something that keeps food cold</td></tr>
+                <tr><td><img src="assets/vocabulary/oven.webp" alt="Oven" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Oven</strong><br><button type="button" aria-label="Listen to Oven" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Oven');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Something used for cooking food</td></tr>
+                <tr><td><img src="assets/vocabulary/washing-machine.webp" alt="Washing machine" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Washing machine</strong><br><button type="button" aria-label="Listen to Washing machine" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Washing machine');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>A machine for washing clothes</td></tr>
+                <tr><td><img src="assets/vocabulary/shower.webp" alt="Shower" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Shower</strong><br><button type="button" aria-label="Listen to Shower" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Shower');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Something used for washing your body</td></tr>
+                <tr><td><img src="assets/vocabulary/window.webp" alt="Window" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Window</strong><br><button type="button" aria-label="Listen to Window" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Window');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>An opening with glass</td></tr>
+                <tr><td><img src="assets/vocabulary/door.webp" alt="Door" loading="lazy" style="width:80px;height:80px;object-fit:contain;border-radius:10px" onerror="this.hidden=true"></td><td><strong>Door</strong><br><button type="button" aria-label="Listen to Door" style="margin-top:6px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Door');u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></td><td>Something you open to enter a room</td></tr>
             </table>
 
             <div class="tip-box">
@@ -92,7 +92,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🛋️",
+                image: "assets/vocabulary/sofa.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Sofa", "Bed", "Desk", "Chair"],
                 answer: "Sofa",
@@ -101,7 +102,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🛏️",
+                image: "assets/vocabulary/bed.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Table", "Bed", "Carpet", "Wardrobe"],
                 answer: "Bed",
@@ -110,7 +112,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🪑",
+                image: "assets/vocabulary/chair.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Chair", "Mirror", "Window", "Lamp"],
                 answer: "Chair",
@@ -119,7 +122,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🚪",
+                image: "assets/vocabulary/door.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Window", "Door", "Mirror", "Wall"],
                 answer: "Door",
@@ -128,7 +132,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🪟",
+                image: "assets/vocabulary/window.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Door", "Clock", "Window", "Carpet"],
                 answer: "Window",
@@ -137,7 +142,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🪞",
+                image: "assets/vocabulary/mirror.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Mirror", "Table", "Clock", "Chair"],
                 answer: "Mirror",
@@ -146,7 +152,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🚿",
+                image: "assets/vocabulary/shower.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Fridge", "Shower", "Oven", "Cupboard"],
                 answer: "Shower",
@@ -155,7 +162,8 @@ window.FluentStepsLessons = {
 
             {
                 type: "picture",
-                emoji: "🕰️",
+                image: "assets/vocabulary/clock.webp",
+                imageAlt: "Identify the pictured object",
                 question: "What is this?",
                 options: ["Clock", "Lamp", "Window", "Desk"],
                 answer: "Clock",
