@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4f46e5">
 <title>A1 Beginner | FluentSteps</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 
 <style>
 
@@ -14,187 +16,485 @@
     padding: 0;
 }
 
+:root {
+    --primary: #4f46e5;
+    --purple: #7c3aed;
+    --text: #172033;
+    --muted: #64748b;
+    --background: #f5f7fc;
+    --border: #e2e8f0;
+    --green: #15803d;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f8fafc;
-    color: #1e293b;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
 }
 
 header {
     background: white;
-    padding: 22px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .nav {
-    max-width: 1100px;
+    max-width: 1240px;
     margin: auto;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
 }
 
 .logo {
-    color: #4f46e5;
-    font-size: 26px;
-    font-weight: bold;
-    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
 .home-link {
-    color: #4f46e5;
-    text-decoration: none;
-    font-weight: bold;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.account-button {
+    background: #eef2ff;
+    color: var(--primary);
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 0;
+    font-weight: 700;
+    font-size: 14px;
 }
 
 .hero {
-    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #3730a3,
+        #4f46e5 48%,
+        #8b5cf6
+    );
     color: white;
-    padding: 45px 20px;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff0d;
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 420px;
+    height: 420px;
+    right: -100px;
+    top: -220px;
+}
+
+.hero::after {
+    width: 300px;
+    height: 300px;
+    right: 180px;
+    bottom: -240px;
 }
 
 .hero-content {
-    max-width: 1100px;
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
     margin: auto;
+    padding: 50px 24px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 50px;
 }
 
-.eyebrow {
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: #e0e7ff;
-    margin-bottom: 15px;
+.level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: 38px;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
     margin-bottom: 15px;
 }
 
-.hero p {
-    line-height: 1.6;
+.hero-description {
+    max-width: 540px;
     color: #e0e7ff;
+    font-size: 17px;
+}
+
+.welcome {
+    margin-top: 20px;
+    color: #ede9fe;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    max-width: 650px;
-    margin-top: 30px;
+    gap: 12px;
+    margin-top: 28px;
 }
 
 .stat {
-    background: #ffffff20;
-    border-radius: 12px;
-    padding: 20px 10px;
+    background: #ffffff15;
+    border: 1px solid #ffffff20;
+    border-radius: 16px;
+    padding: 16px 8px;
     text-align: center;
 }
 
 .stat strong {
     display: block;
-    font-size: 28px;
-    margin-bottom: 5px;
+    font-size: 27px;
+    font-weight: 800;
 }
 
 .stat span {
-    font-size: 14px;
+    font-size: 12px;
+    color: #e0e7ff;
+}
+
+.hero-progress {
+    background: #ffffff15;
+    border: 1px solid #ffffff30;
+    border-radius: 24px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+}
+
+.progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.progress-heading h2 {
+    font-size: 19px;
+}
+
+.progress-percentage {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.progress-track {
+    background: #ffffff30;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #86efac;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.progress-caption {
+    font-size: 13px;
+    color: #e0e7ff;
+    margin-top: 10px;
+}
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.progress-stat {
+    background: #ffffff12;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.progress-stat strong {
+    display: block;
+    font-size: 24px;
+}
+
+.progress-stat span {
+    font-size: 12px;
+    color: #e0e7ff;
+}
+
+.continue-button {
+    display: block;
+    background: white;
+    color: var(--primary);
+    text-align: center;
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.continue-button:hover {
+    background: #eef2ff;
+    transform: translateY(-2px);
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1240px;
     margin: auto;
-    padding: 35px 20px;
+    padding: 42px 24px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.section-eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
 }
 
 .section-title {
-    font-size: 26px;
-    margin-bottom: 10px;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
 }
 
 .description {
-    color: #64748b;
-    line-height: 1.6;
-    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+.course-badge {
+    white-space: nowrap;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .units {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 24px;
 }
 
 .unit {
     background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: 0 4px 12px #00000005;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: 0.2s;
+    box-shadow: 0 5px 20px #17203308;
+    transition: transform 0.25s,
+                box-shadow 0.25s;
+}
+
+.unit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #17203312;
 }
 
 .unit.available {
     border: 2px solid #818cf8;
 }
 
-.unit.available:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px #4f46e515;
+.unit-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    background: #e0e7ff;
+    aspect-ratio: 16 / 9;
 }
 
-.unit-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
+.unit-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
 }
 
-.unit-icon {
-    font-size: 40px;
+.unit:hover .unit-image {
+    transform: scale(1.05);
 }
 
 .unit-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: #fffffff2;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 9px;
     font-size: 12px;
-    color: #64748b;
-    background: #f1f5f9;
-    padding: 7px 10px;
-    border-radius: 8px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.unit-status {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    background: #ffffffed;
+    color: #475569;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.unit-status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.unit-body {
+    padding: 21px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .unit h3 {
     font-size: 20px;
-    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
 }
 
 .unit-description {
+    color: var(--muted);
     font-size: 14px;
-    line-height: 1.6;
-    color: #64748b;
+    line-height: 1.65;
     margin-bottom: 18px;
     flex: 1;
 }
 
-.skills {
-    font-size: 13px;
-    color: #64748b;
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-bottom: 18px;
+}
+
+.skill-tag {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.unit-progress {
+    margin-bottom: 16px;
+}
+
+.unit-progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.unit-progress-track {
+    background: #e2e8f0;
+    height: 7px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.unit-progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #4f46e5,
+        #8b5cf6
+    );
+    border-radius: 20px;
+    transition: width 0.5s;
 }
 
 .button {
     display: block;
-    text-align: center;
-    background: #4f46e5;
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed
+    );
     color: white;
+    text-align: center;
     padding: 13px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.2s;
 }
 
 .button:hover {
-    background: #4338ca;
+    box-shadow: 0 5px 15px #4f46e540;
 }
 
 .coming-soon {
@@ -203,34 +503,135 @@ header {
     background: #f1f5f9;
     color: #64748b;
     padding: 13px;
-    border-radius: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.motivation {
+    margin-top: 40px;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #f5f3ff
+    );
+    border: 1px solid #ddd6fe;
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.motivation-icon {
+    font-size: 42px;
+}
+
+.motivation h3 {
+    color: #4338ca;
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.motivation p {
+    color: #64748b;
     font-size: 14px;
 }
 
 footer {
     text-align: center;
-    padding: 30px 20px;
-    color: #64748b;
-    font-size: 14px;
+    color: var(--muted);
+    padding: 28px 20px;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: white;
 }
 
-@media (max-width: 800px) {
+.footer-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.footer-logo img {
+    width: 27px;
+    height: 27px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 4px;
+}
+
+@media (max-width: 950px) {
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .hero-progress {
+        max-width: 650px;
+    }
+
     .units {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 520px) {
-    .units {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 580px) {
 
-    .hero h1 {
-        font-size: 30px;
+    .nav {
+        padding: 12px 16px;
     }
 
     .logo {
-        font-size: 22px;
+        font-size: 20px;
+        gap: 7px;
+    }
+
+    .logo img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .account-button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .home-link {
+        font-size: 12px;
+    }
+
+    .hero-content {
+        padding: 32px 18px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-progress {
+        padding: 20px;
     }
 
     .stat strong {
@@ -240,6 +641,37 @@ footer {
     .stat span {
         font-size: 11px;
     }
+
+    .container {
+        padding: 28px 16px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .units {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .motivation {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
 }
 
 </style>
@@ -248,48 +680,117 @@ footer {
 <body>
 
 <header>
-    <div class="nav">
+    <nav class="nav">
+
         <a class="logo" href="index.html">
-            👣 FluentSteps
+            <img src="assets/logo.svg" alt="">
+            FluentSteps
         </a>
 
-        <a class="home-link" href="index.html">
-            ← Home
-        </a>
-    </div>
+        <div class="nav-actions">
+
+            <a class="home-link" href="index.html">
+                Home
+            </a>
+
+            <a class="account-button"
+               id="login-link"
+               href="login.html">
+                Log in
+            </a>
+
+            <button class="account-button"
+                    id="logout-button"
+                    hidden>
+                Log out
+            </button>
+
+        </div>
+
+    </nav>
 </header>
 
 <section class="hero">
 
     <div class="hero-content">
 
-        <div class="eyebrow">
-            ENGLISH COURSE
+        <div>
+
+            <div class="level-badge">
+                ✦ CEFR LEVEL A1
+            </div>
+
+            <h1>Begin your<br>English journey.</h1>
+
+            <p class="hero-description">
+                Build confidence in everyday English
+                through interactive lessons, real-life
+                situations and small daily achievements.
+            </p>
+
+            <p class="welcome" id="welcome">
+                Small steps. Big progress.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>12</strong>
+                    <span>Learning units</span>
+                </div>
+
+                <div class="stat">
+                    <strong>72</strong>
+                    <span>Planned modules</span>
+                </div>
+
+                <div class="stat">
+                    <strong>6</strong>
+                    <span>Language skills</span>
+                </div>
+
+            </div>
+
         </div>
 
-        <h1>A1 — Beginner</h1>
+        <div class="hero-progress">
 
-        <p>
-            Build your English foundation,
-            one step at a time.
-        </p>
-
-        <div class="stats">
-
-            <div class="stat">
-                <strong>12</strong>
-                <span>Learning units</span>
+            <div class="progress-heading">
+                <h2>Your A1 progress</h2>
+                <span class="progress-percentage"
+                      id="course-percentage">—</span>
             </div>
 
-            <div class="stat">
-                <strong>72</strong>
-                <span>Planned modules</span>
+            <div class="progress-track">
+                <div class="progress-fill"
+                     id="course-progress"></div>
             </div>
 
-            <div class="stat">
-                <strong>6</strong>
-                <span>Language skills</span>
+            <p class="progress-caption"
+               id="progress-caption"
+               aria-live="polite">
+                Log in to see your personal progress.
+            </p>
+
+            <div class="progress-stats">
+
+                <div class="progress-stat">
+                    <strong id="completed-modules">—</strong>
+                    <span>Modules completed</span>
+                </div>
+
+                <div class="progress-stat">
+                    <strong id="average-score">—</strong>
+                    <span>Average best score</span>
+                </div>
+
             </div>
+
+            <a class="continue-button"
+               id="continue-button"
+               href="a1-unit01.html">
+                Start learning →
+            </a>
 
         </div>
 
@@ -299,154 +800,511 @@ footer {
 
 <main class="container">
 
-    <h2 class="section-title">
-        Your learning journey
-    </h2>
+    <div class="section-header">
 
-    <p class="description">
-        Choose a topic and develop your vocabulary,
-        grammar, listening, reading, speaking
-        and writing skills.
-    </p>
+        <div>
+
+            <div class="section-eyebrow">
+                EXPLORE YOUR COURSE
+            </div>
+
+            <h2 class="section-title">
+                Your learning journey
+            </h2>
+
+            <p class="description">
+                Discover everyday English, one topic
+                at a time.
+            </p>
+
+        </div>
+
+        <span class="course-badge">
+            A1 · Beginner
+        </span>
+
+    </div>
 
     <div class="units" id="units"></div>
+
+    <div class="motivation">
+
+        <div class="motivation-icon">🚀</div>
+
+        <div>
+            <h3>Every small step counts!</h3>
+
+            <p>
+                Practise regularly, learn from your
+                mistakes and celebrate your progress.
+                Your English journey starts here.
+            </p>
+        </div>
+
+    </div>
 
 </main>
 
 <footer>
-    © 2026 FluentSteps | Small steps. Big progress.
+
+    <div class="footer-logo">
+        <img src="assets/logo.svg" alt="">
+        FluentSteps
+    </div>
+
+    © 2026 FluentSteps · Small steps. Big progress.
+
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
 
 <script>
 
 const units = [
 
     {
-        icon: "🏠",
         title: "Home & Furniture",
+        image: "home-furniture.webp",
         description: "Describe your home, rooms and everyday objects.",
         link: "a1-unit01.html"
     },
 
     {
-        icon: "👨‍👩‍👧‍👦",
         title: "Family & Friends",
+        image: "family-friends.webp",
         description: "Introduce yourself and talk about people in your life."
     },
 
     {
-        icon: "🍎",
         title: "Food & Drinks",
+        image: "food-drinks.webp",
         description: "Talk about meals, favourite foods and ordering drinks."
     },
 
     {
-        icon: "⏰",
         title: "Daily Routines",
+        image: "daily-routines.webp",
         description: "Describe your everyday activities and habits."
     },
 
     {
-        icon: "👕",
         title: "Clothes & Colours",
+        image: "clothes-colours.webp",
         description: "Describe clothes, colours and what people wear."
     },
 
     {
-        icon: "🔢",
         title: "Numbers & Time",
+        image: "numbers-time.webp",
         description: "Practise numbers, dates and telling the time."
     },
 
     {
-        icon: "💼",
         title: "Jobs & Professions",
+        image: "jobs-professions.webp",
         description: "Talk about jobs, workplaces and responsibilities."
     },
 
     {
-        icon: "🚆",
         title: "Transport & Travel",
+        image: "transport-travel.webp",
         description: "Ask for directions and talk about transport."
     },
 
     {
-        icon: "🩺",
         title: "Body & Health",
+        image: "body-health.webp",
         description: "Learn body parts and describe simple health problems."
     },
 
     {
-        icon: "🛒",
         title: "Shopping",
+        image: "shopping.webp",
         description: "Ask about prices and practise everyday shopping."
     },
 
     {
-        icon: "🌤️",
         title: "Weather & Seasons",
+        image: "weather-seasons.webp",
         description: "Describe the weather and different seasons."
     },
 
     {
-        icon: "⚽",
         title: "Sports & Hobbies",
+        image: "sports-hobbies.webp",
         description: "Talk about your interests and free-time activities."
     }
 
 ];
 
+const skills = [
+    "Vocabulary",
+    "Grammar",
+    "Listening",
+    "Reading",
+    "Speaking",
+    "Writing"
+];
+
+const totalModules = units.length * skills.length;
+
 const container = document.getElementById("units");
 
-units.forEach((unit, index) => {
+let progressRecords = [];
+let currentUser = null;
+let progressLoaded = false;
 
-    const number = String(index + 1).padStart(2, "0");
+const $ = id => document.getElementById(id);
 
-    const card = document.createElement("article");
+function renderUnits() {
 
-    card.className = unit.link
-        ? "unit available"
-        : "unit";
+    container.innerHTML = "";
 
-    card.innerHTML = `
+    units.forEach((unit, index) => {
 
-        <div class="unit-top">
+        const number = String(index + 1).padStart(2, "0");
 
-            <span class="unit-icon">
-                ${unit.icon}
-            </span>
+        const prefix = `a1-unit${number}-`;
 
-            <span class="unit-number">
-                Unit ${number}
-            </span>
+        const unitRecords = progressRecords.filter(record =>
+            record.lesson_id.startsWith(prefix) &&
+            record.completed
+        );
 
-        </div>
+        const completed = unitRecords.length;
 
-        <h3>${unit.title}</h3>
+        const percentage = Math.round(
+            completed / skills.length * 100
+        );
 
-        <p class="unit-description">
-            ${unit.description}
-        </p>
+        const available = Boolean(unit.link);
 
-        <div class="skills">
-            6 planned skills + assessment
-        </div>
+        const card = document.createElement("article");
 
-        ${
-            unit.link
-            ? `<a class="button" href="${unit.link}">
-                   Start learning →
-               </a>`
-            : `<span class="coming-soon">
-                   🔒 Coming soon
-               </span>`
+        card.className = available
+            ? "unit available"
+            : "unit";
+
+        card.innerHTML = `
+
+            <div class="unit-image-wrapper">
+
+                <img
+                    class="unit-image"
+                    src="assets/${unit.image}"
+                    alt="${unit.title} illustration"
+                    loading="${index < 3 ? "eager" : "lazy"}"
+                    decoding="async">
+
+                <span class="unit-number">
+                    UNIT ${number}
+                </span>
+
+                <span class="unit-status ${available ? "active" : ""}">
+                    ${
+                        available
+                        ? completed === skills.length
+                            ? "✓ Completed"
+                            : "● Available"
+                        : "🔒 Coming soon"
+                    }
+                </span>
+
+            </div>
+
+            <div class="unit-body">
+
+                <h3>${unit.title}</h3>
+
+                <p class="unit-description">
+                    ${unit.description}
+                </p>
+
+                <div class="skill-tags">
+
+                    ${skills.map(skill =>
+                        `<span class="skill-tag">${skill}</span>`
+                    ).join("")}
+
+                </div>
+
+                <div class="unit-progress">
+
+                    <div class="unit-progress-label">
+
+                        <span>
+                            ${
+                                progressLoaded
+                                ? `${completed}/6 modules completed`
+                                : "6 modules + assessment"
+                            }
+                        </span>
+
+                        <span>
+                            ${progressLoaded ? `${percentage}%` : ""}
+                        </span>
+
+                    </div>
+
+                    <div class="unit-progress-track">
+
+                        <div
+                            class="unit-progress-fill"
+                            style="width:${percentage}%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                ${
+                    available
+                    ? `<a class="button" href="${unit.link}">
+                        ${
+                            completed === skills.length
+                            ? "Review unit"
+                            : completed > 0
+                                ? "Continue learning"
+                                : "Start learning"
+                        } →
+                       </a>`
+                    : `<span class="coming-soon">
+                           🔒 Coming soon
+                       </span>`
+                }
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+function updateCourseProgress() {
+
+    const completedRecords = progressRecords.filter(
+        record => record.completed
+    );
+
+    const completed = completedRecords.length;
+
+    const percentage = Math.round(
+        completed / totalModules * 100
+    );
+
+    const gradedRecords = completedRecords.filter(
+        record =>
+            record.is_graded !== false &&
+            Number(record.total_questions) > 0
+    );
+
+    const average = gradedRecords.length
+        ? Math.round(
+            gradedRecords.reduce(
+                (sum, record) =>
+                    sum + Number(record.best_percentage),
+                0
+            ) / gradedRecords.length
+        )
+        : null;
+
+    $("course-percentage").textContent =
+        `${percentage}%`;
+
+    $("course-progress").style.width =
+        `${percentage}%`;
+
+    $("completed-modules").textContent =
+        `${completed}/${totalModules}`;
+
+    $("average-score").textContent =
+        average === null ? "—" : `${average}%`;
+
+    $("progress-caption").textContent =
+        `${completed} of ${totalModules} planned skill modules completed`;
+
+    $("continue-button").textContent =
+        completed > 0
+            ? "Continue learning →"
+            : "Start learning →";
+
+}
+
+function resetPersonalProgress() {
+
+    currentUser = null;
+    progressRecords = [];
+    progressLoaded = false;
+
+    $("welcome").textContent =
+        "Small steps. Big progress.";
+
+    $("course-percentage").textContent = "—";
+    $("course-progress").style.width = "0%";
+    $("completed-modules").textContent = "—";
+    $("average-score").textContent = "—";
+
+    $("progress-caption").textContent =
+        "Log in to see your personal progress.";
+
+    $("continue-button").textContent =
+        "Start learning →";
+
+    $("login-link").hidden = false;
+    $("logout-button").hidden = true;
+
+    renderUnits();
+
+}
+
+async function loadStudentProgress() {
+
+    const client = window.supabaseClient;
+
+    if (!client) {
+        $("progress-caption").textContent =
+            "Personal progress is temporarily unavailable.";
+        return;
+    }
+
+    try {
+
+        const { data, error } = await client.auth.getUser();
+
+        if (error || !data.user) {
+            resetPersonalProgress();
+            return;
         }
 
-    `;
+        const user = data.user;
+        currentUser = user;
 
-    container.appendChild(card);
+        $("login-link").hidden = true;
+        $("logout-button").hidden = false;
+
+        $("progress-caption").textContent =
+            "Loading your learning progress...";
+
+        const lessonIds = units.flatMap((unit, index) => {
+
+            const number = String(index + 1).padStart(2, "0");
+
+            return skills.map(skill =>
+                `a1-unit${number}-${skill.toLowerCase()}`
+            );
+
+        });
+
+        const [profileResult, progressResult] =
+            await Promise.all([
+
+                client
+                    .from("profiles")
+                    .select("username")
+                    .eq("id", user.id)
+                    .single(),
+
+                client
+                    .from("lesson_progress")
+                    .select(
+                        "lesson_id, completed, best_percentage, total_questions, is_graded"
+                    )
+                    .eq("user_id", user.id)
+                    .in("lesson_id", lessonIds)
+
+            ]);
+
+        const sessionCheck = await client.auth.getUser();
+
+        if (
+            sessionCheck.error ||
+            sessionCheck.data.user?.id !== user.id ||
+            currentUser?.id !== user.id
+        ) {
+            resetPersonalProgress();
+            return;
+        }
+
+        if (!profileResult.error && profileResult.data) {
+
+            $("welcome").textContent =
+                `👋 Welcome back, ${profileResult.data.username}!`;
+
+        }
+
+        if (progressResult.error) {
+            throw progressResult.error;
+        }
+
+        progressRecords = progressResult.data || [];
+        progressLoaded = true;
+
+        updateCourseProgress();
+        renderUnits();
+
+    } catch (error) {
+
+        console.error("Unable to load progress:", error);
+
+        $("progress-caption").textContent =
+            "Progress could not be loaded. Please refresh to try again.";
+
+    }
+
+}
+
+$("logout-button").addEventListener("click", async () => {
+
+    const button = $("logout-button");
+
+    button.disabled = true;
+
+    try {
+
+        const { error } =
+            await window.supabaseClient.auth.signOut({
+                scope: "local"
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        resetPersonalProgress();
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        console.error("Logout failed:", error);
+
+        alert("Unable to log out. Please try again.");
+
+        button.disabled = false;
+
+    }
 
 });
+
+window.addEventListener("pagehide", () => {
+    resetPersonalProgress();
+});
+
+window.addEventListener("pageshow", event => {
+
+    if (event.persisted) {
+        resetPersonalProgress();
+        loadStudentProgress();
+    }
+
+});
+
+renderUnits();
+loadStudentProgress();
 
 </script>
 
