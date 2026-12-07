@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -515,6 +514,51 @@ footer {
 
 }
 
+
+:root { --purple:#4f46e5; --ink:#172033; --muted:#64748b; }
+body {font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f3fc;color:var(--ink);}
+header {padding:16px 24px;}
+.nav,.hero-content,.container {max-width:1180px;}
+.logo {display:inline-flex;align-items:center;gap:10px;font-weight:850;font-size:24px;}
+.logo img {width:40px;height:40px;}
+.back {font-size:14px;color:#475569;}
+.logout {border:0;background:#eef0fc;color:#4338ca;}
+.hero {background:linear-gradient(120deg,#3934b9,#6949ed);padding:48px 24px;}
+.hero-content {display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;}
+.hero h1 {font-size:clamp(32px,4vw,52px);letter-spacing:-1.5px;line-height:1.12;}
+.eyebrow {display:inline-block;background:#ffffff20;border:1px solid #ffffff30;border-radius:30px;padding:8px 14px;letter-spacing:1px;font-weight:750;}
+.hero-image {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:1px solid #ffffff55;box-shadow:0 12px 30px #20156b40;}
+.welcome {padding:0;background:none;border:0;font-weight:650;}
+.container {padding:32px 24px 48px;}
+.unit-progress,.objectives,.skill-card,.assessment {border-radius:20px;box-shadow:0 5px 20px #28204d08;}
+.unit-progress {padding:28px;}
+.statistic {background:#f5f4ff;border:0;}
+.progress-bar,.button {background:linear-gradient(110deg,#4f46e5,#7938e9);}
+.button:hover {background:#4338ca;}
+.section-title {font-weight:850;letter-spacing:-.5px;}
+.objectives {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;}
+.objective {margin:0;}
+.check {background:#dcfce7;border-radius:50%;width:26px;height:26px;flex:0 0 26px;text-align:center;}
+.skill-card {padding:24px;border:1px solid #e1e4ee;}
+.skill-card.available {border:1px solid #a5a1f2;}
+.skill-card.completed {border:1px solid #58bd83;}
+.skill-icon {display:grid;place-items:center;width:58px;height:58px;border-radius:16px;font-size:30px;background:var(--skill-tint,#eef2ff);}
+.skill-card:nth-child(1){--skill-tint:#e7e5ff;}
+.skill-card:nth-child(2){--skill-tint:#fff0d6;}
+.skill-card:nth-child(3){--skill-tint:#dcecff;}
+.skill-card:nth-child(4){--skill-tint:#dcfce7;}
+.skill-card:nth-child(5){--skill-tint:#fce7f3;}
+.skill-card:nth-child(6){--skill-tint:#e0f2fe;}
+.skill-card h3 {font-weight:800;}
+.skill-progress {background:#f6f7fb;}
+.skill-card .button,.skill-card .coming-soon {margin-top:auto;}
+.assessment {background:linear-gradient(110deg,#fff,#f1edff);}
+.status-box {background:#eeedf9;color:#514b75;}
+a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3px;}
+@media(max-width:800px){.hero-content{grid-template-columns:1fr;gap:24px;}.hero-image{max-height:300px;}.objectives{grid-template-columns:1fr;}}
+@media(max-width:520px){header{padding:12px 16px;}.logo{font-size:20px;}.logo img{width:32px;height:32px;}.hero{padding:30px 18px;}.container{padding:24px 16px;}.unit-progress{padding:18px;}.statistic-label{overflow-wrap:anywhere;}.nav-actions{gap:10px;}.hero h1{font-size:34px;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
 </style>
 </head>
 
@@ -525,7 +569,7 @@ footer {
     <div class="nav">
 
         <a class="logo" href="index.html">
-            👣 FluentSteps
+            <img src="assets/logo.svg" alt="" width="40" height="40"> FluentSteps
         </a>
 
         <div class="nav-actions">
@@ -550,12 +594,13 @@ footer {
 <section class="hero">
 
     <div class="hero-content">
+        <div class="hero-copy">
 
         <div class="eyebrow">
             A1 BEGINNER · UNIT 01
         </div>
 
-        <h1>🏠 Home & Furniture</h1>
+        <h1>Home &amp; Furniture</h1>
 
         <p>
             Learn to describe your home, rooms
@@ -567,6 +612,8 @@ footer {
              hidden>
         </div>
 
+        </div>
+        <img class="hero-image" src="assets/home-furniture.webp" alt="A cosy living room with furniture and household objects" width="960" height="540">
     </div>
 
 </section>
@@ -761,12 +808,9 @@ footer {
 
             <strong>Course development:</strong>
 
-            Vocabulary and Grammar are available.
-            Your progress is automatically saved to your
-            FluentSteps account.
-
-            Listening, Reading, Speaking, Writing and
-            the final assessment will be added soon.
+            Vocabulary, Grammar, Listening and Reading are available.
+            Your graded practice progress is saved to your FluentSteps account.
+            Speaking, Writing and the final assessment are coming soon.
 
         </div>
 
@@ -980,7 +1024,9 @@ async function loadDashboard() {
                     percentage,
                     best_percentage,
                     attempts,
-                    last_completed
+                    last_completed,
+                    is_graded,
+                    practice_tasks
                 `)
                 .eq("user_id", user.id)
                 .in("lesson_id", lessonIds);
@@ -1064,6 +1110,7 @@ function renderUnitProgress() {
 
     const scoredRecords = completedRecords.filter(
         record =>
+            record.is_graded !== false &&
             Number(record.total_questions) > 0 &&
             record.best_percentage !== null &&
             record.best_percentage !== undefined
@@ -1178,7 +1225,7 @@ function renderSkills() {
             );
 
             const hasScoredQuestions =
-                Number(progress.total_questions) > 0;
+                progress.is_graded !== false && Number(progress.total_questions) > 0;
 
             progressHTML = `
 
@@ -1234,6 +1281,14 @@ function renderSkills() {
 
             `;
 
+        }
+
+        if (progress?.is_graded === false) {
+            progressHTML = `<div class="skill-progress">
+                <div class="score-row"><span>Assessment</span><strong>Self-assessed</strong></div>
+                <div class="score-row"><span>Practice tasks</span><strong>${Math.max(0, Number(progress.practice_tasks) || 0)}</strong></div>
+                <div class="score-row"><span>Attempts</span><strong>${Math.max(0, Number(progress.attempts) || 0)}</strong></div>
+            </div>`;
         }
 
         const lessonLink =
