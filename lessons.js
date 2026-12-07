@@ -1083,101 +1083,7 @@ Object.assign(window.FluentStepsLessons, {
         shuffleQuestions: false,
 
         material: `
-
-            <h3>📖 Learning objectives</h3>
-
-            <p>By the end of this lesson, you will be able to:</p>
-
-            <ul>
-                <li>Understand simple descriptions of homes.</li>
-                <li>Find specific information in short texts.</li>
-                <li>Understand everyday advertisements.</li>
-                <li>Recognise familiar vocabulary in context.</li>
-                <li>Identify true and false information.</li>
-            </ul>
-
-            <h3>1. Key vocabulary</h3>
-
-            <table>
-                <tr><th>Word</th><th>Meaning</th></tr>
-                <tr><td>Comfortable</td><td>Nice to sit or relax in</td></tr>
-                <tr><td>Bright</td><td>Full of light</td></tr>
-                <tr><td>Quiet</td><td>Without much noise</td></tr>
-                <tr><td>Spacious</td><td>Having a lot of space</td></tr>
-                <tr><td>Modern</td><td>New or recent in style</td></tr>
-                <tr><td>Rent</td><td>Pay money to use a home</td></tr>
-                <tr><td>Furnished</td><td>With furniture included</td></tr>
-                <tr><td>Near</td><td>Not far away</td></tr>
-                <tr><td>Share</td><td>Use something together</td></tr>
-                <tr><td>Neighbour</td><td>A person who lives near you</td></tr>
-            </table>
-
-            <h3>2. Reading strategies</h3>
-
-            <div class="rule-box">
-
-                <strong>Skimming</strong>
-
-                <p>
-                    Read quickly to understand the main idea.
-                </p>
-
-                <strong>Scanning</strong>
-
-                <p>
-                    Look for specific information, such as
-                    numbers, names, colours or prices.
-                </p>
-
-                <strong>Reading carefully</strong>
-
-                <p>
-                    Read important sentences again before
-                    choosing your answer.
-                </p>
-
-            </div>
-
-            <h3>3. Lesson structure</h3>
-
-            <table>
-                <tr>
-                    <th>Part</th>
-                    <th>Reading text</th>
-                    <th>Questions</th>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td>My bedroom</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Emma's apartment</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>A house for rent</td>
-                    <td>5</td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>My family's home</td>
-                    <td>5</td>
-                </tr>
-            </table>
-
-            <div class="tip-box">
-
-                <strong>Reading tip:</strong>
-
-                You do not need to translate every word.
-                Read the question and look for the
-                information you need in the text.
-
-            </div>
-
+<style>.read-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 24px}.read-card{border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:white;min-width:0}.read-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f5f3ff;border-radius:10px}.read-card strong{display:block;color:#4338ca;margin:8px 0}.read-card p{margin:8px 0}.read-audio{padding:8px 12px;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;color:#4338ca;cursor:pointer}.read-example{padding:16px;background:#f5f3ff;border-radius:12px;line-height:1.8}@media(max-width:520px){.read-grid{grid-template-columns:1fr}}</style><h3>Your reading journey</h3><p>Read four short texts about homes. Find names, numbers, rooms and places.</p><div class="read-grid"><div class="read-card"><img src="assets/vocabulary/bedroom.webp" alt="" loading="lazy"><strong>PART 1 · 5 QUESTIONS</strong><h4>My bedroom</h4><p>Read about a room and its furniture.</p></div><div class="read-card"><img src="assets/vocabulary/apartment.webp" alt="" loading="lazy"><strong>PART 2 · 5 QUESTIONS</strong><h4>Emma’s apartment</h4><p>Read about Emma and her home.</p></div><div class="read-card"><img src="assets/vocabulary/house.webp" alt="" loading="lazy"><strong>PART 3 · 5 QUESTIONS</strong><h4>A house for rent</h4><p>Find information in a short advertisement.</p></div><div class="read-card"><img src="assets/vocabulary/dining-room.webp" alt="" loading="lazy"><strong>PART 4 · 5 QUESTIONS</strong><h4>My family’s home</h4><p>Read about a family and their house.</p></div></div><h3>1. Key vocabulary</h3><p>Read the meanings. Listen if you need help with pronunciation.</p><div class="read-grid"><div class="read-card"><strong>Comfortable</strong><p>Nice to sit or relax in</p><button type="button" class="read-audio" data-word="Comfortable" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Bright</strong><p>Full of light</p><button type="button" class="read-audio" data-word="Bright" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Quiet</strong><p>Not noisy</p><button type="button" class="read-audio" data-word="Quiet" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Spacious</strong><p>With a lot of space</p><button type="button" class="read-audio" data-word="Spacious" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Modern</strong><p>New in style</p><button type="button" class="read-audio" data-word="Modern" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Rent</strong><p>Pay money to use a home</p><button type="button" class="read-audio" data-word="Rent" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Furnished</strong><p>With furniture</p><button type="button" class="read-audio" data-word="Furnished" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Near</strong><p>Not far away</p><button type="button" class="read-audio" data-word="Near" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Share</strong><p>Use something together</p><button type="button" class="read-audio" data-word="Share" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div><div class="read-card"><strong>Neighbour</strong><p>A person who lives near you</p><button type="button" class="read-audio" data-word="Neighbour" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(this.dataset.word);u.lang='en-GB';u.rate=0.85;window.speechSynthesis.speak(u);}">🔊 Listen</button></div></div><h3>2. How to read</h3><div class="read-example"><p><strong>Read for the main idea:</strong> What is the text about?</p><p><strong>Find details:</strong> Look for names, numbers and places.</p><p><strong>Check:</strong> Read the important sentence again.</p></div><h3>3. Try a short example</h3><div class="read-card"><img src="assets/vocabulary/kitchen.webp" alt="Illustration of a kitchen" loading="lazy"><div class="read-example">My kitchen is small. There is a white table and there are two chairs.</div><p>How many chairs are there?</p><details><summary>Show answer</summary><p>Two. The text says: “there are two chairs.”</p></details></div><div class="tip-box"><strong>Reading tip:</strong> You do not need to translate every word. Use the text, not the illustration, to find your answer. <p>20 questions · 4 parts · Progress saved to your account</p></div>
         `,
 
         questions: [
@@ -1278,6 +1184,8 @@ Object.assign(window.FluentStepsLessons, {
 
                 instructions:
                     "Part 1 of 4 — Read the text and answer the question.",
+                image: "assets/vocabulary/bedroom.webp",
+                imageAlt: "Topic illustration",
 
                 passage: `
                     MY BEDROOM
@@ -1396,6 +1304,8 @@ Object.assign(window.FluentStepsLessons, {
 
                 instructions:
                     "Part 2 of 4 — Read about Emma's apartment.",
+                image: "assets/vocabulary/apartment.webp",
+                imageAlt: "Topic illustration",
 
                 passage: `
                     EMMA'S APARTMENT
@@ -1519,6 +1429,8 @@ Object.assign(window.FluentStepsLessons, {
 
                 instructions:
                     "Part 3 of 4 — Read the rental advertisement.",
+                image: "assets/vocabulary/house.webp",
+                imageAlt: "Topic illustration",
 
                 passage: `
                     HOUSE FOR RENT
@@ -1645,6 +1557,8 @@ Object.assign(window.FluentStepsLessons, {
 
                 instructions:
                     "Part 4 of 4 — Read about Daniel's family home.",
+                image: "assets/vocabulary/dining-room.webp",
+                imageAlt: "Topic illustration",
 
                 passage: `
                     MY FAMILY'S HOME
