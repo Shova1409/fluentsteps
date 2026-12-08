@@ -2068,3 +2068,250 @@ Object.assign(window.FluentStepsLessons, {
     }
 
 });
+
+/* UNIT 01 - WRITING 2.0 */
+Object.assign(window.FluentStepsLessons, {
+    "a1-unit01-writing": {
+        "level": "A1",
+        "unit": "UNIT 01",
+        "skill": "WRITING",
+        "title": "Writing — Home & Furniture",
+        "description": "Practise spelling, building sentences and writing short texts about your home.",
+        "backLink": "a1-unit01.html",
+        "materialTitle": "Prepare for writing practice",
+        "shuffleQuestions": false,
+        "material": "<style>.write-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 24px}.write-card{border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:white;min-width:0}.write-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f5f3ff;border-radius:10px}.write-card strong{display:block;color:#4338ca;margin:8px 0}.write-card p{margin:8px 0}.write-example{padding:14px;background:#f5f3ff;border-radius:12px;margin:12px 0}.write-check label{display:block;padding:8px 0;cursor:pointer}@media(max-width:520px){.write-grid{grid-template-columns:1fr}}</style>\n<h3>✍️ Your writing journey</h3><p>Learn to write simple words, sentences and short texts about your home.</p><div class=\"write-grid\"><div class=\"write-card\"><img src=\"assets/vocabulary/wardrobe.webp\" alt=\"\" loading=\"lazy\"><strong>PART 1 · Spell words</strong><p>Write the names of furniture and household objects.</p><p>5 exercises</p></div><div class=\"write-card\"><img src=\"assets/vocabulary/kitchen.webp\" alt=\"\" loading=\"lazy\"><strong>PART 2 · Complete sentences</strong><p>Choose the correct grammar and missing words.</p><p>5 exercises</p></div><div class=\"write-card\"><img src=\"assets/vocabulary/bedroom.webp\" alt=\"\" loading=\"lazy\"><strong>PART 3 · Build sentences</strong><p>Put words in the correct order.</p><p>5 exercises</p></div><div class=\"write-card\"><img src=\"assets/vocabulary/house.webp\" alt=\"\" loading=\"lazy\"><strong>PART 4 · Write independently</strong><p>Describe rooms, write a message and describe your dream home.</p><p>5 exercises</p></div></div><h3>1. Spell useful words</h3><div class=\"write-grid\"><div class=\"write-card\"><img src=\"assets/vocabulary/wardrobe.webp\" alt=\"\" loading=\"lazy\"><strong>wardrobe</strong><p>Look, cover the word, write it, then check.</p></div><div class=\"write-card\"><img src=\"assets/vocabulary/bookshelf.webp\" alt=\"\" loading=\"lazy\"><strong>bookshelf</strong><p>Look, cover the word, write it, then check.</p></div><div class=\"write-card\"><img src=\"assets/vocabulary/curtains.webp\" alt=\"\" loading=\"lazy\"><strong>curtains</strong><p>Look, cover the word, write it, then check.</p></div><div class=\"write-card\"><img src=\"assets/vocabulary/washing-machine.webp\" alt=\"\" loading=\"lazy\"><strong>washing machine</strong><p>Look, cover the word, write it, then check.</p></div></div><h3>2. Build clear sentences</h3><div class=\"write-example\"><p><strong>One thing:</strong> There is a bed in my room.</p><p><strong>More than one:</strong> There are two chairs in the kitchen.</p><p><strong>Location:</strong> The lamp is next to the bed.</p><p><strong>Question:</strong> Is there a garden?</p><p>Use a before a consonant sound (a bed) and an before a vowel sound (an oven).</p></div><h3>3. Capital letters and punctuation</h3><div class=\"write-example\"><p>✗ my room is small</p><p>✓ My room is small.</p><p>Start a sentence with a capital letter. Always write I with a capital letter. Finish a statement with a full stop and a question with a question mark.</p></div><h3>4. From sentences to a short text</h3><div class=\"write-card\"><img src=\"assets/vocabulary/bedroom.webp\" alt=\"Bedroom\" loading=\"lazy\"><strong>My bedroom</strong><p>My bedroom is small. There is a bed and a wardrobe. There is a lamp next to the bed. I like my bedroom because it is quiet.</p><p>Start with the room, name the furniture, describe locations, then give your opinion.</p></div><h3>5. Check your writing</h3><div class=\"write-example write-check\"><label><input type=\"checkbox\"> I answered the question.</label><label><input type=\"checkbox\"> I checked my spelling.</label><label><input type=\"checkbox\"> I used capital letters and punctuation.</label><label><input type=\"checkbox\"> I checked there is / there are.</label><label><input type=\"checkbox\"> I checked word order.</label><p>This checklist is for your own practice and is not saved.</p></div><div class=\"tip-box\"><strong>20 exercises · 15 graded · 5 self-assessed</strong><p>Complete all 20 exercises. Your score is based on the first 15. Compare your independent writing with the model answers; these tasks are not automatically graded. Capitalisation and final punctuation are not scored automatically, so check them yourself. Your overall lesson result is saved to your account, not your written texts.</p></div>",
+        "questions": [
+            {
+                "type": "text-input",
+                "question": "Furniture for clothes. Write the word.",
+                "image": "assets/vocabulary/wardrobe.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Correct spelling: wardrobe.",
+                "answer": "wardrobe",
+                "instructions": "Part 1 of 4 — Spell the word. Do not include an article."
+            },
+            {
+                "type": "text-input",
+                "question": "Furniture for books. Write the word.",
+                "image": "assets/vocabulary/bookshelf.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Correct spelling: bookshelf.",
+                "answer": "bookshelf",
+                "instructions": "Part 1 of 4 — Spell the word. Do not include an article."
+            },
+            {
+                "type": "text-input",
+                "question": "They cover windows. Write the word.",
+                "image": "assets/vocabulary/curtains.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Correct spelling: curtains.",
+                "answer": "curtains",
+                "instructions": "Part 1 of 4 — Spell the word. Do not include an article."
+            },
+            {
+                "type": "text-input",
+                "question": "It keeps food cold. Write the word.",
+                "image": "assets/vocabulary/fridge.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Correct spelling: fridge.",
+                "answer": "fridge",
+                "instructions": "Part 1 of 4 — Spell the word. Do not include an article."
+            },
+            {
+                "type": "text-input",
+                "question": "It washes clothes. Write the word.",
+                "image": "assets/vocabulary/washing-machine.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Correct spelling: washing machine.",
+                "answer": "washing machine",
+                "instructions": "Part 1 of 4 — Spell the word. Do not include an article."
+            },
+            {
+                "type": "fill-blank",
+                "question": "There _____ a bed in my room.",
+                "image": "assets/vocabulary/bed.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Use is with one thing.",
+                "answer": "is",
+                "instructions": "Part 2 of 4 — Type the missing word."
+            },
+            {
+                "type": "fill-blank",
+                "question": "There _____ two chairs in the kitchen.",
+                "image": "assets/vocabulary/chair.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Use are with plural nouns.",
+                "answer": "are",
+                "instructions": "Part 2 of 4 — Type the missing word."
+            },
+            {
+                "type": "fill-blank",
+                "question": "There is _____ oven in the kitchen.",
+                "image": "assets/vocabulary/oven.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Use an before a vowel sound.",
+                "answer": "an",
+                "instructions": "Part 2 of 4 — Type the missing word."
+            },
+            {
+                "type": "fill-blank",
+                "question": "The cat is _____ the box.",
+                "image": "assets/grammar/behind.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Behind means at the back of something.",
+                "answer": "behind",
+                "instructions": "Part 2 of 4 — Type the missing word."
+            },
+            {
+                "type": "fill-blank",
+                "question": "The cat is _____ two boxes.",
+                "image": "assets/grammar/between.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Between means in the middle of two things.",
+                "answer": "between",
+                "instructions": "Part 2 of 4 — Type the missing word."
+            },
+            {
+                "type": "sentence-building",
+                "question": "Put the words in order.",
+                "image": "assets/vocabulary/lamp.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "There is introduces one thing.",
+                "words": [
+                    "There",
+                    "is",
+                    "a",
+                    "lamp",
+                    "in",
+                    "my",
+                    "bedroom"
+                ],
+                "answer": "There is a lamp in my bedroom",
+                "instructions": "Part 3 of 4 — Build a complete sentence."
+            },
+            {
+                "type": "sentence-building",
+                "question": "Put the words in order.",
+                "image": "assets/vocabulary/window.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "There are introduces more than one thing.",
+                "words": [
+                    "There",
+                    "are",
+                    "two",
+                    "windows",
+                    "in",
+                    "my",
+                    "room"
+                ],
+                "answer": "There are two windows in my room",
+                "instructions": "Part 3 of 4 — Build a complete sentence."
+            },
+            {
+                "type": "sentence-building",
+                "question": "Put the words in order.",
+                "image": "assets/grammar/under.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Use under to describe position.",
+                "words": [
+                    "The",
+                    "cat",
+                    "is",
+                    "under",
+                    "the",
+                    "table"
+                ],
+                "answer": "The cat is under the table",
+                "instructions": "Part 3 of 4 — Build a complete sentence."
+            },
+            {
+                "type": "sentence-building",
+                "question": "Put the words in order.",
+                "image": "assets/vocabulary/garden.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Start a singular question with Is there.",
+                "words": [
+                    "Is",
+                    "there",
+                    "a",
+                    "garden"
+                ],
+                "answer": "Is there a garden",
+                "instructions": "Part 3 of 4 — Build a complete sentence."
+            },
+            {
+                "type": "sentence-building",
+                "question": "Put the words in order.",
+                "image": "assets/vocabulary/kitchen.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Use My favourite room is to express a preference.",
+                "words": [
+                    "My",
+                    "favourite",
+                    "room",
+                    "is",
+                    "the",
+                    "kitchen"
+                ],
+                "answer": "My favourite room is the kitchen",
+                "instructions": "Part 3 of 4 — Build a complete sentence."
+            },
+            {
+                "type": "writing",
+                "question": "Describe your bedroom",
+                "image": "assets/vocabulary/bedroom.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Check there is and the names of furniture.",
+                "passage": "Write two sentences. Name two things in your bedroom.",
+                "minWords": 8,
+                "modelAnswer": "There is a bed in my bedroom. There is a desk next to the window.",
+                "instructions": "Part 4 of 4 — Write your own answer (at least 8 words), then compare it with the model."
+            },
+            {
+                "type": "writing",
+                "question": "Describe your kitchen",
+                "image": "assets/vocabulary/kitchen.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Check a/an and singular or plural nouns.",
+                "passage": "Write two or three sentences. Say what is in your kitchen.",
+                "minWords": 12,
+                "modelAnswer": "My kitchen is small. There is a fridge and an oven. There are two chairs.",
+                "instructions": "Part 4 of 4 — Write your own answer (at least 12 words), then compare it with the model."
+            },
+            {
+                "type": "writing",
+                "question": "Write about your favourite room",
+                "image": "assets/vocabulary/living-room.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Check capital letters, full stops and your reason.",
+                "passage": "Name your favourite room. Describe it and say why you like it.",
+                "minWords": 15,
+                "modelAnswer": "My favourite room is the living room. There is a big sofa. I like this room because it is comfortable.",
+                "instructions": "Part 4 of 4 — Write your own answer (at least 15 words), then compare it with the model."
+            },
+            {
+                "type": "writing",
+                "question": "Write a message to a friend",
+                "image": "assets/vocabulary/apartment.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Check that your message has a greeting and clear details.",
+                "passage": "Tell a friend about your home. Say where you live and name some rooms.",
+                "minWords": 20,
+                "modelAnswer": "Hi Anna! I live in a small flat. There are two bedrooms and a kitchen. There is a nice living room. I like my flat.",
+                "instructions": "Part 4 of 4 — Write your own answer (at least 20 words), then compare it with the model."
+            },
+            {
+                "type": "writing",
+                "question": "Describe your dream home",
+                "image": "assets/vocabulary/house.webp",
+                "imageAlt": "Illustration for the exercise",
+                "explanation": "Check sentence order, spelling, punctuation and prepositions.",
+                "passage": "Write four or five simple sentences about your dream home. Include rooms, furniture and locations.",
+                "minWords": 25,
+                "modelAnswer": "My dream home is a small house. There are three bedrooms. There is a big kitchen. There is a garden behind the house. My favourite room is the living room.",
+                "instructions": "Part 4 of 4 — Write your own answer (at least 25 words), then compare it with the model."
+            }
+        ]
+    }
+});
