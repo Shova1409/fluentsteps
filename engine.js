@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.2 — Graded and Self-assessed Cloud Progress
+   Version 2.3 — Assessment Mode and Cloud Progress
    ========================================= */
 
 "use strict";
@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lessonId = params.get("id") || "a1-unit01-vocabulary";
 
     let lesson;
+    const isAssessment = () => lesson?.assessmentMode === true || lessonId.endsWith("-assessment");
     let questions = [];
     let currentIndex = 0;
     let score = 0;
@@ -248,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         stopRecording();
 
-        questions = lesson.shuffleQuestions
+        questions = !isAssessment() && lesson.shuffleQuestions
             ? shuffle(lesson.questions)
             : [...lesson.questions];
 
@@ -292,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("question-counter").textContent =
             `Question ${currentIndex + 1} of ${questions.length}`;
 
-        $("score").textContent = questions.every(q => q.type === "speaking" || q.type === "writing")
+        $("score").textContent = isAssessment() ? `Completed: ${answerHistory.length}/${questions.length}` : questions.every(q => q.type === "speaking" || q.type === "writing")
             ? `Tasks completed: ${answerHistory.length}/${questions.length}`
             : `Score: ${score}`;
 
@@ -316,12 +317,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("next-question").textContent =
             currentIndex === questions.length - 1
-                ? "See results →"
+                ? (isAssessment() ? "Submit assessment →" : "See results →")
                 : "Next question →";
 
         $("check-answer").hidden = true;
         $("check-answer").disabled = false;
-        $("check-answer").textContent = "Check answer";
+        $("check-answer").textContent = isAssessment() ? "Submit answer" : "Check answer";
 
         renderMedia(question);
 
@@ -470,6 +471,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ? ["True", "False"]
             : shuffle(question.options || []);
 
+        if (isAssessment()) {
+            $("check-answer").hidden = false;
+            $("check-answer").disabled = true;
+        }
         options.forEach(option => {
 
             const button = createButton(
@@ -481,7 +486,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     selectedAnswer = option;
 
-                    checkAnswer();
+                    if (isAssessment()) {
+                        $("answer-area").querySelectorAll("button").forEach(b => {
+                            const selected = b.dataset.answer === option;
+                            b.setAttribute("aria-pressed", String(selected));
+                            b.style.outline = selected ? "2px solid #4f46e5" : "";
+                        });
+                        $("check-answer").disabled = false;
+                    } else checkAnswer();
 
                 }
             );
@@ -702,7 +714,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("check-answer").hidden = false;
         $("check-answer").disabled = true;
         $("check-answer").textContent =
-            "Compare with model answer";
+            isAssessment() ? "Submit writing" : "Compare with model answer";
 
     }
 
@@ -951,6 +963,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         answerHistory.push({
 
+            section: question.instructions || "",
             question: question.question,
             userAnswer: selectedAnswer,
             correctAnswer: expectedAnswer,
@@ -961,7 +974,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        if (openEnded) {
+        if (isAssessment()) {
+            showFeedback("Response recorded. Continue to the next question.", "info");
+        } else if (openEnded) {
 
             showFeedback(
                 "Model answer: " + expectedAnswer +
@@ -996,7 +1011,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 button.disabled = true;
 
-                if (button.classList.contains(
+                if (!isAssessment() && button.classList.contains(
                     "answer-option"
                 )) {
 
@@ -1027,7 +1042,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .querySelectorAll("input, textarea")
             .forEach(input => input.disabled = true);
 
-        if (question.type === "listening" && (question.audioText || question.dialogue)) {
+        if (!isAssessment() && question.type === "listening" && (question.audioText || question.dialogue)) {
             const transcript = createElement("div", "reading-passage");
             transcript.append(createElement("strong", "", "Audio transcript"),
                 createElement("p", "", question.dialogue ? question.dialogue.join("\n") : question.audioText));
@@ -1035,7 +1050,7 @@ document.addEventListener("DOMContentLoaded", () => {
             $("question-content").appendChild(transcript);
         }
 
-        $("score").textContent = questions.every(q => q.type === "speaking" || q.type === "writing")
+        $("score").textContent = isAssessment() ? `Completed: ${answerHistory.length}/${questions.length}` : questions.every(q => q.type === "speaking" || q.type === "writing")
             ? `Tasks completed: ${answerHistory.length}/${questions.length}`
             : `Score: ${score}`;
 
@@ -1082,7 +1097,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let message;
 
-        if (percentage === null) {
+        if (isAssessment()) {
+            const threshold = lesson.passingPercentage || 80;
+            const complete = gradedQuestions === 40 && practiceQuestions === 10;
+            const passed = complete && score * 100 >= threshold * gradedQuestions;
+            message = passed ? "Assessment passed! Congratulations!" : "Assessment not passed. Review your answers and try again.";
+        } else if (percentage === null) {
 
             message = "Well done! You completed your practice.";
 
@@ -1120,6 +1140,16 @@ document.addEventListener("DOMContentLoaded", () => {
                         : "");
 
         renderReview();
+        if (isAssessment()) {
+            const summary = createElement("div", "reading-passage");
+            summary.appendChild(createElement("h3", "", "Assessment breakdown"));
+            ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking", "Writing"].forEach((name, i) => {
+                const items = answerHistory.filter(a => a.section.startsWith(`Part ${i+1} of 6`));
+                const count = items.filter(a => a.correct).length;
+                summary.appendChild(createElement("p", "", `${name}: ${i < 4 ? `${count}/${items.length} correct` : `${items.length}/5 tasks completed (self-assessed)`}`));
+            });
+            $("answer-review").prepend(summary);
+        }
 
         showSection("results");
 
@@ -1212,10 +1242,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const isPractice = total === 0 && percentage === null;
 
-        if (answerHistory.length !== questions.length ||
+        if ((isAssessment() && (total !== 40 || practiceTasks !== 10)) ||
+            answerHistory.length !== questions.length ||
             (isPractice && practiceTasks !== questions.length)) {
             resultMessage.textContent = originalMessage +
                 " Progress not saved: the lesson is incomplete.";
+            return;
+        }
+
+        if (isAssessment()) {
+            resultMessage.textContent = originalMessage + " — Test mode: assessment results are not saved yet.";
             return;
         }
 
