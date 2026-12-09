@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.3 — Assessment Mode and Cloud Progress
+   Version 2.4 — Assessment Results Design and Cloud Progress
    ========================================= */
 
 "use strict";
@@ -1092,15 +1092,16 @@ document.addEventListener("DOMContentLoaded", () => {
             ).length;
 
         const percentage = gradedQuestions > 0
-            ? Math.round(score / gradedQuestions * 100)
+            ? (isAssessment() ? score / gradedQuestions * 100 : Math.round(score / gradedQuestions * 100))
             : null;
 
         let message;
+        let passed = false;
 
         if (isAssessment()) {
             const threshold = lesson.passingPercentage || 80;
             const complete = gradedQuestions === 40 && practiceQuestions === 10;
-            const passed = complete && score * 100 >= threshold * gradedQuestions;
+            passed = complete && score * 100 >= threshold * gradedQuestions;
             message = passed ? "Assessment passed! Congratulations!" : "Assessment not passed. Review your answers and try again.";
         } else if (percentage === null) {
 
@@ -1134,19 +1135,40 @@ document.addEventListener("DOMContentLoaded", () => {
         $("result-percentage").textContent =
             percentage === null
                 ? `${practiceQuestions} practice tasks completed`
-                : `${percentage}%` +
+                : `${isAssessment() ? Number(percentage.toFixed(2)) : percentage}%` +
                     (practiceQuestions > 0
                         ? ` · ${practiceQuestions} practice tasks completed`
                         : "");
 
         renderReview();
         if (isAssessment()) {
+            const color = passed ? "#15803d" : "#b91c1c";
+            const result = $("results");
+            const heading = Array.from(result.querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed"].includes(el.textContent.trim()));
+            if (heading) {
+                heading.textContent = passed ? "Assessment passed!" : "Assessment not passed";
+                heading.style.color = color;
+            }
+            // Locate the existing trophy without relying on an unknown CSS class.
+            const trophy = Array.from(result.querySelectorAll("*" )).find(el => el.childElementCount === 0 && ["🏆", "🎯"].includes(el.textContent.trim()));
+            if (trophy) {
+                trophy.textContent = passed ? "🏆" : "🎯";
+                trophy.style.backgroundColor = passed ? "#dcfce7" : "#fee2e2";
+            }
+            ["result-message", "final-score", "result-percentage"].forEach(id => {
+                $(id).style.color = color;
+            });
+            $("restart-lesson").textContent = "Retake assessment";
+            $("return-to-unit").textContent = "Return to unit";
             const summary = createElement("div", "reading-passage");
             summary.appendChild(createElement("h3", "", "Assessment breakdown"));
             ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking", "Writing"].forEach((name, i) => {
                 const items = answerHistory.filter(a => a.section.startsWith(`Part ${i+1} of 6`));
                 const count = items.filter(a => a.correct).length;
-                summary.appendChild(createElement("p", "", `${name}: ${i < 4 ? `${count}/${items.length} correct` : `${items.length}/5 tasks completed (self-assessed)`}`));
+                const row = createElement("p", "", `${name}: ${i < 4 ? `${count}/${items.length} correct` : `${items.length}/5 tasks completed (self-assessed)`}`);
+                row.style.color = (i < 4 ? items.length > 0 && count * 100 >= 80 * items.length : items.length === 5) ? "#15803d" : "#b91c1c";
+                row.style.fontWeight = "600";
+                summary.appendChild(row);
             });
             $("answer-review").prepend(summary);
         }
