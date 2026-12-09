@@ -2341,8 +2341,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Bed",
                     "Table"
                 ],
-                "answer": "Armchair",
-                "explanation": "The picture shows: armchair.",
                 "image": "assets/vocabulary/armchair.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2356,8 +2354,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Curtains",
                     "Clock"
                 ],
-                "answer": "Cupboard",
-                "explanation": "The picture shows: cupboard.",
                 "image": "assets/vocabulary/cupboard.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2371,8 +2367,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Balcony",
                     "Kitchen"
                 ],
-                "answer": "Balcony",
-                "explanation": "The picture shows: balcony.",
                 "image": "assets/vocabulary/balcony.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2386,8 +2380,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Oven",
                     "Door"
                 ],
-                "answer": "Lamp",
-                "explanation": "The picture shows: lamp.",
                 "image": "assets/vocabulary/lamp.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2401,8 +2393,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Carpet",
                     "Wardrobe"
                 ],
-                "answer": "Carpet",
-                "explanation": "The picture shows: carpet.",
                 "image": "assets/vocabulary/carpet.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2415,9 +2405,7 @@ Object.assign(window.FluentStepsLessons, {
                     "dining room",
                     "hallway",
                     "bedroom"
-                ],
-                "answer": "dining room",
-                "explanation": "The dining room is for meals."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2428,9 +2416,7 @@ Object.assign(window.FluentStepsLessons, {
                     "shower",
                     "fridge",
                     "oven"
-                ],
-                "answer": "desk",
-                "explanation": "A desk is used for studying."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2441,9 +2427,7 @@ Object.assign(window.FluentStepsLessons, {
                     "lamp",
                     "window",
                     "clock"
-                ],
-                "answer": "window",
-                "explanation": "A window can let fresh air in."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2454,9 +2438,7 @@ Object.assign(window.FluentStepsLessons, {
                     "oven",
                     "wardrobe",
                     "bookshelf"
-                ],
-                "answer": "oven",
-                "explanation": "An oven is used for baking."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2467,9 +2449,7 @@ Object.assign(window.FluentStepsLessons, {
                     "bathroom",
                     "cupboard",
                     "hallway"
-                ],
-                "answer": "garden",
-                "explanation": "A garden is an outdoor area with plants."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2479,9 +2459,7 @@ Object.assign(window.FluentStepsLessons, {
                     "is",
                     "are",
                     "am"
-                ],
-                "answer": "is",
-                "explanation": "A clock is singular."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2491,9 +2469,7 @@ Object.assign(window.FluentStepsLessons, {
                     "is",
                     "are",
                     "am"
-                ],
-                "answer": "are",
-                "explanation": "Five books is plural."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2503,9 +2479,7 @@ Object.assign(window.FluentStepsLessons, {
                     "isn't",
                     "aren't",
                     "am not"
-                ],
-                "answer": "aren't",
-                "explanation": "Use aren’t with plural nouns."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2515,9 +2489,7 @@ Object.assign(window.FluentStepsLessons, {
                     "aren't",
                     "isn't",
                     "am not"
-                ],
-                "answer": "isn't",
-                "explanation": "A balcony is singular."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2527,9 +2499,7 @@ Object.assign(window.FluentStepsLessons, {
                     "Are",
                     "Is",
                     "Am"
-                ],
-                "answer": "Is",
-                "explanation": "An oven is singular."
+                ]
             },
             {
                 "type": "multiple-choice",
@@ -2539,9 +2509,7 @@ Object.assign(window.FluentStepsLessons, {
                     "Is",
                     "Am",
                     "Are"
-                ],
-                "answer": "Are",
-                "explanation": "Lamps is plural."
+                ]
             },
             {
                 "type": "picture",
@@ -2552,8 +2520,6 @@ Object.assign(window.FluentStepsLessons, {
                     "under",
                     "next to"
                 ],
-                "answer": "behind",
-                "explanation": "The cat is behind the box.",
                 "image": "assets/grammar/behind.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2566,8 +2532,6 @@ Object.assign(window.FluentStepsLessons, {
                     "under",
                     "next to"
                 ],
-                "answer": "above",
-                "explanation": "The cat is above the box.",
                 "image": "assets/grammar/above.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2580,8 +2544,6 @@ Object.assign(window.FluentStepsLessons, {
                     "under",
                     "next to"
                 ],
-                "answer": "in front of",
-                "explanation": "The cat is in front of the box.",
                 "image": "assets/grammar/in-front-of.webp",
                 "imageAlt": "Identify the pictured object"
             },
@@ -2594,9 +2556,7 @@ Object.assign(window.FluentStepsLessons, {
                     "there",
                     "two",
                     "windows"
-                ],
-                "answer": "Are there two windows",
-                "explanation": "Use Are there for plural questions."
+                ]
             },
             {
                 "type": "listening",
@@ -2608,8 +2568,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Red",
                     "White"
                 ],
-                "answer": "Green",
-                "explanation": "You heard: The carpet in my bedroom is green.",
                 "audioText": "The carpet in my bedroom is green."
             },
             {
@@ -2622,8 +2580,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Six",
                     "Seven"
                 ],
-                "answer": "Six",
-                "explanation": "You heard: There are six chairs around the dining table.",
                 "audioText": "There are six chairs around the dining table."
             },
             {
@@ -2636,8 +2592,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Under the bed",
                     "In the kitchen"
                 ],
-                "answer": "Behind the door",
-                "explanation": "You heard: My bag is behind the door.",
                 "audioText": "My bag is behind the door."
             },
             {
@@ -2650,8 +2604,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Bathroom",
                     "Living room"
                 ],
-                "answer": "Bathroom",
-                "explanation": "You heard: The bathroom is upstairs.",
                 "audioText": "The bathroom is upstairs."
             },
             {
@@ -2664,8 +2616,6 @@ Object.assign(window.FluentStepsLessons, {
                     "A mirror",
                     "A book"
                 ],
-                "answer": "A lamp",
-                "explanation": "You heard: There is a small lamp on the desk.",
                 "audioText": "There is a small lamp on the desk."
             },
             {
@@ -2678,8 +2628,6 @@ Object.assign(window.FluentStepsLessons, {
                     "A garage",
                     "A big kitchen"
                 ],
-                "answer": "A balcony",
-                "explanation": "You heard: Is there a garden? ... No, but there is a balcony.",
                 "audioText": "Is there a garden? ... No, but there is a balcony.",
                 "dialogue": [
                     "Is there a garden?",
@@ -2696,8 +2644,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Under the chair",
                     "In the garden"
                 ],
-                "answer": "Next to the fridge",
-                "explanation": "You heard: Where is your phone? ... It is next to the fridge.",
                 "audioText": "Where is your phone? ... It is next to the fridge.",
                 "dialogue": [
                     "Where is your phone?",
@@ -2714,8 +2660,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Three",
                     "Four"
                 ],
-                "answer": "Two",
-                "explanation": "You heard: How many bedrooms are there? ... There are two bedrooms and one bathroom.",
                 "audioText": "How many bedrooms are there? ... There are two bedrooms and one bathroom.",
                 "dialogue": [
                     "How many bedrooms are there?",
@@ -2732,8 +2676,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Living room",
                     "Bedroom"
                 ],
-                "answer": "Living room",
-                "explanation": "You heard: I live in a flat. My kitchen is small, but my living room is big.",
                 "audioText": "I live in a flat. My kitchen is small, but my living room is big."
             },
             {
@@ -2746,8 +2688,6 @@ Object.assign(window.FluentStepsLessons, {
                     "A desk",
                     "A bed and a wardrobe"
                 ],
-                "answer": "A desk",
-                "explanation": "You heard: In my room there is a bed and a wardrobe. There is no desk.",
                 "audioText": "In my room there is a bed and a wardrobe. There is no desk."
             },
             {
@@ -2759,8 +2699,6 @@ Object.assign(window.FluentStepsLessons, {
                     "His friend",
                     "His brother"
                 ],
-                "answer": "His sister",
-                "explanation": "The text gives this information: His sister.",
                 "passage": "Hello! I am Leo. I live in a small house with my sister. There are two bedrooms. My bedroom has a white desk and a blue carpet. The kitchen is downstairs. There is a garden in front of the house."
             },
             {
@@ -2772,8 +2710,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Two",
                     "Three"
                 ],
-                "answer": "Two",
-                "explanation": "The text gives this information: Two.",
                 "passage": "Hello! I am Leo. I live in a small house with my sister. There are two bedrooms. My bedroom has a white desk and a blue carpet. The kitchen is downstairs. There is a garden in front of the house."
             },
             {
@@ -2785,8 +2721,6 @@ Object.assign(window.FluentStepsLessons, {
                     "White",
                     "Green"
                 ],
-                "answer": "White",
-                "explanation": "The text gives this information: White.",
                 "passage": "Hello! I am Leo. I live in a small house with my sister. There are two bedrooms. My bedroom has a white desk and a blue carpet. The kitchen is downstairs. There is a garden in front of the house."
             },
             {
@@ -2798,8 +2732,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Downstairs",
                     "Outside"
                 ],
-                "answer": "Downstairs",
-                "explanation": "The text gives this information: Downstairs.",
                 "passage": "Hello! I am Leo. I live in a small house with my sister. There are two bedrooms. My bedroom has a white desk and a blue carpet. The kitchen is downstairs. There is a garden in front of the house."
             },
             {
@@ -2811,8 +2743,6 @@ Object.assign(window.FluentStepsLessons, {
                     "In front of the house",
                     "Next to the desk"
                 ],
-                "answer": "In front of the house",
-                "explanation": "The text gives this information: In front of the house.",
                 "passage": "Hello! I am Leo. I live in a small house with my sister. There are two bedrooms. My bedroom has a white desk and a blue carpet. The kitchen is downstairs. There is a garden in front of the house."
             },
             {
@@ -2824,8 +2754,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Two",
                     "Three"
                 ],
-                "answer": "One",
-                "explanation": "The text gives this information: One.",
                 "passage": "Flat for rent. There is one bedroom, a bathroom and a large living room. In the kitchen there is a fridge and an oven. There is no washing machine. The living room has two windows and a small balcony."
             },
             {
@@ -2837,8 +2765,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Living room",
                     "Bedroom"
                 ],
-                "answer": "Living room",
-                "explanation": "The text gives this information: Living room.",
                 "passage": "Flat for rent. There is one bedroom, a bathroom and a large living room. In the kitchen there is a fridge and an oven. There is no washing machine. The living room has two windows and a small balcony."
             },
             {
@@ -2850,8 +2776,6 @@ Object.assign(window.FluentStepsLessons, {
                     "A bed and a desk",
                     "A sofa and a lamp"
                 ],
-                "answer": "A fridge and an oven",
-                "explanation": "The text gives this information: A fridge and an oven.",
                 "passage": "Flat for rent. There is one bedroom, a bathroom and a large living room. In the kitchen there is a fridge and an oven. There is no washing machine. The living room has two windows and a small balcony."
             },
             {
@@ -2862,8 +2786,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Yes",
                     "No"
                 ],
-                "answer": "No",
-                "explanation": "The text gives this information: No.",
                 "passage": "Flat for rent. There is one bedroom, a bathroom and a large living room. In the kitchen there is a fridge and an oven. There is no washing machine. The living room has two windows and a small balcony."
             },
             {
@@ -2875,8 +2797,6 @@ Object.assign(window.FluentStepsLessons, {
                     "Two",
                     "Four"
                 ],
-                "answer": "Two",
-                "explanation": "The text gives this information: Two.",
                 "passage": "Flat for rent. There is one bedroom, a bathroom and a large living room. In the kitchen there is a fridge and an oven. There is no washing machine. The living room has two windows and a small balcony."
             },
             {
@@ -2884,95 +2804,75 @@ Object.assign(window.FluentStepsLessons, {
                 "instructions": "Part 5 of 6 — Speaking · self-assessed",
                 "question": "Name three household objects",
                 "passage": "Say three things you can find in a bathroom.",
-                "modelAnswer": "There is a mirror, a shower and a cupboard.",
                 "image": "assets/vocabulary/bathroom.webp",
-                "imageAlt": "Topic illustration",
-                "explanation": "Check that your answer covers the task and is clear."
+                "imageAlt": "Topic illustration"
             },
             {
                 "type": "speaking",
                 "instructions": "Part 5 of 6 — Speaking · self-assessed",
                 "question": "Ask about a flat",
                 "passage": "Ask two questions about rooms or furniture.",
-                "modelAnswer": "Is there a balcony? Are there two bedrooms?",
                 "image": "assets/vocabulary/apartment.webp",
-                "imageAlt": "Topic illustration",
-                "explanation": "Check that your answer covers the task and is clear."
+                "imageAlt": "Topic illustration"
             },
             {
                 "type": "speaking",
                 "instructions": "Part 5 of 6 — Speaking · self-assessed",
                 "question": "Explain where things are",
                 "passage": "Say where two objects are in an imaginary bedroom.",
-                "modelAnswer": "The lamp is next to the bed. The books are on the desk.",
                 "image": "assets/vocabulary/bedroom.webp",
-                "imageAlt": "Topic illustration",
-                "explanation": "Check that your answer covers the task and is clear."
+                "imageAlt": "Topic illustration"
             },
             {
                 "type": "speaking",
                 "instructions": "Part 5 of 6 — Speaking · self-assessed",
                 "question": "Answer a visitor",
                 "passage": "A visitor asks: Where is your kitchen? Is there a fridge? Answer both questions.",
-                "modelAnswer": "The kitchen is downstairs. Yes, there is a fridge.",
                 "image": "assets/vocabulary/kitchen.webp",
-                "imageAlt": "Topic illustration",
-                "explanation": "Check that your answer covers the task and is clear."
+                "imageAlt": "Topic illustration"
             },
             {
                 "type": "speaking",
                 "instructions": "Part 5 of 6 — Speaking · self-assessed",
                 "question": "Describe a living room",
                 "passage": "Say three or four sentences about an imaginary living room.",
-                "modelAnswer": "There is a big sofa. There are two chairs. The carpet is green. There is a lamp next to the sofa.",
                 "image": "assets/vocabulary/living-room.webp",
-                "imageAlt": "Topic illustration",
-                "explanation": "Check that your answer covers the task and is clear."
+                "imageAlt": "Topic illustration"
             },
             {
                 "type": "writing",
                 "instructions": "Part 6 of 6 — Writing · self-assessed",
                 "question": "Write about a bathroom",
                 "passage": "Write two sentences about things in a bathroom.",
-                "modelAnswer": "There is a mirror above the sink. There is a shower.",
-                "minWords": 8,
-                "explanation": "Check spelling, sentence order, capital letters and full stops."
+                "minWords": 8
             },
             {
                 "type": "writing",
                 "instructions": "Part 6 of 6 — Writing · self-assessed",
                 "question": "Write two questions",
                 "passage": "Ask a landlord about a garden and bedrooms.",
-                "modelAnswer": "Is there a garden? Are there two bedrooms?",
-                "minWords": 8,
-                "explanation": "Check spelling, sentence order, capital letters and full stops."
+                "minWords": 8
             },
             {
                 "type": "writing",
                 "instructions": "Part 6 of 6 — Writing · self-assessed",
                 "question": "Describe object locations",
                 "passage": "Write three sentences about where things are in a room.",
-                "modelAnswer": "The lamp is on the desk. The chair is next to the bed. The bag is under the chair.",
-                "minWords": 12,
-                "explanation": "Check spelling, sentence order, capital letters and full stops."
+                "minWords": 12
             },
             {
                 "type": "writing",
                 "instructions": "Part 6 of 6 — Writing · self-assessed",
                 "question": "Write a short rental advert",
                 "passage": "Describe an imaginary flat. Include rooms and furniture.",
-                "modelAnswer": "Small flat for rent. There are two bedrooms and a kitchen. There is a sofa in the living room.",
-                "minWords": 15,
-                "explanation": "Check spelling, sentence order, capital letters and full stops."
+                "minWords": 15
             },
             {
                 "type": "writing",
                 "instructions": "Part 6 of 6 — Writing · self-assessed",
                 "question": "Write a reply to a friend",
                 "passage": "Your friend asks about your new home. Write four simple sentences about it.",
-                "modelAnswer": "Hi Sam! My new home is a small house. There are two bedrooms. There is a garden behind the house. I like my kitchen.",
-                "minWords": 20,
-                "explanation": "Check spelling, sentence order, capital letters and full stops."
+                "minWords": 20
             }
         ]
     }
