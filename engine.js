@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.4 — Assessment Results Design and Cloud Progress
+   Version 2.5 — Server-side Assessment Grading
    ========================================= */
 
 "use strict";
@@ -947,7 +947,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? question.answer
                 : [question.answer];
 
-        const correct = !openEnded &&
+        const correct = !isAssessment() && !openEnded &&
             acceptedAnswers.some(answer =>
                 normalize(answer) ===
                 normalize(selectedAnswer)
@@ -963,6 +963,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         answerHistory.push({
 
+            questionId: currentIndex + 1,
             section: question.instructions || "",
             question: question.question,
             userAnswer: selectedAnswer,
@@ -1073,13 +1074,18 @@ document.addEventListener("DOMContentLoaded", () => {
        RESULTS
        ===================================== */
 
-    function showResults() {
-
+    async function showResults() {
         if (resultsShown) return;
-
         resultsShown = true;
-
         stopRecording();
+        if (isAssessment()) {
+            await submitAssessment();
+            return;
+        }
+        displayResults();
+    }
+
+    function displayResults(verified = null) {
 
         const gradedQuestions =
             answerHistory.filter(
@@ -1177,7 +1183,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         scrollToTop();
 
-        saveProgress(percentage, gradedQuestions, practiceQuestions);
+        if (verified) {
+            $("result-message").textContent += " — Verified result saved to your account.";
+        } else if (!isAssessment()) {
+            saveProgress(percentage, gradedQuestions, practiceQuestions);
+        }
 
     }
 
@@ -1254,6 +1264,66 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =====================================
        SAVE STUDENT PROGRESS TO SUPABASE
        ===================================== */
+
+    async function submitAssessment() {
+        savingProgress = true;
+        $("restart-lesson").disabled = true;
+        $("result-message").textContent = "Submitting your assessment for server grading…";
+        $("final-score").textContent = "—";
+        $("result-percentage").textContent = "Awaiting verified result";
+        $("answer-review").replaceChildren();
+        const heading = Array.from($("results").querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed"].includes(el.textContent.trim()));
+        if (heading) { heading.textContent = "Lesson completed!"; heading.style.color = ""; }
+        ["result-message", "final-score", "result-percentage"].forEach(id => $(id).style.color = "");
+        showSection("results");
+        scrollToTop();
+        try {
+            if (answerHistory.length !== 50 || questions.length !== 50) throw new Error("Incomplete assessment");
+            const client = window.supabaseClient;
+            const { data: u, error: ue } = await client.auth.getUser();
+            if (ue || u?.user?.id !== studentId) throw new Error("Student session changed");
+            const { data: sd, error: se } = await client.auth.getSession();
+            const session = sd?.session;
+            if (se || !session?.access_token || session.user?.id !== studentId) throw new Error("Invalid session");
+            const { data, error } = await client.functions.invoke("save-progress", {
+                headers: { Authorization: `Bearer ${session.access_token}` },
+                body: { lessonId, assessmentType: "assessment", assessmentVersion: "1",
+                    responses: answerHistory.map(a => ({ questionId: a.questionId, answer: a.userAnswer })) }
+            });
+            if (error) throw error;
+            const r = data?.result;
+            if (data?.assessmentType !== "assessment" || !data.progress || !r ||
+                !Number.isInteger(r.score) || r.score < 0 || r.score > 40 ||
+                r.totalQuestions !== 40 || r.practiceTasks !== 10 ||
+                r.percentage !== r.score * 2.5 || r.attemptPassed !== (r.score >= 32) ||
+                !Array.isArray(r.review) || r.review.length !== 40) throw new Error("Invalid verified result");
+            const review = new Map(r.review.map(a => [a.questionId, a]));
+            if (review.size !== 40 || answerHistory.filter(a => !a.openEnded).some(a => {
+                const v = review.get(a.questionId);
+                return !v || typeof v.correct !== "boolean" || typeof v.correctAnswer !== "string";
+            })) throw new Error("Invalid answer review");
+            if (r.review.filter(a => a.correct).length !== r.score) throw new Error("Inconsistent score");
+            for (const a of answerHistory) {
+                if (!a.openEnded) {
+                    const v = review.get(a.questionId);
+                    a.correct = v.correct;
+                    a.correctAnswer = v.correctAnswer;
+                }
+            }
+            score = r.score;
+            displayResults(r);
+        } catch (error) {
+            console.error("Assessment submission could not be confirmed", error);
+            $("result-message").textContent = "Assessment result could not be confirmed. Saving may be disabled or the connection may have failed. Check your unit dashboard before retaking.";
+            $("final-score").textContent = "—";
+            $("result-percentage").textContent = "No verified result available";
+            $("answer-review").replaceChildren();
+            $("restart-lesson").textContent = "Retake assessment";
+        } finally {
+            savingProgress = false;
+            $("restart-lesson").disabled = false;
+        }
+    }
 
     async function saveProgress(percentage, total, practiceTasks) {
 
