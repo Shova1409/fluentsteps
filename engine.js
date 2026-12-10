@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.6 — Assessment Eligibility Protection
+   Version 2.7 — Assessment Feedback and Review
    ========================================= */
 
 "use strict";
@@ -109,7 +109,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    function showError(message) {
+    function showError(message, locked = false) {
+        const panel = $("error-message");
+        const heading = panel.querySelector("h1,h2,h3");
+        if (heading) heading.textContent = locked ? "Assessment locked" : "Lesson unavailable";
+        if (isAssessment() && lesson) {
+            const link = panel.querySelector("a");
+            if (link) { link.href = lesson.backLink || "a1-unit01.html"; link.textContent = "Return to unit"; }
+        }
 
         $("error-description").textContent = message;
         showSection("error-message");
@@ -273,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const completed = new Set(data.map(row => row.lesson_id));
                 const missing = required.filter(id => !completed.has(id));
                 if (missing.length) {
-                    showError(`Assessment locked: ${6 - missing.length}/6 skill modules completed. Complete ${missing.map(id => id.slice(unit.length + 1)).join(", ")} before starting the final assessment. Return to your unit using the back link.`);
+                    showError(`Assessment locked: ${6 - missing.length}/6 skill modules completed. Complete ${missing.map(id => id.slice(unit.length + 1)).join(", ")} before starting the final assessment.`, true);
                     return;
                 }
             } catch (error) {
@@ -1004,6 +1011,10 @@ document.addEventListener("DOMContentLoaded", () => {
             questionId: currentIndex + 1,
             section: question.instructions || "",
             question: question.question,
+            image: question.image,
+            imageAlt: question.imageAlt,
+            optionImages: question.optionImages,
+            passage: question.passage,
             userAnswer: selectedAnswer,
             correctAnswer: expectedAnswer,
             correct,
@@ -1123,7 +1134,7 @@ document.addEventListener("DOMContentLoaded", () => {
         displayResults();
     }
 
-    function displayResults(verified = null) {
+    function displayResults(verified = null, savedProgress = null) {
 
         const gradedQuestions =
             answerHistory.filter(
@@ -1188,7 +1199,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isAssessment()) {
             const color = passed ? "#15803d" : "#b91c1c";
             const result = $("results");
-            const heading = Array.from(result.querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed"].includes(el.textContent.trim()));
+            const heading = Array.from(result.querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed", "Submission not confirmed"].includes(el.textContent.trim()));
             if (heading) {
                 heading.textContent = passed ? "Assessment passed!" : "Assessment not passed";
                 heading.style.color = color;
@@ -1223,6 +1234,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (verified) {
             $("result-message").textContent += " — Verified result saved to your account.";
+            if (!passed && savedProgress?.passed === true) {
+                const note = createElement("p", "", "Your previously earned passing status is preserved.");
+                note.style.color = "#15803d";
+                $("answer-review").prepend(note);
+            }
         } else if (!isAssessment()) {
             saveProgress(percentage, gradedQuestions, practiceQuestions);
         }
@@ -1274,11 +1290,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${item.openEnded ? "Model answer" : "Correct answer"}: ${item.correctAnswer}`
             );
 
-            card.append(
-                title,
-                userAnswer,
-                correctAnswer
-            );
+            card.appendChild(title);
+            function addReviewImage(src, alt) {
+                if (!src) return;
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = alt || "Exercise picture";
+                img.loading = "lazy";
+                img.style.cssText = "display:block;width:100%;max-width:220px;height:auto;border-radius:10px;margin:12px 0";
+                card.appendChild(img);
+            }
+            addReviewImage(item.image, item.imageAlt);
+            if (item.passage) card.appendChild(createElement("div", "reading-passage", item.passage));
+            card.appendChild(userAnswer);
+            addReviewImage(item.optionImages?.[item.userAnswer], item.userAnswer);
+            card.appendChild(correctAnswer);
+            if (!item.openEnded && item.correctAnswer !== item.userAnswer) {
+                addReviewImage(item.optionImages?.[item.correctAnswer], item.correctAnswer);
+            }
 
             if (item.explanation) {
 
@@ -1310,7 +1339,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("final-score").textContent = "—";
         $("result-percentage").textContent = "Awaiting verified result";
         $("answer-review").replaceChildren();
-        const heading = Array.from($("results").querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed"].includes(el.textContent.trim()));
+        const heading = Array.from($("results").querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed", "Submission not confirmed"].includes(el.textContent.trim()));
         if (heading) { heading.textContent = "Lesson completed!"; heading.style.color = ""; }
         ["result-message", "final-score", "result-percentage"].forEach(id => $(id).style.color = "");
         showSection("results");
@@ -1349,10 +1378,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
             score = r.score;
-            displayResults(r);
+            displayResults(r, data.progress);
         } catch (error) {
             console.error("Assessment submission could not be confirmed", error);
-            $("result-message").textContent = "Assessment result could not be confirmed. Saving may be disabled or the connection may have failed. Check your unit dashboard before retaking.";
+            const status = error?.context?.status;
+            let detail = "The result could not be confirmed. Check your connection and unit dashboard before retaking.";
+            if (status === 401 || ["Student session changed", "Invalid session"].includes(error?.message)) detail = "Your session could not be verified. Sign in again and check your unit dashboard.";
+            else if (status === 403) detail = "Assessment submission was refused. Check that you are signed into the correct account and have completed all six modules.";
+            else if (status === 400) detail = "The server rejected the assessment submission. Please contact your teacher before retaking.";
+            else if (status === 429) detail = "Too many requests. Wait before trying again and check your unit dashboard.";
+            else if (status >= 500) detail = "The assessment service is temporarily unavailable. Check your unit dashboard before retaking.";
+            const heading = Array.from($("results").querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed", "Submission not confirmed"].includes(el.textContent.trim()));
+            if (heading) { heading.textContent = "Submission not confirmed"; heading.style.color = "#b91c1c"; }
+            $("result-message").textContent = detail;
             $("final-score").textContent = "—";
             $("result-percentage").textContent = "No verified result available";
             $("answer-review").replaceChildren();
