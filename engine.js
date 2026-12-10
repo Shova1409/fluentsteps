@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.5 — Server-side Assessment Grading
+   Version 2.6 — Assessment Eligibility Protection
    ========================================= */
 
 "use strict";
@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let studentId = null;
     let resultsShown = false;
     let savingProgress = false;
+    let checkingEligibility = false;
 
     /* =====================================
        UTILITIES
@@ -243,9 +244,46 @@ document.addEventListener("DOMContentLoaded", () => {
        START LESSON
        ===================================== */
 
-    function startLesson() {
+    async function startLesson() {
 
-        if (savingProgress) return;
+        if (savingProgress || checkingEligibility) return;
+
+        if (isAssessment()) {
+            checkingEligibility = true;
+            showSection("loading");
+            try {
+                const client = window.supabaseClient;
+                const { data: identity, error: identityError } = await client.auth.getUser();
+                if (identityError || identity?.user?.id !== studentId) {
+                    window.location.replace("login.html");
+                    return;
+                }
+                const unit = lessonId.replace(/-assessment$/, "");
+                const required = ["vocabulary", "grammar", "listening", "reading", "speaking", "writing"]
+                    .map(skill => `${unit}-${skill}`);
+                const { data, error } = await client.from("lesson_progress")
+                    .select("lesson_id").eq("user_id", studentId)
+                    .eq("completed", true).in("lesson_id", required);
+                if (error || !Array.isArray(data)) throw new Error("Eligibility check failed");
+                const { data: sessionData, error: sessionError } = await client.auth.getSession();
+                if (sessionError || sessionData?.session?.user?.id !== studentId) {
+                    window.location.replace("login.html");
+                    return;
+                }
+                const completed = new Set(data.map(row => row.lesson_id));
+                const missing = required.filter(id => !completed.has(id));
+                if (missing.length) {
+                    showError(`Assessment locked: ${6 - missing.length}/6 skill modules completed. Complete ${missing.map(id => id.slice(unit.length + 1)).join(", ")} before starting the final assessment. Return to your unit using the back link.`);
+                    return;
+                }
+            } catch (error) {
+                console.error("Assessment eligibility check failed", error);
+                showError("Unable to verify assessment eligibility. Please refresh and try again. Your saved progress has not been changed.");
+                return;
+            } finally {
+                checkingEligibility = false;
+            }
+        }
 
         stopRecording();
 
