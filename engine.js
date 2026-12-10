@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.7 — Assessment Feedback and Review
+   Version 2.8 — Retry-safe Assessment Submission
    ========================================= */
 
 "use strict";
@@ -31,6 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let resultsShown = false;
     let savingProgress = false;
     let checkingEligibility = false;
+    let attemptId = null;
+    let submissionPending = false;
 
     /* =====================================
        UTILITIES
@@ -292,6 +294,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        attemptId = isAssessment() ? crypto.randomUUID() : null;
+        submissionPending = false;
         stopRecording();
 
         questions = !isAssessment() && lesson.shuffleQuestions
@@ -1333,6 +1337,8 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================== */
 
     async function submitAssessment() {
+        if (savingProgress) return;
+        submissionPending = true;
         savingProgress = true;
         $("restart-lesson").disabled = true;
         $("result-message").textContent = "Submitting your assessment for server grading…";
@@ -1354,7 +1360,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (se || !session?.access_token || session.user?.id !== studentId) throw new Error("Invalid session");
             const { data, error } = await client.functions.invoke("save-progress", {
                 headers: { Authorization: `Bearer ${session.access_token}` },
-                body: { lessonId, assessmentType: "assessment", assessmentVersion: "1",
+                body: { lessonId, assessmentType: "assessment", assessmentVersion: "1", attemptId,
                     responses: answerHistory.map(a => ({ questionId: a.questionId, answer: a.userAnswer })) }
             });
             if (error) throw error;
@@ -1378,23 +1384,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
             score = r.score;
+            submissionPending = false;
             displayResults(r, data.progress);
         } catch (error) {
             console.error("Assessment submission could not be confirmed", error);
             const status = error?.context?.status;
-            let detail = "The result could not be confirmed. Check your connection and unit dashboard before retaking.";
+            let detail = "The result could not be confirmed. Check your connection and retry submission without repeating the assessment.";
             if (status === 401 || ["Student session changed", "Invalid session"].includes(error?.message)) detail = "Your session could not be verified. Sign in again and check your unit dashboard.";
             else if (status === 403) detail = "Assessment submission was refused. Check that you are signed into the correct account and have completed all six modules.";
             else if (status === 400) detail = "The server rejected the assessment submission. Please contact your teacher before retaking.";
-            else if (status === 429) detail = "Too many requests. Wait before trying again and check your unit dashboard.";
-            else if (status >= 500) detail = "The assessment service is temporarily unavailable. Check your unit dashboard before retaking.";
+            else if (status === 429) detail = "Too many requests. Wait before retrying submission.";
+            else if (status >= 500) detail = "The assessment service is temporarily unavailable. Retry submission later.";
             const heading = Array.from($("results").querySelectorAll("h1,h2,h3")).find(el => ["Lesson completed!", "Assessment passed!", "Assessment not passed", "Submission not confirmed"].includes(el.textContent.trim()));
             if (heading) { heading.textContent = "Submission not confirmed"; heading.style.color = "#b91c1c"; }
             $("result-message").textContent = detail;
             $("final-score").textContent = "—";
             $("result-percentage").textContent = "No verified result available";
             $("answer-review").replaceChildren();
-            $("restart-lesson").textContent = "Retake assessment";
+            $("restart-lesson").textContent = "Retry submission";
         } finally {
             savingProgress = false;
             $("restart-lesson").disabled = false;
@@ -1565,7 +1572,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("restart-lesson").addEventListener(
         "click",
-        startLesson
+        () => submissionPending ? submitAssessment() : startLesson()
     );
 
     window.addEventListener(
@@ -1577,7 +1584,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "beforeunload",
         event => {
 
-            if (!savingProgress) return;
+            if (!savingProgress && !submissionPending) return;
 
             event.preventDefault();
             event.returnValue = "";
