@@ -559,6 +559,17 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
 @media(max-width:520px){header{padding:12px 16px;}.logo{font-size:20px;}.logo img{width:32px;height:32px;}.hero{padding:30px 18px;}.container{padding:24px 16px;}.unit-progress{padding:18px;}.statistic-label{overflow-wrap:anywhere;}.nav-actions{gap:10px;}.hero h1{font-size:34px;}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
 
+
+.assessment {align-items:flex-start;}
+.assessment-content {min-width:0;}
+.assessment.passed {border-color:#58bd83;}
+.assessment-details {margin-top:16px;}
+.assessment .statistics {margin:14px 0;}
+.assessment .button,.assessment .coming-soon {margin-top:16px;}
+.assessment .skill-status {margin:14px 0 0;}
+.assessment .positive {color:#15803d;}
+.assessment .negative {color:#b91c1c;}
+@media(max-width:520px){.assessment{padding:18px;gap:12px;}.assessment-content{flex:1 1 100%;}}
 </style>
 </head>
 
@@ -781,38 +792,16 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
 
         <!-- FINAL ASSESSMENT -->
 
-        <div class="assessment">
-
-            <div class="trophy">🏆</div>
-
+        <section class="assessment" id="assessment-card" aria-label="Final assessment">
+            <div class="trophy" aria-hidden="true">🏆</div>
             <div class="assessment-content">
-
                 <h3>07 · Final assessment</h3>
-
-                <p>
-                    Review your vocabulary, grammar
-                    and comprehension skills.
-                </p>
-
-                <p>Estimated time: 15 minutes</p>
-
+                <p>50 exercises · 45–60 minutes · Passing target: 80%</p>
+                <p>Complete all six skill modules before starting.</p>
+                <div id="assessment-details" aria-live="polite"></div>
+                <div id="assessment-action"></div>
             </div>
-
-            <span class="coming-soon">
-                🔒 Coming soon
-            </span>
-
-        </div>
-
-        <div class="status-box">
-
-            <strong>Course development:</strong>
-
-            Vocabulary, Grammar, Listening and Reading are available.
-            Your graded practice progress is saved to your FluentSteps account.
-            Speaking, Writing and the final assessment are coming soon.
-
-        </div>
+        </section>
 
     </div>
 
@@ -1033,6 +1022,13 @@ async function loadDashboard() {
 
         if (progressError) throw progressError;
 
+        const { data: assessment, error: assessmentError } = await client
+            .from("assessment_progress")
+            .select("score,total_questions,practice_tasks,percentage,best_percentage,passed,attempts")
+            .eq("user_id", user.id)
+            .eq("assessment_id", "a1-unit01-assessment")
+            .maybeSingle();
+
         // Verify the account has not changed during loading.
 
         const { data: sessionData, error: sessionError } =
@@ -1060,6 +1056,7 @@ async function loadDashboard() {
         renderUnitProgress();
 
         renderSkills();
+        renderAssessment(assessment, assessmentError);
 
         $("loading").hidden = true;
 
@@ -1342,6 +1339,84 @@ function renderSkills() {
 
     });
 
+}
+
+function renderAssessment(record, error) {
+    const card = $("assessment-card");
+    const details = $("assessment-details");
+    const action = $("assessment-action");
+    card.classList.remove("passed");
+    details.replaceChildren();
+    action.replaceChildren();
+    const completed = skills.filter(skill => progressByLesson.get(skill.id)?.completed === true).length;
+    const eligible = completed === skills.length;
+    const percent = value => `${safePercentage(value).toFixed(2).replace(/\.?0+$/, "")}%`;
+    const passed = record?.passed === true;
+    let label, status, statusClass;
+    if (error) {
+        status = "Assessment progress unavailable. Refresh to try again.";
+        statusClass = "status-locked";
+    } else if (passed) {
+        status = "✓ Assessment passed";
+        statusClass = "status-completed";
+        card.classList.add("passed");
+        label = "Retake assessment →";
+    } else if (!eligible) {
+        status = `🔒 Assessment locked · ${completed}/6 modules completed`;
+        statusClass = "status-locked";
+    } else if (record) {
+        status = "Assessment not yet passed";
+        statusClass = "status-not-started";
+        label = "Try again →";
+    } else {
+        status = "Ready to start";
+        statusClass = "status-not-started";
+        label = "Start assessment →";
+    }
+    const badge = document.createElement("span");
+    badge.className = `skill-status ${statusClass}`;
+    badge.textContent = status;
+    details.appendChild(badge);
+    if (record && !error) {
+        const stats = document.createElement("div");
+        stats.className = "statistics";
+        const values = [
+            ["Best score", percent(record.best_percentage), passed ? "positive" : "negative"],
+            ["Latest score", percent(record.percentage), Number(record.percentage) >= 80 ? "positive" : "negative"],
+            ["Attempts", String(Math.max(0, Number(record.attempts) || 0)), ""]
+        ];
+        for (const [name, value, color] of values) {
+            const item = document.createElement("div");
+            item.className = "statistic";
+            const number = document.createElement("div");
+            number.className = `statistic-value ${color}`;
+            number.textContent = value;
+            const caption = document.createElement("div");
+            caption.className = "statistic-label";
+            caption.textContent = name;
+            item.append(number, caption);
+            stats.appendChild(item);
+        }
+        details.appendChild(stats);
+        if (passed && Number(record.percentage) < 80) {
+            const note = document.createElement("p");
+            note.className = "positive";
+            note.textContent = "✓ Passing status preserved despite the latest unsuccessful attempt.";
+            details.appendChild(note);
+        }
+    }
+    if (label && eligible && !error) {
+        const link = document.createElement("a");
+        link.className = "button";
+        link.href = "lesson.html?id=a1-unit01-assessment";
+        link.textContent = label;
+        action.appendChild(link);
+    } else if (!error) {
+        const locked = document.createElement("span");
+        locked.className = "coming-soon";
+        locked.textContent = "Complete all six skill modules to start";
+        action.appendChild(locked);
+    }
 }
 
 /* =====================================
