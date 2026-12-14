@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- FluentSteps full site redeployment -->
-<!-- FluentSteps Homepage 2.0 -->
+<!-- FluentSteps Homepage 2.1 — mobile skill cards -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -779,6 +779,41 @@ button:focus-visible {
 @media(max-width:1000px){.hero-content{grid-template-columns:1fr;gap:26px;}.hero-panel{max-width:none;}.hero-art{max-width:650px;}}
 @media(max-width:650px){.hero-content{padding:32px 18px;}.level-letter{font-size:32px;}.level-name{font-size:13px;}.skill-card h3,.skill-card p{margin-left:12px;margin-right:12px;}.skill-card{padding-bottom:16px;}.skill-art{margin-bottom:12px;}}
 @media(max-width:420px){.level-grid,.skill-grid{grid-template-columns:1fr;}}
+
+
+/* Homepage 2.1 — compact mobile skill cards */
+@media (max-width: 650px) {
+    .skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .skill-card {
+        min-width: 0;
+        border-radius: 16px;
+        padding: 0 0 14px;
+    }
+    .skill-art {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+    .skill-card h3 {
+        font-size: 16px;
+        line-height: 1.3;
+        margin: 0 10px 6px;
+        overflow-wrap: anywhere;
+    }
+    .skill-card p {
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 0 10px;
+    }
+}
+@media (max-width: 320px) {
+    .skill-grid { grid-template-columns: 1fr; }
+}
 
 </style>
 </head>
