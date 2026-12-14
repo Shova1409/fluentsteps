@@ -570,6 +570,26 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
 .assessment .positive {color:#15803d;}
 .assessment .negative {color:#b91c1c;}
 @media(max-width:520px){.assessment{padding:18px;gap:12px;}.assessment-content{flex:1 1 100%;}}
+
+/* Modern 3D skill icons */
+.skill-icon {
+    width: 88px;
+    height: 88px;
+    flex: 0 0 88px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.skill-icon img {
+    display: block;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+.skill-top { gap: 12px; }
+@media (max-width: 520px) {
+    .skill-icon { width: 76px; height: 76px; flex-basis: 76px; }
+    .skill-icon img { width: 68px; height: 68px; }
+}
 </style>
 </head>
 
@@ -831,7 +851,7 @@ const skills = [
 
     {
         id: "a1-unit01-vocabulary",
-        icon: "📚",
+        icon: "assets/skills/vocabulary.webp",
         title: "Vocabulary",
         duration: "15 min",
         description:
@@ -841,7 +861,7 @@ const skills = [
 
     {
         id: "a1-unit01-grammar",
-        icon: "✏️",
+        icon: "assets/skills/grammar.webp",
         title: "Grammar",
         duration: "15 min",
         description:
@@ -851,7 +871,7 @@ const skills = [
 
     {
         id: "a1-unit01-listening",
-        icon: "🎧",
+        icon: "assets/skills/listening.webp",
         title: "Listening",
         duration: "10 min",
         description:
@@ -861,7 +881,7 @@ const skills = [
 
     {
         id: "a1-unit01-reading",
-        icon: "📖",
+        icon: "assets/skills/reading.webp",
         title: "Reading",
         duration: "10 min",
         description:
@@ -871,7 +891,7 @@ const skills = [
 
     {
         id: "a1-unit01-speaking",
-        icon: "💬",
+        icon: "assets/skills/speaking.webp",
         title: "Speaking",
         duration: "15 min",
         description:
@@ -881,7 +901,7 @@ const skills = [
 
     {
         id: "a1-unit01-writing",
-        icon: "📝",
+        icon: "assets/skills/writing.webp",
         title: "Writing",
         duration: "10 min",
         description:
@@ -1296,7 +1316,7 @@ function renderSkills() {
             <div class="skill-top">
 
                 <span class="skill-icon">
-                    ${skill.icon}
+                    <img src="${skill.icon}" alt="" width="80" height="80" decoding="async">
                 </span>
 
                 <span class="duration">
