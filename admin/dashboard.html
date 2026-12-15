@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | FluentSteps</title>
+
+<style>
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #312e81;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --sidebar-width: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.status-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.status-card {
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    text-align: center;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 12px 40px #312e8112;
+}
+
+.status-card img {
+    width: 64px;
+}
+
+.status-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.spinner {
+    width: 34px;
+    height: 34px;
+    border: 4px solid #e0e7ff;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    margin: 24px auto;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    background: var(--primary-dark);
+    color: white;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    margin-bottom: 35px;
+}
+
+.brand img {
+    width: 44px;
+    height: 44px;
+}
+
+.brand strong {
+    display: block;
+    font-size: 21px;
+}
+
+.brand small {
+    color: #c7d2fe;
+    font-size: 12px;
+}
+
+.nav-label {
+    color: #a5b4fc;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.6px;
+    padding: 12px;
+}
+
+.nav-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #e0e7ff;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    padding: 14px 12px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #ffffff1a;
+    color: white;
+}
+
+.nav-item.active {
+    font-weight: bold;
+}
+
+.nav-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 24px 12px 0;
+    color: #c7d2fe;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.main {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+}
+
+.topbar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    min-height: 78px;
+    padding: 15px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar-title {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.role-label {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e0e7ff;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.logout-button {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--primary);
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.menu-button {
+    display: none;
+    border: none;
+    background: #eef2ff;
+    color: var(--primary);
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.content {
+    max-width: 1450px;
+    margin: auto;
+    padding: 32px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #4338ca, #6366f1);
+    color: white;
+    padding: 34px;
+    border-radius: 22px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+.hero p {
+    color: #e0e7ff;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 16px;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.purple { background: #ede9fe; }
+.green { background: #ccfbf1; }
+.blue { background: #dbeafe; }
+.amber { background: #fef3c7; }
+.pink { background: #fce7f3; }
+
+.section-heading {
+    font-size: 21px;
+    margin: 0 0 18px;
+}
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.management-card {
+    text-align: left;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 17px;
+    color: var(--text);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.management-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #312e8110;
+    border-color: #a5b4fc;
+}
+
+.management-card h3 {
+    font-size: 17px;
+    margin: 15px 0 10px;
+}
+
+.management-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+}
+
+.planned-label {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 24px;
+}
+
+.panel p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.level-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.level-row:last-child {
+    border-bottom: none;
+}
+
+.level-code {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eef2ff;
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.security-panel {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 20px;
+    color: #166534;
+    line-height: 1.6;
+}
+
+.security-panel p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.primary-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.page-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px 0;
+}
+
+.error-message {
+    color: #991b1b;
+    background: #fee2e2;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 18px;
+}
+
+.overlay {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .management-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #0f172a66;
+        z-index: 90;
+    }
+
+    .topbar {
+        padding: 15px 20px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .role-label {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .avatar {
+        display: none;
+    }
+
+    .topbar-title {
+        font-size: 14px;
+    }
+
+    .topbar-actions {
+        gap: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section id="loading-screen" class="status-screen">
+    <div class="status-card">
+        <img src="../assets/logo.svg" alt="FluentSteps">
+        <h2>FluentSteps Academy</h2>
+        <div class="spinner"></div>
+        <p>Verifying administrator access...</p>
+    </div>
+</section>
+
+<section id="denied-screen" class="status-screen" hidden>
+    <div class="status-card">
+        <img src="../assets/logo.svg" alt="FluentSteps">
+        <h2 id="denied-title">Access denied</h2>
+        <p id="denied-message">
+            This workspace is restricted to administrators.
+        </p>
+        <a href="../index.html" class="primary-button">
+            Return to homepage
+        </a>
+        <p>
+            <a href="../login.html">Return to login</a>
+        </p>
+    </div>
+</section>
+
+<div id="admin-app" hidden>
+
+    <div id="overlay" class="overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+
+        <div class="brand">
+            <img src="../assets/logo.svg" alt="FluentSteps">
+            <div>
+                <strong>FluentSteps</strong>
+                <small>Academy Administration</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <button class="nav-item active" data-page="overview">
+            <span class="nav-icon">▦</span> Overview
+        </button>
+
+        <button class="nav-item" data-page="students">
+            <span class="nav-icon">👥</span> Students
+        </button>
+
+        <button class="nav-item" data-page="teachers">
+            <span class="nav-icon">🎓</span> Teachers
+        </button>
+
+        <button class="nav-item" data-page="classes">
+            <span class="nav-icon">📅</span> Classes
+        </button>
+
+        <div class="nav-label">LEARNING</div>
+
+        <button class="nav-item" data-page="curriculum">
+            <span class="nav-icon">📚</span> Curriculum
+        </button>
+
+        <button class="nav-item" data-page="homework">
+            <span class="nav-icon">📝</span> Homework
+        </button>
+
+        <button class="nav-item" data-page="challenges">
+            <span class="nav-icon">🏆</span> Challenges
+        </button>
+
+        <div class="nav-label">ACADEMY</div>
+
+        <button class="nav-item" data-page="analytics">
+            <span class="nav-icon">📊</span> Analytics
+        </button>
+
+        <button class="nav-item" data-page="settings">
+            <span class="nav-icon">⚙️</span> Settings
+        </button>
+
+        <div class="sidebar-footer">
+            FluentSteps Admin V1.0<br>
+            Small steps. Big progress.
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button id="menu-button"
+                    class="menu-button"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                Academy Management
+            </div>
+
+            <div class="topbar-actions">
+                <span class="role-label">Administrator</span>
+                <div id="avatar" class="avatar">A</div>
+                <button id="logout-button" class="logout-button">
+                    Log out
+                </button>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <div id="app-error"
+                 class="error-message"
+                 role="alert"
+                 hidden></div>
+
+            <section id="overview-page">
+
+                <div class="breadcrumb">
+                    ADMINISTRATION / OVERVIEW
+                </div>
+
+                <div class="hero">
+                    <h1>Welcome, <span id="admin-name">Admin</span>!</h1>
+                    <p>
+                        Your central workspace for managing
+                        students, teachers, classes, learning
+                        materials and academy performance.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">👥</div>
+                        <div class="stat-value">—</div>
+                        <div class="stat-label">Students</div>
+                        <div class="stat-note">Data connection pending</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">🎓</div>
+                        <div class="stat-value">—</div>
+                        <div class="stat-label">Teachers</div>
+                        <div class="stat-note">Data connection pending</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">📅</div>
+                        <div class="stat-value">—</div>
+                        <div class="stat-label">Active classes</div>
+                        <div class="stat-note">Data connection pending</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon amber">🛡️</div>
+                        <div class="stat-value">—</div>
+                        <div class="stat-label">Administrators</div>
+                        <div class="stat-note">Data connection pending</div>
+                    </div>
+
+                </div>
+
+                <h2 class="section-heading">
+                    Academy management
+                </h2>
+
+                <div class="management-grid">
+
+                    <button class="management-card" data-page="students">
+                        <div class="stat-icon purple">👥</div>
+                        <h3>Student Management</h3>
+                        <p>Manage student accounts, enrolments and learning progress.</p>
+                        <span class="planned-label">Planned</span>
+                    </button>
+
+                    <button class="management-card" data-page="teachers">
+                        <div class="stat-icon green">🎓</div>
+                        <h3>Teacher Management</h3>
+                        <p>Manage teachers and access the teaching workspace.</p>
+                        <span class="planned-label">Planned</span>
+                    </button>
+
+                    <button class="management-card" data-page="classes">
+                        <div class="stat-icon blue">📅</div>
+                        <h3>Classes & Schedules</h3>
+                        <p>Create learning groups and organise classroom sessions.</p>
+                        <span class="planned-label">Planned</span>
+                    </button>
+
+                    <button class="management-card" data-page="curriculum">
+                        <div class="stat-icon purple">📚</div>
+                        <h3>Curriculum Library</h3>
+                        <p>Organise lessons and learning materials from A1 to B2.</p>
+                        <span class="planned-label">Planned</span>
+                    </button>
+
+                    <button class="management-card" data-page="homework">
+                        <div class="stat-icon pink">📝</div>
+                        <h3>Homework Management</h3>
+                        <p>Manage assignments, deadlines and the 80% passing requirement.</p>
+                        <span class="planned-label">Planned</span>
+                    </button>
+
+                    <button class="management-card" data-page="challenges">
+                        <div class="stat-icon amber">🏆</div>
+                        <h3>FluentSteps Challenge</h3>
+                        <p>Manage competitive classroom games and challenge libraries.</p>
+                        <span class="planned-label">Planned</span>
+                    </button>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2 class="section-heading">Curriculum roadmap</h2>
+
+                    <div class="level-row">
+                        <div>
+                            <span class="level-code">A1</span>
+                            Beginner
+                        </div>
+                        <span class="planned-label">In development</span>
+                    </div>
+
+                    <div class="level-row">
+                        <div>
+                            <span class="level-code">A2</span>
+                            Elementary
+                        </div>
+                        <span class="planned-label">Planned</span>
+                    </div>
+
+                    <div class="level-row">
+                        <div>
+                            <span class="level-code">B1</span>
+                            Intermediate
+                        </div>
+                        <span class="planned-label">Planned</span>
+                    </div>
+
+                    <div class="level-row">
+                        <div>
+                            <span class="level-code">B2</span>
+                            Upper Intermediate
+                        </div>
+                        <span class="planned-label">Planned</span>
+                    </div>
+
+                </div>
+
+                <div class="security-panel">
+                    <strong>✓ Administrator identity verified</strong>
+                    <p>
+                        Your account role has been checked
+                        against your Supabase profile.
+                        Management operations will require
+                        additional server-side authorization.
+                    </p>
+                </div>
+
+            </section>
+
+            <section id="module-page" hidden>
+
+                <div id="module-breadcrumb" class="breadcrumb"></div>
+
+                <div class="panel">
+
+                    <div id="module-icon" class="stat-icon purple"></div>
+
+                    <h1 id="module-title"></h1>
+
+                    <p id="module-description"></p>
+
+                    <span class="planned-label">
+                        Not yet implemented
+                    </span>
+
+                    <p>
+                        This workspace is reserved for a future
+                        FluentSteps development phase.
+                        No management operations are available yet.
+                    </p>
+
+                    <button class="primary-button" data-page="overview">
+                        Return to overview
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                FluentSteps Academy © 2026 · Admin V1.0
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-client.js"></script>
+<script src="../auth.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const modules = {
+    students: {
+        title: "Student Management",
+        icon: "👥",
+        description: "Manage student profiles, enrolments and individual learning progress."
+    },
+    teachers: {
+        title: "Teacher Management",
+        icon: "🎓",
+        description: "Manage teacher accounts, classroom assignments and teaching resources."
+    },
+    classes: {
+        title: "Classes & Schedules",
+        icon: "📅",
+        description: "Create classes, organise learning groups and schedule lessons."
+    },
+    curriculum: {
+        title: "Curriculum Library",
+        icon: "📚",
+        description: "Manage the FluentSteps curriculum, classroom presentations and original audio."
+    },
+    homework: {
+        title: "Homework Management",
+        icon: "📝",
+        description: "Manage lesson-based homework, deadlines, passing scores and teacher feedback."
+    },
+    challenges: {
+        title: "FluentSteps Challenge",
+        icon: "🏆",
+        description: "Manage multiplayer classroom games, question libraries and rankings."
+    },
+    analytics: {
+        title: "Academy Analytics",
+        icon: "📊",
+        description: "Monitor learning progress, homework pass rates and classroom performance."
+    },
+    settings: {
+        title: "Academy Settings",
+        icon: "⚙️",
+        description: "Manage academy preferences and future system configuration."
+    }
+};
+
+let activeUserId = null;
+let loggingOut = false;
+
+function closeMenu() {
+    $("sidebar").classList.remove("open");
+    $("overlay").classList.remove("open");
+    $("menu-button").setAttribute("aria-expanded", "false");
+}
+
+function openPage(page) {
+
+    if (!activeUserId) return;
+
+    if (
+        page !== "overview" &&
+        !Object.prototype.hasOwnProperty.call(modules, page)
+    ) return;
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    $("overview-page").hidden = page !== "overview";
+    $("module-page").hidden = page === "overview";
+
+    if (page !== "overview") {
+        const module = modules[page];
+
+        $("module-title").textContent = module.title;
+        $("module-icon").textContent = module.icon;
+        $("module-description").textContent = module.description;
+        $("module-breadcrumb").textContent =
+            "ADMINISTRATION / " + module.title.toUpperCase();
+    }
+
+    closeMenu();
+    window.scrollTo(0, 0);
+}
+
+function showDenied(title, message) {
+    activeUserId = null;
+    $("admin-app").hidden = true;
+    $("loading-screen").hidden = true;
+    $("denied-title").textContent = title;
+    $("denied-message").textContent = message;
+    $("denied-screen").hidden = false;
+}
+
+async function initialiseAdmin() {
+
+    $("admin-app").hidden = true;
+    $("denied-screen").hidden = true;
+    $("loading-screen").hidden = false;
+    activeUserId = null;
+
+    try {
+
+        if (!window.FluentStepsAuth || !window.supabaseClient) {
+            throw new Error("Authentication unavailable.");
+        }
+
+        const profile =
+            await window.FluentStepsAuth.requireRole(["admin"]);
+
+        if (!profile) return;
+
+        if (profile.role !== "admin") {
+            showDenied(
+                "Access denied",
+                "This workspace is restricted to administrators."
+            );
+            return;
+        }
+
+        activeUserId = profile.id;
+
+        $("admin-name").textContent = profile.username;
+        $("avatar").textContent =
+            profile.username.charAt(0).toUpperCase();
+
+        $("loading-screen").hidden = true;
+        $("admin-app").hidden = false;
+
+        openPage("overview");
+
+    } catch (error) {
+
+        console.error("Admin access check failed:", error);
+
+        showDenied(
+            "Administrator access unavailable",
+            "Your account could not be verified as an administrator. Please check your account and try again."
+        );
+    }
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => {
+        openPage(button.dataset.page);
+    });
+});
+
+$("menu-button").addEventListener("click", () => {
+    const open = $("sidebar").classList.toggle("open");
+    $("overlay").classList.toggle("open", open);
+    $("menu-button").setAttribute("aria-expanded", String(open));
+});
+
+$("overlay").addEventListener("click", closeMenu);
+
+$("logout-button").addEventListener("click", async () => {
+
+    if (loggingOut) return;
+
+    loggingOut = true;
+    $("logout-button").disabled = true;
+    $("logout-button").textContent = "Logging out...";
+
+    try {
+
+        await window.FluentStepsAuth.logout();
+
+    } catch (error) {
+
+        $("app-error").textContent =
+            "Unable to log out. Please try again.";
+
+        $("app-error").hidden = false;
+
+        loggingOut = false;
+        $("logout-button").disabled = false;
+        $("logout-button").textContent = "Log out";
+    }
+});
+
+if (window.supabaseClient) {
+
+    window.supabaseClient.auth.onAuthStateChange((event, session) => {
+
+        if (event === "SIGNED_OUT") {
+            activeUserId = null;
+            $("admin-app").hidden = true;
+            window.location.replace("../login.html");
+            return;
+        }
+
+        if (
+            activeUserId &&
+            (!session || session.user.id !== activeUserId)
+        ) {
+            activeUserId = null;
+            $("admin-app").hidden = true;
+            window.location.replace("../login.html");
+        }
+    });
+}
+
+window.addEventListener("pagehide", () => {
+    activeUserId = null;
+    $("admin-app").hidden = true;
+});
+
+window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+        initialiseAdmin();
+    }
+});
+
+initialiseAdmin();
+</script>
+
+</body>
+</html>
