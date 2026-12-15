@@ -43,6 +43,11 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 a {
     color: var(--primary);
     text-decoration: none;
@@ -218,13 +223,19 @@ a {
     font-weight: bold;
 }
 
-.logout-button {
+.logout-button,
+.refresh-button {
     border: 1px solid var(--border);
     background: white;
     color: var(--primary);
     padding: 10px 15px;
     border-radius: 9px;
     font-weight: bold;
+}
+
+.refresh-button:hover:not(:disabled),
+.logout-button:hover:not(:disabled) {
+    background: #eef2ff;
 }
 
 .menu-button {
@@ -272,11 +283,39 @@ a {
     margin-bottom: 0;
 }
 
+.stats-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.stats-toolbar .section-heading {
+    margin: 0;
+}
+
+.stats-status {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+.stats-status.success {
+    color: var(--success);
+}
+
+.stats-status.error {
+    color: #991b1b;
+}
+
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
-    margin-bottom: 32px;
+    margin-bottom: 18px;
 }
 
 .stat-card {
@@ -300,6 +339,7 @@ a {
     font-size: 30px;
     font-weight: bold;
     margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
@@ -318,6 +358,41 @@ a {
 .blue { background: #dbeafe; }
 .amber { background: #fef3c7; }
 .pink { background: #fce7f3; }
+
+.enrolment-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+}
+
+.enrolment-summary .stat-icon {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.enrolment-description {
+    flex: 1;
+}
+
+.enrolment-description strong {
+    font-size: 15px;
+}
+
+.enrolment-description p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 6px 0 0;
+}
+
+.enrolment-summary .stat-value {
+    margin: 0;
+    color: var(--primary);
+}
 
 .section-heading {
     font-size: 21px;
@@ -511,6 +586,10 @@ a {
         padding: 16px;
     }
 
+    .stats-grid {
+        gap: 12px;
+    }
+
     .avatar {
         display: none;
     }
@@ -521,6 +600,15 @@ a {
 
     .topbar-actions {
         gap: 6px;
+    }
+
+    .refresh-button {
+        font-size: 12px;
+    }
+
+    .enrolment-summary {
+        padding: 16px;
+        gap: 12px;
     }
 }
 </style>
@@ -540,13 +628,17 @@ a {
 <section id="denied-screen" class="status-screen" hidden>
     <div class="status-card">
         <img src="../assets/logo.svg" alt="FluentSteps">
+
         <h2 id="denied-title">Access denied</h2>
+
         <p id="denied-message">
             This workspace is restricted to administrators.
         </p>
+
         <a href="../index.html" class="primary-button">
             Return to homepage
         </a>
+
         <p>
             <a href="../login.html">Return to login</a>
         </p>
@@ -610,7 +702,7 @@ a {
         </button>
 
         <div class="sidebar-footer">
-            FluentSteps Admin V1.0<br>
+            FluentSteps Admin V1.1<br>
             Small steps. Big progress.
         </div>
 
@@ -634,6 +726,7 @@ a {
             <div class="topbar-actions">
                 <span class="role-label">Administrator</span>
                 <div id="avatar" class="avatar">A</div>
+
                 <button id="logout-button" class="logout-button">
                     Log out
                 </button>
@@ -655,43 +748,82 @@ a {
                 </div>
 
                 <div class="hero">
-                    <h1>Welcome, <span id="admin-name">Admin</span>!</h1>
+
+                    <h1>
+                        Welcome, <span id="admin-name">Admin</span>!
+                    </h1>
+
                     <p>
                         Your central workspace for managing
                         students, teachers, classes, learning
                         materials and academy performance.
                     </p>
+
                 </div>
+
+                <div class="stats-toolbar">
+
+                    <h2 class="section-heading">
+                        Academy overview
+                    </h2>
+
+                    <button id="refresh-stats"
+                            class="refresh-button"
+                            type="button">
+                        ↻ Refresh statistics
+                    </button>
+
+                </div>
+
+                <p id="stats-status"
+                   class="stats-status"
+                   role="status"
+                   aria-live="polite">
+                    Loading academy statistics...
+                </p>
 
                 <div class="stats-grid">
 
                     <div class="stat-card">
                         <div class="stat-icon purple">👥</div>
-                        <div class="stat-value">—</div>
+                        <div class="stat-value" id="stat-students">—</div>
                         <div class="stat-label">Students</div>
-                        <div class="stat-note">Data connection pending</div>
+                        <div class="stat-note">Registered students</div>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon green">🎓</div>
-                        <div class="stat-value">—</div>
+                        <div class="stat-value" id="stat-teachers">—</div>
                         <div class="stat-label">Teachers</div>
-                        <div class="stat-note">Data connection pending</div>
+                        <div class="stat-note">Teaching accounts</div>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon blue">📅</div>
-                        <div class="stat-value">—</div>
+                        <div class="stat-value" id="stat-classes">—</div>
                         <div class="stat-label">Active classes</div>
-                        <div class="stat-note">Data connection pending</div>
+                        <div class="stat-note">Learning groups</div>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon amber">🛡️</div>
-                        <div class="stat-value">—</div>
+                        <div class="stat-value" id="stat-admins">—</div>
                         <div class="stat-label">Administrators</div>
-                        <div class="stat-note">Data connection pending</div>
+                        <div class="stat-note">Management accounts</div>
                     </div>
+
+                </div>
+
+                <div class="enrolment-summary">
+
+                    <div class="stat-icon purple">📋</div>
+
+                    <div class="enrolment-description">
+                        <strong>Active enrolments</strong>
+                        <p>Current student enrolments across the academy</p>
+                    </div>
+
+                    <div class="stat-value" id="stat-enrolments">—</div>
 
                 </div>
 
@@ -717,7 +849,7 @@ a {
 
                     <button class="management-card" data-page="classes">
                         <div class="stat-icon blue">📅</div>
-                        <h3>Classes & Schedules</h3>
+                        <h3>Classes &amp; Schedules</h3>
                         <p>Create learning groups and organise classroom sessions.</p>
                         <span class="planned-label">Planned</span>
                     </button>
@@ -784,13 +916,18 @@ a {
                 </div>
 
                 <div class="security-panel">
+
                     <strong>✓ Administrator identity verified</strong>
+
                     <p>
                         Your account role has been checked
                         against your Supabase profile.
+                        Academy statistics are retrieved through
+                        a protected administrator-only database function.
                         Management operations will require
                         additional server-side authorization.
                     </p>
+
                 </div>
 
             </section>
@@ -826,7 +963,7 @@ a {
             </section>
 
             <footer class="page-footer">
-                FluentSteps Academy © 2026 · Admin V1.0
+                FluentSteps Academy © 2026 · Admin V1.1
             </footer>
 
         </div>
@@ -840,6 +977,8 @@ a {
 <script src="../auth.js"></script>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
 
 const modules = {
@@ -885,18 +1024,65 @@ const modules = {
     }
 };
 
+const statFields = {
+    students: "stat-students",
+    teachers: "stat-teachers",
+    active_classes: "stat-classes",
+    administrators: "stat-admins",
+    active_enrolments: "stat-enrolments"
+};
+
 let activeUserId = null;
 let loggingOut = false;
+let loadingStats = false;
+let statsRequestId = 0;
+let authGeneration = 0;
+
+function resetStatistics() {
+
+    statsRequestId++;
+    loadingStats = false;
+
+    Object.values(statFields).forEach(id => {
+        $(id).textContent = "—";
+    });
+
+    $("stats-status").className = "stats-status";
+
+    $("stats-status").textContent =
+        "Loading academy statistics...";
+
+    $("refresh-stats").disabled = false;
+
+    $("refresh-stats").textContent =
+        "↻ Refresh statistics";
+}
+
+function clearAdminSession() {
+
+    authGeneration++;
+    activeUserId = null;
+
+    $("admin-app").hidden = true;
+
+    resetStatistics();
+}
 
 function closeMenu() {
+
     $("sidebar").classList.remove("open");
+
     $("overlay").classList.remove("open");
-    $("menu-button").setAttribute("aria-expanded", "false");
+
+    $("menu-button").setAttribute(
+        "aria-expanded",
+        "false"
+    );
 }
 
 function openPage(page) {
 
-    if (!activeUserId) return;
+    if (!activeUserId || loggingOut) return;
 
     if (
         page !== "overview" &&
@@ -904,6 +1090,7 @@ function openPage(page) {
     ) return;
 
     document.querySelectorAll(".nav-item").forEach(button => {
+
         button.classList.toggle(
             "active",
             button.dataset.page === page
@@ -911,71 +1098,257 @@ function openPage(page) {
     });
 
     $("overview-page").hidden = page !== "overview";
+
     $("module-page").hidden = page === "overview";
 
     if (page !== "overview") {
+
         const module = modules[page];
 
         $("module-title").textContent = module.title;
+
         $("module-icon").textContent = module.icon;
-        $("module-description").textContent = module.description;
+
+        $("module-description").textContent =
+            module.description;
+
         $("module-breadcrumb").textContent =
-            "ADMINISTRATION / " + module.title.toUpperCase();
+            "ADMINISTRATION / " +
+            module.title.toUpperCase();
     }
 
     closeMenu();
+
     window.scrollTo(0, 0);
 }
 
 function showDenied(title, message) {
-    activeUserId = null;
-    $("admin-app").hidden = true;
+
+    clearAdminSession();
+
     $("loading-screen").hidden = true;
+
     $("denied-title").textContent = title;
+
     $("denied-message").textContent = message;
+
     $("denied-screen").hidden = false;
+}
+
+async function loadDashboardStats() {
+
+    if (!activeUserId || loadingStats || loggingOut) {
+        return;
+    }
+
+    const requestedUserId = activeUserId;
+
+    const requestId = ++statsRequestId;
+
+    loadingStats = true;
+
+    $("refresh-stats").disabled = true;
+
+    $("refresh-stats").textContent = "Refreshing...";
+
+    $("stats-status").className = "stats-status";
+
+    $("stats-status").textContent =
+        "Loading academy statistics...";
+
+    Object.values(statFields).forEach(id => {
+        $(id).textContent = "—";
+    });
+
+    const isCurrentRequest = () => (
+        requestId === statsRequestId &&
+        activeUserId === requestedUserId &&
+        !loggingOut
+    );
+
+    try {
+
+        const { data, error } =
+            await window.supabaseClient.rpc(
+                "get_admin_dashboard_stats"
+            );
+
+        if (!isCurrentRequest()) return;
+
+        if (error) throw error;
+
+        if (
+            !data ||
+            typeof data !== "object" ||
+            Array.isArray(data)
+        ) {
+            throw new Error("Invalid statistics response.");
+        }
+
+        const user =
+            await window.FluentStepsAuth.getUser();
+
+        if (!isCurrentRequest()) return;
+
+        if (!user || user.id !== requestedUserId) {
+
+            clearAdminSession();
+
+            window.location.replace("../login.html");
+
+            return;
+        }
+
+        for (const key of Object.keys(statFields)) {
+
+            if (
+                !Number.isSafeInteger(data[key]) ||
+                data[key] < 0
+            ) {
+                throw new Error(
+                    "Invalid statistic: " + key
+                );
+            }
+        }
+
+        for (const [key, id] of Object.entries(statFields)) {
+
+            $(id).textContent =
+                data[key].toLocaleString("en-GB");
+        }
+
+        $("stats-status").className =
+            "stats-status success";
+
+        $("stats-status").textContent =
+            "✓ Live database statistics · Updated " +
+            new Date().toLocaleTimeString("en-GB");
+
+    } catch (error) {
+
+        if (!isCurrentRequest()) return;
+
+        console.error(
+            "Dashboard statistics loading failed:",
+            error
+        );
+
+        if (error && error.code === "42501") {
+
+            showDenied(
+                "Access denied",
+                "Your account is not authorized to retrieve administrator statistics."
+            );
+
+            return;
+        }
+
+        $("stats-status").className =
+            "stats-status error";
+
+        $("stats-status").textContent =
+            "Unable to load statistics. Please refresh and try again.";
+
+    } finally {
+
+        if (requestId === statsRequestId) {
+
+            loadingStats = false;
+
+            $("refresh-stats").disabled = false;
+
+            $("refresh-stats").textContent =
+                "↻ Refresh statistics";
+        }
+    }
 }
 
 async function initialiseAdmin() {
 
-    $("admin-app").hidden = true;
+    clearAdminSession();
+
+    const generation = authGeneration;
+
     $("denied-screen").hidden = true;
+
     $("loading-screen").hidden = false;
-    activeUserId = null;
+
+    $("app-error").hidden = true;
+
+    loggingOut = false;
+
+    $("logout-button").disabled = false;
+
+    $("logout-button").textContent = "Log out";
 
     try {
 
-        if (!window.FluentStepsAuth || !window.supabaseClient) {
+        if (
+            !window.FluentStepsAuth ||
+            !window.supabaseClient
+        ) {
             throw new Error("Authentication unavailable.");
         }
 
         const profile =
-            await window.FluentStepsAuth.requireRole(["admin"]);
+            await window.FluentStepsAuth.requireRole(
+                ["admin"]
+            );
+
+        if (generation !== authGeneration) return;
 
         if (!profile) return;
 
         if (profile.role !== "admin") {
+
             showDenied(
                 "Access denied",
                 "This workspace is restricted to administrators."
             );
+
+            return;
+        }
+
+        const user =
+            await window.FluentStepsAuth.getUser();
+
+        if (generation !== authGeneration) return;
+
+        if (!user || user.id !== profile.id) {
+
+            showDenied(
+                "Session verification failed",
+                "Please log in again to continue."
+            );
+
             return;
         }
 
         activeUserId = profile.id;
 
-        $("admin-name").textContent = profile.username;
+        const username = profile.username || "Admin";
+
+        $("admin-name").textContent = username;
+
         $("avatar").textContent =
-            profile.username.charAt(0).toUpperCase();
+            username.charAt(0).toUpperCase();
 
         $("loading-screen").hidden = true;
+
         $("admin-app").hidden = false;
 
         openPage("overview");
 
+        await loadDashboardStats();
+
     } catch (error) {
 
-        console.error("Admin access check failed:", error);
+        if (generation !== authGeneration) return;
+
+        console.error(
+            "Admin access check failed:",
+            error
+        );
 
         showDenied(
             "Administrator access unavailable",
@@ -985,26 +1358,52 @@ async function initialiseAdmin() {
 }
 
 document.querySelectorAll("[data-page]").forEach(button => {
+
     button.addEventListener("click", () => {
+
         openPage(button.dataset.page);
     });
 });
 
+$("refresh-stats").addEventListener(
+    "click",
+    loadDashboardStats
+);
+
 $("menu-button").addEventListener("click", () => {
-    const open = $("sidebar").classList.toggle("open");
+
+    const open =
+        $("sidebar").classList.toggle("open");
+
     $("overlay").classList.toggle("open", open);
-    $("menu-button").setAttribute("aria-expanded", String(open));
+
+    $("menu-button").setAttribute(
+        "aria-expanded",
+        String(open)
+    );
 });
 
-$("overlay").addEventListener("click", closeMenu);
+$("overlay").addEventListener(
+    "click",
+    closeMenu
+);
 
 $("logout-button").addEventListener("click", async () => {
 
     if (loggingOut) return;
 
     loggingOut = true;
+
     $("logout-button").disabled = true;
-    $("logout-button").textContent = "Logging out...";
+
+    $("logout-button").textContent =
+        "Logging out...";
+
+    $("app-error").hidden = true;
+
+    resetStatistics();
+
+    $("refresh-stats").disabled = true;
 
     try {
 
@@ -1012,51 +1411,71 @@ $("logout-button").addEventListener("click", async () => {
 
     } catch (error) {
 
-        $("app-error").textContent =
-            "Unable to log out. Please try again.";
-
-        $("app-error").hidden = false;
+        console.error("Logout failed:", error);
 
         loggingOut = false;
+
         $("logout-button").disabled = false;
+
         $("logout-button").textContent = "Log out";
+
+        if (activeUserId) {
+
+            $("app-error").textContent =
+                "Unable to log out. Please try again.";
+
+            $("app-error").hidden = false;
+
+            await loadDashboardStats();
+        }
     }
 });
 
 if (window.supabaseClient) {
 
-    window.supabaseClient.auth.onAuthStateChange((event, session) => {
+    window.supabaseClient.auth.onAuthStateChange(
+        (event, session) => {
 
-        if (event === "SIGNED_OUT") {
-            activeUserId = null;
-            $("admin-app").hidden = true;
-            window.location.replace("../login.html");
-            return;
-        }
+            if (event === "SIGNED_OUT") {
 
-        if (
-            activeUserId &&
-            (!session || session.user.id !== activeUserId)
-        ) {
-            activeUserId = null;
-            $("admin-app").hidden = true;
-            window.location.replace("../login.html");
+                clearAdminSession();
+
+                window.location.replace("../login.html");
+
+                return;
+            }
+
+            if (
+                activeUserId &&
+                (
+                    !session ||
+                    session.user.id !== activeUserId
+                )
+            ) {
+
+                clearAdminSession();
+
+                window.location.replace("../login.html");
+            }
         }
-    });
+    );
 }
 
 window.addEventListener("pagehide", () => {
-    activeUserId = null;
-    $("admin-app").hidden = true;
+
+    clearAdminSession();
 });
 
 window.addEventListener("pageshow", event => {
+
     if (event.persisted) {
+
         initialiseAdmin();
     }
 });
 
 initialiseAdmin();
+
 </script>
 
 </body>
