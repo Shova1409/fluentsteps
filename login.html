@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Login | FluentSteps</title>
+    <title>Login | FluentSteps</title>
 
     <style>
         * {
@@ -25,7 +26,7 @@
 
         .container {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
         }
 
         .brand {
@@ -34,7 +35,9 @@
         }
 
         .logo {
-            font-size: 48px;
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
         }
 
         .brand h1 {
@@ -62,8 +65,38 @@
         .subtitle {
             text-align: center;
             color: #64748b;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
             line-height: 1.5;
+        }
+
+        .account-types {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+
+        .account-type {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .student {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .teacher {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .admin {
+            background: #fef3c7;
+            color: #92400e;
         }
 
         label {
@@ -150,6 +183,7 @@
             text-align: center;
             margin-top: 24px;
             font-size: 14px;
+            line-height: 1.6;
         }
 
         a {
@@ -169,6 +203,16 @@
             font-size: 12px;
             margin-top: 25px;
         }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 24px;
+            }
+
+            .brand h1 {
+                font-size: 30px;
+            }
+        }
     </style>
 </head>
 
@@ -177,7 +221,11 @@
     <main class="container">
 
         <div class="brand">
-            <div class="logo">🎓</div>
+            <img
+                src="assets/logo.svg"
+                class="logo"
+                alt="FluentSteps logo"
+            >
             <h1>FluentSteps</h1>
             <p>Small steps. Big progress.</p>
         </div>
@@ -187,10 +235,21 @@
             <h2>Welcome back!</h2>
 
             <p class="subtitle">
-                Log in to continue your English learning journey.
+                Log in to your FluentSteps account.
             </p>
 
-            <div id="message" class="message" role="status" aria-live="polite"></div>
+            <div class="account-types">
+                <span class="account-type student">Student</span>
+                <span class="account-type teacher">Teacher</span>
+                <span class="account-type admin">Admin</span>
+            </div>
+
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite"
+            ></div>
 
             <form id="login-form">
 
@@ -239,7 +298,8 @@
             </form>
 
             <div class="register-link">
-                New student? Registration coming soon.
+                New student?
+                <a href="register.html">Create an account</a>
             </div>
 
         </div>
@@ -265,6 +325,8 @@
         const passwordInput = document.getElementById("password");
         const togglePassword = document.getElementById("toggle-password");
 
+        let isLoggingIn = false;
+
         togglePassword.addEventListener("click", () => {
             const hidden = passwordInput.type === "password";
 
@@ -274,7 +336,10 @@
         });
 
         form.addEventListener("submit", async (event) => {
+
             event.preventDefault();
+
+            if (isLoggingIn) return;
 
             const username = document
                 .getElementById("username")
@@ -283,42 +348,100 @@
             const password = passwordInput.value;
 
             message.className = "message";
+            message.textContent = "";
 
+            isLoggingIn = true;
             loginButton.disabled = true;
             loginButton.textContent = "Logging in...";
 
+            let authenticated = false;
+            let redirecting = false;
+
             try {
-                const email =
-                    username + "@students.fluentsteps.invalid";
 
-                const { data, error } =
-                    await window.supabaseClient.auth.signInWithPassword({
-                        email: email,
-                        password: password
-                    });
-
-                if (error || !data.session) {
-                    throw new Error("Login failed");
+                if (!window.FluentStepsAuth) {
+                    throw new Error("Authentication system unavailable.");
                 }
 
+                const data = await window.FluentStepsAuth.login(
+                    username,
+                    password
+                );
+
+                if (!data || !data.session) {
+                    throw new Error("Login failed.");
+                }
+
+                authenticated = true;
+
+                const profile =
+                    await window.FluentStepsAuth.getProfile();
+
+                if (!profile || profile.id !== data.session.user.id) {
+                    throw new Error("Account profile unavailable.");
+                }
+
+                const roleLabels = {
+                    student: "Student",
+                    teacher: "Teacher",
+                    admin: "Administrator"
+                };
+
+                const roleLabel = roleLabels[profile.role];
+
+                if (!roleLabel) {
+                    throw new Error("Invalid account role.");
+                }
+
+                console.info(
+                    "FluentSteps role verified:",
+                    profile.role
+                );
+
                 message.textContent =
-                    "Login successful! Redirecting...";
+                    "Welcome, " + profile.username +
+                    "! Account role: " + roleLabel + ".";
 
                 message.className = "message success";
 
-                window.location.replace("a1.html");
+                loginButton.textContent = "Redirecting...";
+
+                // Temporary destination.
+                // Separate portals will be activated later.
+
+                redirecting = true;
+
+                setTimeout(() => {
+                    window.location.replace("a1.html");
+                }, 1800);
 
             } catch (error) {
 
-                message.textContent =
-                    "Unable to log in. Please check your username and password and try again.";
+                console.error("FluentSteps login error:", error);
+
+                if (authenticated) {
+                    try {
+                        await window.supabaseClient.auth.signOut({
+                            scope: "local"
+                        });
+                    } catch (signOutError) {
+                        console.error("Session cleanup failed.");
+                    }
+                }
+
+                message.textContent = authenticated
+                    ? "Unable to verify your account. Please try again."
+                    : "Unable to log in. Please check your username and password and try again.";
 
                 message.className = "message error";
 
             } finally {
 
-                loginButton.disabled = false;
-                loginButton.textContent = "Log in";
+                if (!redirecting) {
+                    isLoggingIn = false;
+                    loginButton.disabled = false;
+                    loginButton.textContent = "Log in";
+                }
 
             }
         });
