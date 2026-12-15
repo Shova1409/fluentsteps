@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -381,39 +380,32 @@
                     throw new Error("Account profile unavailable.");
                 }
 
-                const roleLabels = {
-                    student: "Student",
-                    teacher: "Teacher",
-                    admin: "Administrator"
-                };
+                const destinations = new Map([
+                    ["student", { label: "Student", path: "student/dashboard.html" }],
+                    ["teacher", { label: "Teacher", path: "teacher/dashboard.html" }],
+                    ["admin", { label: "Administrator", path: "admin/dashboard.html" }]
+                ]);
 
-                const roleLabel = roleLabels[profile.role];
+                const destination = destinations.get(profile.role);
 
-                if (!roleLabel) {
+                if (!destination) {
                     throw new Error("Invalid account role.");
                 }
 
-                console.info(
-                    "FluentSteps role verified:",
-                    profile.role
-                );
+                const session = await window.FluentStepsAuth.getSession();
+                if (!session || session.user.id !== profile.id) {
+                    throw new Error("Account session changed.");
+                }
 
                 message.textContent =
                     "Welcome, " + profile.username +
-                    "! Account role: " + roleLabel + ".";
+                    "! Account role: " + destination.label + ".";
 
                 message.className = "message success";
-
                 loginButton.textContent = "Redirecting...";
 
-                // Temporary destination.
-                // Separate portals will be activated later.
-
+                window.location.replace(destination.path);
                 redirecting = true;
-
-                setTimeout(() => {
-                    window.location.replace("a1.html");
-                }, 1800);
 
             } catch (error) {
 
