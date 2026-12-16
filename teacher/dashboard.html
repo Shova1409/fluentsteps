@@ -13,14 +13,14 @@
 <section id="denied" class="status" hidden><article><img src="../assets/logo.svg" alt="FluentSteps"><h2>Teacher access unavailable</h2><p>This workspace requires a verified teacher or administrator account.</p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></article></section>
 <div id="app" hidden>
 <div id="overlay" class="overlay"></div>
-<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.0<br>Small steps. Big progress.</footer></aside>
+<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.1<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><div><button id="menu" class="outline menu" aria-label="Toggle navigation" aria-expanded="false">☰</button> <strong>Teaching Workspace</strong></div><div class="actions"><span id="role" class="role"></span><a id="admin-link" class="outline" href="../admin/dashboard.html" hidden>Admin Portal</a><button id="logout" class="outline">Log out</button></div></header>
 <div class="content"><p id="error" class="error" role="alert" hidden></p>
 <section id="overview"><div class="crumb">TEACHER STUDIO / OVERVIEW</div><div class="hero"><h1>Ready to teach, <span id="name"></span>?</h1><p>Make every lesson an opportunity to speak. Launch your classroom, guide practice and help students build confidence.</p></div>
 <div class="grid" id="stats"></div><h2>Ready-to-teach lessons</h2><div id="featured" class="lessons"></div><h2>Teaching tools</h2><div id="tools" class="tools"></div></section>
 <section id="library" hidden><div class="crumb" id="library-crumb"></div><h1 id="library-title"></h1><p>Speaking-first classroom presentations. Select a lesson to open it in a new tab.</p><h2>A1 · Unit 01 — Home &amp; Furniture</h2><div id="all-lessons" class="lessons"></div><div class="card"><h2>Curriculum roadmap</h2><div class="level">A1 · Beginner <span class="planned">In development</span></div><div class="level">A2 · Elementary <span class="planned">Planned</span></div><div class="level">B1 · Intermediate <span class="planned">Planned</span></div><div class="level">B2 · Upper Intermediate <span class="planned">Planned</span></div></div></section>
 <section id="module" hidden><div class="crumb" id="module-crumb"></div><div class="card"><div class="icon" id="module-icon"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned">Not yet implemented</span><p>This section will be connected in a future development phase. No live data or management operations are available here yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section>
-<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.0</footer></div></main></div>
+<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.1</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-client.js"></script>
 <script src="../auth.js"></script>
@@ -28,7 +28,29 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const modules={overview:['▦','Overview',''],classroom:['🖥️','Live Classroom','Launch interactive presentations.'],classes:['👥','My Classes','Organise learning groups and assigned students.'],schedule:['📅','Schedule','Plan upcoming classroom lessons.'],library:['📚','Lesson Library','Explore teaching materials by level.'],homework:['📝','Homework','Assign lesson-based homework with deadlines, passing scores and feedback.'],challenges:['🏆','Live Challenges','Launch multiplayer games and view student rankings.'],audio:['🎧','Audio Library','Access original listening and pronunciation resources.'],results:['📊','Student Results','Review homework scores, challenge results and learning progress.']};
-let activeUser=null, generation=0, loggingOut=false;
+let activeUser=null, activeRole=null, generation=0, loggingOut=false;
+let monitoring=false, monitorTimer=null;
+const MONITOR_INTERVAL=30000;
+function stopMonitoring(){clearInterval(monitorTimer);monitorTimer=null;}
+function startMonitoring(){stopMonitoring();monitorTimer=setInterval(checkAccess,MONITOR_INTERVAL);}
+async function checkAccess(){
+ if(!activeUser||monitoring||loggingOut||document.hidden)return;
+ const ticket=generation, expectedUser=activeUser, expectedRole=activeRole;
+ monitoring=true;
+ try{
+  const auth=window.FluentStepsAuth;
+  const profile=await auth.getProfile();
+  if(ticket!==generation||loggingOut)return;
+  if(!profile||profile.id!==expectedUser||profile.role!==expectedRole)throw new Error('Account changed');
+  await auth.validateAccountAccess(profile);
+  if(ticket!==generation||loggingOut)return;
+ }catch(error){
+  if(ticket!==generation||loggingOut)return;
+  hideApp();
+  $('loading').hidden=false;
+  await window.FluentStepsAuth.denySession();
+ }finally{monitoring=false;}
+}
 function build(){
  const nav=$('navigation');
  for(const [label,keys] of [['TEACHING',['overview','classroom','classes','schedule']],['RESOURCES',['library','homework','challenges','audio']],['PERFORMANCE',['results']]]){
@@ -41,11 +63,12 @@ function build(){
 }
 function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('menu').setAttribute('aria-expanded','false');}
 function openPage(key){if(!activeUser||!Object.hasOwn(modules,key))return;const library=key==='classroom'||key==='library';$('overview').hidden=key!=='overview';$('library').hidden=!library;$('module').hidden=key==='overview'||library;document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.page===key);if(b.dataset.page===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});if(library){$('library-title').textContent=modules[key][1];$('library-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}else if(key!=='overview'){$('module-icon').textContent=modules[key][0];$('module-title').textContent=modules[key][1];$('module-description').textContent=modules[key][2];$('module-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}closeMenu();window.scrollTo(0,0);}
-function hideApp(){generation++;activeUser=null;$('app').hidden=true;$('name').textContent='';$('role').textContent='';$('admin-link').hidden=true;}
-async function initialise(){hideApp();const ticket=generation;$('loading').hidden=false;$('denied').hidden=true;try{if(!window.FluentStepsAuth||!window.supabaseClient)throw new Error('Authentication unavailable');const profile=await window.FluentStepsAuth.requireRole(['teacher','admin']);if(ticket!==generation)return;if(!profile)return;if(!['teacher','admin'].includes(profile.role))throw new Error('Access denied');activeUser=profile.id;$('name').textContent=profile.username;$('role').textContent=profile.role==='admin'?'Administrator':'Teacher';$('admin-link').hidden=profile.role!=='admin';$('loading').hidden=true;$('app').hidden=false;openPage('overview');}catch(error){if(ticket!==generation)return;console.error('Teacher access check failed',error);hideApp();$('loading').hidden=true;$('denied').hidden=false;}}
+function hideApp(){stopMonitoring();generation++;activeUser=null;activeRole=null;$('app').hidden=true;$('name').textContent='';$('role').textContent='';$('admin-link').hidden=true;}
+async function initialise(){hideApp();const ticket=generation;$('loading').hidden=false;$('denied').hidden=true;try{if(!window.FluentStepsAuth||!window.supabaseClient)throw new Error('Authentication unavailable');const profile=await window.FluentStepsAuth.requireRole(['teacher','admin']);if(ticket!==generation)return;if(!profile)return;if(!['teacher','admin'].includes(profile.role))throw new Error('Access denied');activeUser=profile.id;activeRole=profile.role;$('name').textContent=profile.username;$('role').textContent=profile.role==='admin'?'Administrator':'Teacher';$('admin-link').hidden=profile.role!=='admin';$('loading').hidden=true;$('app').hidden=false;openPage('overview');startMonitoring();}catch(error){if(ticket!==generation)return;console.error('Teacher access check failed',error);hideApp();$('loading').hidden=true;$('denied').hidden=false;}}
 build();document.addEventListener('click',event=>{const b=event.target.closest('[data-page]');if(b)openPage(b.dataset.page);});$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open));});$('overlay').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 $('logout').addEventListener('click',async()=>{if(loggingOut)return;loggingOut=true;$('logout').disabled=true;$('logout').textContent='Logging out…';try{await window.FluentStepsAuth.logout();}catch(error){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';}});
 if(window.supabaseClient)window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(activeUser&&(!session||session.user.id!==activeUser))){hideApp();location.replace('../login.html');}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAccess();});window.addEventListener('focus',checkAccess);
 window.addEventListener('pagehide',hideApp);window.addEventListener('pageshow',event=>{if(event.persisted)initialise();});initialise();
 </script>
 </body>
