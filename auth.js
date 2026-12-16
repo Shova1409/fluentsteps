@@ -1,7 +1,9 @@
 
 /*
- * FluentSteps Authentication V2.0
+ * FluentSteps Authentication V2.1
  * Student, Teacher and Admin role support
+ * Active teacher verification
+ * Fail-closed authentication checks
  */
 
 window.FluentStepsAuth = {
@@ -41,7 +43,61 @@ window.FluentStepsAuth = {
 
         if (error) throw error;
 
-        return data;
+        try {
+
+            const profile = await this.getProfile();
+
+            if (
+                !profile ||
+                !data.user ||
+                profile.id !== data.user.id
+            ) {
+                throw new Error("Unable to verify account.");
+            }
+
+            await this.validateAccountAccess(profile);
+
+            return data;
+
+        } catch (error) {
+
+            await this.clearLocalSession();
+
+            throw error;
+        }
+    },
+
+    async clearLocalSession() {
+
+        try {
+
+            const { error } =
+                await window.supabaseClient.auth.signOut({
+                    scope: "local"
+                });
+
+            if (error) {
+                console.warn(
+                    "Local session cleanup failed:",
+                    error.message
+                );
+            }
+
+        } catch (error) {
+
+            console.warn("Local session cleanup failed.");
+        }
+    },
+
+    async denySession() {
+
+        await this.clearLocalSession();
+
+        window.location.replace(
+            this.getPageUrl("login.html")
+        );
+
+        return null;
     },
 
     async logout() {
@@ -83,32 +139,38 @@ window.FluentStepsAuth = {
             const session = await this.getSession();
 
             if (!session) {
+
                 window.location.replace(
                     this.getPageUrl("login.html")
                 );
+
                 return null;
             }
 
             const user = await this.getUser();
 
             if (!user || user.id !== session.user.id) {
-                window.location.replace(
-                    this.getPageUrl("login.html")
-                );
-                return null;
+                return await this.denySession();
             }
+
+            const profile = await this.getProfile();
+
+            if (!profile || profile.id !== user.id) {
+                return await this.denySession();
+            }
+
+            await this.validateAccountAccess(profile);
 
             return session;
 
         } catch (error) {
 
-            console.error("Authentication check failed:", error);
-
-            window.location.replace(
-                this.getPageUrl("login.html")
+            console.error(
+                "Authentication check failed:",
+                error.message
             );
 
-            return null;
+            return await this.denySession();
         }
     },
 
@@ -134,11 +196,58 @@ window.FluentStepsAuth = {
         return data;
     },
 
+    async isActiveTeacher() {
+
+        const { data, error } =
+            await window.supabaseClient.rpc(
+                "is_active_teacher"
+            );
+
+        if (error) throw error;
+
+        return data === true;
+    },
+
+    async validateAccountAccess(profile) {
+
+        if (
+            !profile ||
+            !this.validRoles.includes(profile.role)
+        ) {
+            throw new Error("Invalid account profile.");
+        }
+
+        /*
+         * Only teacher accounts require teacher-status
+         * verification.
+         *
+         * Student and administrator accounts retain
+         * their existing role-based access.
+         */
+
+        if (profile.role === "teacher") {
+
+            const active = await this.isActiveTeacher();
+
+            if (!active) {
+                throw new Error(
+                    "Teacher account is inactive."
+                );
+            }
+        }
+
+        return true;
+    },
+
     async getRole() {
 
         const profile = await this.getProfile();
 
-        return profile ? profile.role : null;
+        if (!profile) return null;
+
+        await this.validateAccountAccess(profile);
+
+        return profile.role;
     },
 
     async hasRole(allowedRoles) {
@@ -162,13 +271,32 @@ window.FluentStepsAuth = {
             ? allowedRoles
             : [allowedRoles];
 
-        const profile = await this.getProfile();
+        let profile;
 
-        if (
-            !profile ||
-            profile.id !== session.user.id ||
-            !roles.includes(profile.role)
-        ) {
+        try {
+
+            profile = await this.getProfile();
+
+            if (
+                !profile ||
+                profile.id !== session.user.id
+            ) {
+                return await this.denySession();
+            }
+
+            await this.validateAccountAccess(profile);
+
+        } catch (error) {
+
+            console.error(
+                "Account access check failed:",
+                error.message
+            );
+
+            return await this.denySession();
+        }
+
+        if (!roles.includes(profile.role)) {
             throw new Error("Access denied.");
         }
 
@@ -195,19 +323,30 @@ window.FluentStepsAuth = {
 
     async redirectToDashboard() {
 
-        const profile = await this.getProfile();
+        try {
 
-        if (!profile) {
+            const profile = await this.getProfile();
+
+            if (!profile) {
+                return await this.denySession();
+            }
+
+            await this.validateAccountAccess(profile);
+
             window.location.replace(
-                this.getPageUrl("login.html")
+                this.getPageUrl(
+                    this.getDashboardPath(profile.role)
+                )
             );
-            return;
-        }
 
-        window.location.replace(
-            this.getPageUrl(
-                this.getDashboardPath(profile.role)
-            )
-        );
+        } catch (error) {
+
+            console.error(
+                "Dashboard access check failed:",
+                error.message
+            );
+
+            return await this.denySession();
+        }
     }
 };
