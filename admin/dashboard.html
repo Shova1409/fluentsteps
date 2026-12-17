@@ -3,14 +3,68 @@
 <style>
 :root{--primary:#4f46e5;--dark:#312e81;--muted:#64748b;--border:#e2e8f0}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:14px Arial,sans-serif;background:#f5f7fb;color:#1e293b}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}a{color:var(--primary);text-decoration:none}.status-screen{min-height:100vh;display:grid;place-items:center;padding:24px}.status-card{background:white;padding:40px;border-radius:22px;text-align:center;max-width:440px;box-shadow:0 12px 40px #312e8112}.status-card img{width:64px}.status-card p,p{line-height:1.7;color:var(--muted)}.spinner{width:34px;height:34px;border:4px solid #e0e7ff;border-top-color:var(--primary);border-radius:50%;margin:24px auto;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--dark);color:white;padding:26px 18px;display:flex;flex-direction:column;overflow:auto;z-index:100}.brand{display:flex;align-items:center;gap:12px;margin:0 8px 35px}.brand img{width:44px}.brand strong{display:block;font-size:21px}.brand small,.sidebar-footer{color:#c7d2fe;font-size:12px}.nav-label{color:#a5b4fc;font-size:10px;font-weight:bold;letter-spacing:1.6px;padding:12px}.nav-item{border:0;background:transparent;color:#e0e7ff;text-align:left;padding:14px 12px;border-radius:10px;margin-bottom:5px}.nav-item:hover,.nav-item.active{background:#ffffff1a;color:white}.nav-item.active{font-weight:bold}.nav-icon{display:inline-block;width:32px;font-size:19px}.sidebar-footer{margin-top:auto;padding:24px 12px 0;line-height:1.8}.main{margin-left:260px;min-height:100vh}.topbar{background:white;border-bottom:1px solid var(--border);min-height:78px;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar-title{font-size:17px;font-weight:bold}.actions,.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.role-label,.tag{background:#fef3c7;color:#92400e;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold}.avatar{width:42px;height:42px;border-radius:50%;background:#e0e7ff;color:var(--primary);display:grid;place-items:center;font-weight:bold}.button{border:1px solid var(--border);background:white;color:var(--primary);padding:10px 15px;border-radius:9px;font-weight:bold}.button:hover{background:#eef2ff}.primary{display:inline-block;background:var(--primary);color:white;border:0;padding:13px 20px;border-radius:10px;font-weight:bold}.menu-button{display:none}.content{max-width:1450px;margin:auto;padding:32px}.breadcrumb{color:var(--muted);font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:18px}.hero{background:linear-gradient(120deg,#4338ca,#6366f1);color:white;padding:34px;border-radius:22px;margin-bottom:28px}.hero h1{margin:0 0 12px;font-size:clamp(26px,4vw,36px);overflow-wrap:anywhere}.hero p{color:#e0e7ff;max-width:650px;margin-bottom:0}.stats-grid,.management-grid,.class-grid{display:grid;gap:18px;margin-bottom:24px}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.management-grid,.class-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-card,.panel,.management-card,.class-card{background:white;border:1px solid var(--border);padding:22px;border-radius:16px;min-width:0}.panel{margin-bottom:24px}.stat-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;font-size:23px;margin-bottom:16px}.purple{background:#ede9fe}.green{background:#ccfbf1}.blue{background:#dbeafe}.amber{background:#fef3c7}.pink{background:#fce7f3}.stat-value{font-size:30px;font-weight:bold;margin-bottom:6px;font-variant-numeric:tabular-nums}.stat-label,.muted{color:var(--muted)}.stat-note,.status{font-size:12px;color:var(--muted);line-height:1.6}.success{color:#15803d}.error{color:#991b1b}.section-heading{font-size:21px;margin:0 0 18px}.toolbar h2{margin:0}.management-card{text-align:left;color:inherit}.management-card:hover{border-color:#a5b4fc;box-shadow:0 10px 25px #312e8110}.management-card h3{font-size:17px}.management-card p{font-size:13px;min-height:44px}.planned-label{display:inline-block;background:#f1f5f9;color:#64748b;padding:6px 10px;border-radius:6px;font-size:11px}.level-row,.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.level-row{padding:18px 0;border-bottom:1px solid var(--border)}.level-row:last-child{border:0}.level-code{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#eef2ff;color:var(--primary);font-weight:bold;margin-right:12px}.security-panel{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:20px;color:#166534}.security-panel p{font-size:13px;margin-bottom:0}.page-footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}.error-message{color:#991b1b;background:#fee2e2;border-radius:10px;padding:12px;margin-bottom:18px}.overlay{display:none}.class-card h3{margin:0;overflow-wrap:anywhere}.class-card p{overflow-wrap:anywhere}.class-card .tag{background:#f1f5f9;color:#475569}.class-card .tag.active{background:#dcfce7;color:#166534}.meter{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:12px 0}.meter span{display:block;height:100%;background:var(--primary)}.filters{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.filters input,.filters select{padding:12px;border:1px solid var(--border);border-radius:9px;background:white;color:inherit}.filters input{flex:1;min-width:180px}.class-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}.class-summary .stat-value{font-size:26px}@media(max-width:1100px){.stats-grid,.management-grid,.class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:800px){.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:none}.main{margin-left:0}.menu-button{display:block}.overlay.open{display:block;position:fixed;inset:0;background:#0f172a66;z-index:90}.topbar,.content{padding:20px}.role-label{display:none}}@media(max-width:480px){.management-grid,.class-grid{grid-template-columns:1fr}.hero{padding:24px}.stat-card,.class-summary .stat-card{padding:12px}.avatar{display:none}.topbar-title{font-size:14px}.class-summary{gap:8px}.class-summary .stat-label{font-size:11px}.stats-grid{gap:12px}}
 .create-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.create-form label{display:grid;gap:7px;font-weight:bold}.create-form input,.create-form select,.create-form textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;font:inherit;background:white;color:#1e293b}.create-form .wide{grid-column:1/-1}.create-actions{display:flex;gap:12px;flex-wrap:wrap}.create-form fieldset{display:contents}@media(max-width:600px){.create-form{grid-template-columns:1fr}}
+
+.teacher-card{display:flex;flex-direction:column;gap:12px}
+.teacher-card .between{align-items:flex-start;flex-wrap:wrap}
+.teacher-card p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+.teacher-name{font-weight:bold;color:#1e293b}
+.teacher-detail{font-size:13px;color:var(--muted)}
+.teacher-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#f8fafc;padding:14px;border:1px solid var(--border);border-radius:10px;margin:0}
+.teacher-metrics dt{font-size:12px;line-height:1.3}
+.teacher-metrics dd{margin:5px 0 0;font-size:21px;font-weight:bold}
+.teacher-sync{align-self:flex-start;border-radius:20px;font-size:12px;font-weight:bold;padding:7px 10px}
+.teacher-sync.synced{background:#dcfce7;color:#166534}
+.teacher-sync.attention,.teacher-warning{background:#fef3c7;color:#92400e}
+.teacher-warning{padding:10px;border-radius:8px;font-size:12px}
+.teacher-help,.teacher-operation{font-size:12px;color:var(--muted);margin:0}
+.teacher-card .create-actions{margin-top:auto}
+#teachers-page .filters label{display:grid;gap:7px;font-size:12px;font-weight:bold;color:var(--muted)}
+.teacher-search{flex:1;min-width:180px}
+#teacher-class-filter{background:#eef2ff;color:#312e81;padding:12px;border-radius:10px;margin-bottom:16px;flex-wrap:wrap}
+@media(max-width:600px){#teachers-page .filters label{flex:1 1 100%}}
 </style></head><body>
 <section id="loading-screen" class="status-screen"><div class="status-card"><img src="../assets/logo.svg" alt="FluentSteps"><h2>FluentSteps Academy</h2><div class="spinner"></div><p>Verifying administrator access...</p></div></section>
 <section id="denied-screen" class="status-screen" hidden><div class="status-card"><img src="../assets/logo.svg" alt="FluentSteps"><h2 id="denied-title">Access denied</h2><p id="denied-message"></p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></div></section>
-<div id="admin-app" hidden><div id="overlay" class="overlay"></div><aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Academy Administration</small></div></div><div id="navigation"></div><div class="sidebar-footer">FluentSteps Admin V1.5<br>Small steps. Big progress.</div></aside>
+<div id="admin-app" hidden><div id="overlay" class="overlay"></div><aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Academy Administration</small></div></div><div id="navigation"></div><div class="sidebar-footer">FluentSteps Admin V1.6<br>Small steps. Big progress.</div></aside>
 <main class="main"><header class="topbar"><button id="menu-button" class="button menu-button" aria-label="Open navigation" aria-expanded="false">☰</button><div class="topbar-title">Academy Management</div><div class="actions"><span class="role-label">Administrator</span><div id="avatar" class="avatar">A</div><button id="logout-button" class="button">Log out</button></div></header><div class="content"><div id="app-error" class="error-message" role="alert" hidden></div>
 <section id="overview-page"><div class="breadcrumb">ADMINISTRATION / OVERVIEW</div><div class="hero"><h1>Welcome, <span id="admin-name">Admin</span>!</h1><p>Your central workspace for managing students, teachers, classes, learning materials and academy performance.</p></div><div class="toolbar"><h2 class="section-heading">Academy overview</h2><button id="refresh-stats" class="button">↻ Refresh statistics</button></div><p id="stats-status" class="status" role="status"></p><div id="stats-grid" class="stats-grid"></div><div class="panel between"><div><strong>Active enrolments</strong><p>Current student enrolments across the academy</p></div><div id="stat-enrolments" class="stat-value">—</div></div><h2 class="section-heading">Academy management</h2><div id="management-grid" class="management-grid"></div><div class="panel"><h2 class="section-heading">Curriculum roadmap</h2><div id="roadmap"></div></div><div class="security-panel"><strong>✓ Administrator identity verified</strong><p>Academy statistics and class records are retrieved through protected administrator-only database functions.</p></div></section>
-<section id="classes-page" hidden><div class="breadcrumb">ADMINISTRATION / CLASSES &amp; SCHEDULES</div><div class="toolbar"><h1>Classes &amp; Schedules</h1><div class="create-actions"><button id="open-create" class="primary">+ Create class</button><button id="refresh-classes" class="button">↻ Refresh classes</button></div></div><p>Create, edit and manage learning groups. Scheduling will be added in a later phase.</p><div id="create-panel" class="panel" hidden><h2 id="create-title">Create new class</h2><form id="create-form" class="create-form"><label>Class name *<input id="new-name" maxlength="100" required></label><label>English level *<select id="new-level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select></label><label class="wide">Description<textarea id="new-description" rows="3"></textarea></label><label>Assigned teacher *<select id="new-teacher" required><option value="">Select teacher</option></select></label><label>Maximum students *<input id="new-capacity" type="number" min="1" max="100" step="1" value="16" required></label><label>Status<select id="new-status"><option value="active">Active</option><option value="inactive">Inactive</option></select></label><div class="wide create-actions"><button id="submit-create" class="primary" type="submit" disabled>Create class</button><button id="cancel-create" class="button" type="button">Cancel</button><button id="reload-teachers" class="button" type="button">Refresh teachers</button></div></form><p id="create-status" class="status" role="status"></p></div><div id="manage-panel" class="panel" hidden><div class="toolbar"><h2 id="manage-title">Manage students</h2><button id="close-manage" class="button">Close</button></div><p id="manage-status" role="status" class="status"></p><p id="manage-count"></p><div class="filters"><select id="enrol-select" aria-label="Select student"></select><button id="enrol-add" class="primary" disabled>Enrol student</button><button id="refresh-manage" class="button">Refresh enrolments</button></div><div id="enrol-list"></div></div><p id="create-result" class="status" role="status"></p><div class="class-summary"><div class="stat-card"><div id="class-active" class="stat-value">—</div><div class="stat-label">Active classes</div></div><div class="stat-card"><div id="class-enrolled" class="stat-value">—</div><div class="stat-label">Enrolments in active classes</div></div><div class="stat-card"><div id="class-places" class="stat-value">—</div><div class="stat-label">Available places in active classes</div></div></div><div class="filters"><input id="class-search" type="search" placeholder="Search classes or teachers" aria-label="Search classes or teachers"><select id="class-status" aria-label="Filter by class status"><option value="">All statuses</option></select></div><p id="classes-status" class="status" role="status"></p><div id="class-grid" class="class-grid"></div></section>
-<section id="students-page" hidden><div class="breadcrumb">ADMINISTRATION / STUDENTS</div><div class="toolbar"><h1>Student Management</h1><button id="refresh-students" class="button">Refresh students</button></div><div class="filters"><input id="student-search" type="search" placeholder="Search username" aria-label="Search students"></div><p id="students-status" role="status" class="status"></p><div id="student-list" class="panel"></div></section><section id="module-page" hidden><div id="module-breadcrumb" class="breadcrumb"></div><div class="panel"><div id="module-icon" class="stat-icon purple"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned-label">Not yet implemented</span><p>This workspace is reserved for a future FluentSteps development phase. No management operations are available yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section><footer class="page-footer">FluentSteps Academy © 2026 · Admin V1.5</footer></div></main></div>
+<section id="classes-page" hidden><div class="breadcrumb">ADMINISTRATION / CLASSES &amp; SCHEDULES</div><div class="toolbar"><h1>Classes &amp; Schedules</h1><div class="create-actions"><button id="open-create" class="primary">+ Create class</button><button id="refresh-classes" class="button">↻ Refresh classes</button></div></div><p>Create, edit and manage learning groups. Scheduling will be added in a later phase.</p><div id="create-panel" class="panel" hidden><h2 id="create-title">Create new class</h2><form id="create-form" class="create-form"><label>Class name *<input id="new-name" maxlength="100" required></label><label>English level *<select id="new-level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select></label><label class="wide">Description<textarea id="new-description" rows="3"></textarea></label><label>Assigned teacher *<select id="new-teacher" required><option value="">Select teacher</option></select></label><label>Maximum students *<input id="new-capacity" type="number" min="1" max="100" step="1" value="16" required></label><label>Status<select id="new-status"><option value="active">Active</option><option value="inactive">Inactive</option></select></label><div class="wide create-actions"><button id="submit-create" class="primary" type="submit" disabled>Create class</button><button id="cancel-create" class="button" type="button">Cancel</button><button id="reload-teachers" class="button" type="button">Refresh teachers</button></div></form><p id="create-status" class="status" role="status"></p></div><div id="manage-panel" class="panel" hidden><div class="toolbar"><h2 id="manage-title">Manage students</h2><button id="close-manage" class="button">Close</button></div><p id="manage-status" role="status" class="status"></p><p id="manage-count"></p><div class="filters"><select id="enrol-select" aria-label="Select student"></select><button id="enrol-add" class="primary" disabled>Enrol student</button><button id="refresh-manage" class="button">Refresh enrolments</button></div><div id="enrol-list"></div></div><p id="create-result" class="status" role="status"></p><div class="class-summary"><div class="stat-card"><div id="class-active" class="stat-value">—</div><div class="stat-label">Active classes</div></div><div class="stat-card"><div id="class-enrolled" class="stat-value">—</div><div class="stat-label">Enrolments in active classes</div></div><div class="stat-card"><div id="class-places" class="stat-value">—</div><div class="stat-label">Available places in active classes</div></div></div><div class="filters"><input id="class-search" type="search" placeholder="Search classes or teachers" aria-label="Search classes or teachers"><select id="class-status" aria-label="Filter by class status"><option value="">All statuses</option></select></div><div id="teacher-class-filter" class="between" hidden><span>Classes assigned to <strong id="teacher-class-filter-name"></strong></span><button id="clear-teacher-class-filter" class="button">Show all classes</button></div><p id="classes-status" class="status" role="status"></p><div id="class-grid" class="class-grid"></div></section>
+<section id="students-page" hidden><div class="breadcrumb">ADMINISTRATION / STUDENTS</div><div class="toolbar"><h1>Student Management</h1><button id="refresh-students" class="button">Refresh students</button></div><div class="filters"><input id="student-search" type="search" placeholder="Search username" aria-label="Search students"></div><p id="students-status" role="status" class="status"></p><div id="student-list" class="panel"></div></section><section id="teachers-page" hidden>
+  <div class="breadcrumb">ADMINISTRATION / TEACHERS</div>
+  <div class="toolbar">
+    <h1>Teacher Management</h1>
+    <div class="create-actions"><button id="open-teacher-create" class="primary" disabled>+ Create teacher</button><button id="refresh-directory" class="button">↻ Refresh teachers</button></div>
+  </div>
+  <p>Create teaching accounts, update profiles, review class assignments and manage account access.</p>
+  <div class="class-summary">
+    <div class="stat-card"><div id="teacher-total" class="stat-value">—</div><div class="stat-label">Total teachers</div></div>
+    <div class="stat-card"><div id="teacher-active" class="stat-value">—</div><div class="stat-label">Active teachers</div></div>
+    <div class="stat-card"><div id="teacher-inactive" class="stat-value">—</div><div class="stat-label">Inactive teachers</div></div>
+  </div>
+  <div id="teacher-form-panel" class="panel" hidden>
+    <h2 id="teacher-form-title">Create teacher account</h2>
+    <form id="teacher-profile-form" class="create-form">
+      <label>Username *<input id="teacher-username" maxlength="30" pattern="[a-zA-Z0-9_]{3,30}" autocapitalize="none" spellcheck="false" autocomplete="off" required></label>
+      <label>Full name<input id="teacher-full-name" maxlength="150" autocomplete="off"></label>
+      <label id="teacher-password-label">Password *<input id="teacher-password" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
+      <label id="teacher-confirm-label">Confirm password *<input id="teacher-confirm" type="password" maxlength="72" autocomplete="new-password"></label>
+      <p id="teacher-password-help" class="wide teacher-help">Use at least 8 characters and no more than 72 UTF-8 bytes. Share the password securely with the teacher; it will not be shown again.</p>
+      <label>Email (contact email)<input id="teacher-email" type="email" maxlength="254" autocomplete="off"></label>
+      <label>Specialization<textarea id="teacher-specialization" rows="3" maxlength="500"></textarea></label>
+      <div class="wide create-actions"><button id="teacher-submit" class="primary" type="submit">Create teacher</button><button id="teacher-cancel" class="button" type="button">Cancel</button></div>
+    </form>
+    <p id="teacher-form-status" class="status" role="status"></p>
+  </div>
+  <p id="teacher-result" class="status" role="status"></p>
+  <div class="filters">
+    <label class="teacher-search">Search teachers<input id="teacher-search" type="search" placeholder="Username, name, email or specialization"></label>
+    <label>Account status<select id="teacher-status-filter"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="unknown">Unknown</option></select></label>
+    <label>Authentication sync<select id="teacher-sync-filter"><option value="">All sync states</option><option value="synced">Synced</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="unknown">Unknown</option></select></label>
+  </div>
+  <p id="teacher-directory-status" class="status" role="status"></p>
+  <div id="teacher-grid" class="class-grid"></div>
+</section>
+<section id="module-page" hidden><div id="module-breadcrumb" class="breadcrumb"></div><div class="panel"><div id="module-icon" class="stat-icon purple"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned-label">Not yet implemented</span><p>This workspace is reserved for a future FluentSteps development phase. No management operations are available yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section><footer class="page-footer">FluentSteps Academy © 2026 · Admin V1.6</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-client.js"></script><script src="../auth.js"></script>
 <script>
 'use strict';
@@ -18,7 +72,7 @@ const $=id=>document.getElementById(id);
 const modules={overview:['Overview','▦',''],students:['Student Management','👥','Manage student accounts, enrolments and learning progress.'],teachers:['Teacher Management','🎓','Manage teachers and access the teaching workspace.'],classes:['Classes & Schedules','📅','View learning groups and enrolment capacity.'],curriculum:['Curriculum Library','📚','Organise lessons and learning materials from A1 to B2.'],homework:['Homework Management','📝','Manage assignments, deadlines and the 80% passing requirement.'],challenges:['FluentSteps Challenge','🏆','Manage competitive classroom games and challenge libraries.'],analytics:['Academy Analytics','📊','Monitor learning progress and classroom performance.'],settings:['Academy Settings','⚙️','Manage academy preferences and future system configuration.']};
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 for(const [label,keys] of [['WORKSPACE',['overview','students','teachers','classes']],['LEARNING',['curriculum','homework','challenges']],['ACADEMY',['analytics','settings']]]){ $('navigation').append(el('div','nav-label',label));for(const key of keys){const b=el('button','nav-item');b.style.width='100%';b.dataset.page=key;b.append(el('span','nav-icon',modules[key][1]),document.createTextNode(({students:'Students',teachers:'Teachers',classes:'Classes',curriculum:'Curriculum',homework:'Homework',challenges:'Challenges',analytics:'Analytics',settings:'Settings'})[key]||'Overview'));$('navigation').append(b);}}
-for(const [i,key] of ['students','teachers','classes','curriculum','homework','challenges'].entries()){const b=el('button','management-card');b.dataset.page=key;b.append(el('div','stat-icon '+['purple','green','blue','purple','pink','amber'][i],modules[key][1]),el('h3','',modules[key][0]),el('p','',modules[key][2]),el('span','planned-label',['classes','students'].includes(key)?'Directory available':'Planned'));$('management-grid').append(b);}
+for(const [i,key] of ['students','teachers','classes','curriculum','homework','challenges'].entries()){const b=el('button','management-card');b.dataset.page=key;b.append(el('div','stat-icon '+['purple','green','blue','purple','pink','amber'][i],modules[key][1]),el('h3','',modules[key][0]),el('p','',modules[key][2]),el('span','planned-label',['classes','students','teachers'].includes(key)?'Directory available':'Planned'));$('management-grid').append(b);}
 for(const [i,name] of ['Beginner','Elementary','Intermediate','Upper Intermediate'].entries()){const r=el('div','level-row'),left=el('div');left.append(el('span','level-code',['A1','A2','B1','B2'][i]),document.createTextNode(name));r.append(left,el('span','planned-label',i===0?'In development':'Planned'));$('roadmap').append(r);}
 const statFields={students:'stat-students',teachers:'stat-teachers',active_classes:'stat-classes',administrators:'stat-admins',active_enrolments:'stat-enrolments'};
 for(const [key,label,icon,color,note] of [['students','Students','👥','purple','Registered students'],['teachers','Teachers','🎓','green','Teaching accounts'],['active_classes','Active classes','📅','blue','Learning groups'],['administrators','Administrators','🛡️','amber','Management accounts']]){const card=el('div','stat-card'),v=el('div','stat-value','—');v.id=statFields[key];card.append(el('div','stat-icon '+color,icon),v,el('div','stat-label',label),el('div','stat-note',note));$('stats-grid').append(card);}
@@ -26,17 +80,17 @@ let activeUserId=null, generation=0, loggingOut=false, page='overview', classes=
 const requests={stats:0,classes:0};const busy={stats:false,classes:false};
 function status(id,text,kind=''){ $(id).className='status '+kind;$(id).textContent=text; }
 function reset(kind){requests[kind]++;busy[kind]=false;$('refresh-'+kind).disabled=false;$('refresh-'+kind).textContent=kind==='stats'?'↻ Refresh statistics':'↻ Refresh classes';if(kind==='stats'){Object.values(statFields).forEach(id=>$(id).textContent='—');status('stats-status','Loading academy statistics...');}else{classes=[];classesReady=false;$('class-grid').replaceChildren();['class-active','class-enrolled','class-places'].forEach(id=>$(id).textContent='—');status('classes-status','Loading classes...');}}
-function clearSession(){resetManagement();resetCreate();generation++;activeUserId=null;$('admin-app').hidden=true;reset('stats');reset('classes');$('class-search').value='';$('class-status').replaceChildren(new Option('All statuses',''));}
+function clearSession(){resetManagement();resetCreate();resetTeacherPage();resetTeacherClassFilter();document.querySelectorAll("[data-page]").forEach(b=>b.disabled=false);generation++;activeUserId=null;$('admin-app').hidden=true;reset('stats');reset('classes');$('class-search').value='';$('class-status').replaceChildren(new Option('All statuses',''));}
 function deny(title,message){clearSession();$('loading-screen').hidden=true;$('denied-title').textContent=title;$('denied-message').textContent=message;$('denied-screen').hidden=false;}
 function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('menu-button').setAttribute('aria-expanded','false');}
-function openPage(key){if(!activeUserId||loggingOut||enrolBusy||creating||!Object.hasOwn(modules,key))return;if(key!=='classes'){closeManagement();resetCreate();}page=key;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('overview-page').hidden=key!=='overview';$('classes-page').hidden=key!=='classes';$('students-page').hidden=key!=='students';$('module-page').hidden=['overview','classes','students'].includes(key);if(key==='students')loadStudents();else if(key==='classes')load('classes');else if(key!=='overview'){const m=modules[key];$('module-title').textContent=m[0];$('module-icon').textContent=m[1];$('module-description').textContent=m[2];$('module-breadcrumb').textContent='ADMINISTRATION / '+m[0].toUpperCase();}closeMenu();window.scrollTo(0,0);}
+function openPage(key){if(!activeUserId||loggingOut||enrolBusy||creating||teacherMutationBusy||!Object.hasOwn(modules,key))return;resetTeacherClassFilter();if(key!=='teachers')resetTeacherPage();else if(page!=='teachers')resetTeacherPage();if(key!=='classes'){closeManagement();resetCreate();}page=key;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('overview-page').hidden=key!=='overview';$('classes-page').hidden=key!=='classes';$('students-page').hidden=key!=='students';$('teachers-page').hidden=key!=='teachers';$('module-page').hidden=['overview','classes','students','teachers'].includes(key);if(key==='teachers'){resetTeacherForm();loadTeacherDirectory();}else if(key==='students')loadStudents();else if(key==='classes')load('classes');else if(key!=='overview'){const m=modules[key];$('module-title').textContent=m[0];$('module-icon').textContent=m[1];$('module-description').textContent=m[2];$('module-breadcrumb').textContent='ADMINISTRATION / '+m[0].toUpperCase();}closeMenu();window.scrollTo(0,0);}
 const integer=n=>Number.isSafeInteger(n)&&n>=0;
 function validateClasses(data){if(!Array.isArray(data))throw Error('Invalid class response');for(const c of data){if(!c||typeof c.id!=='string'||typeof c.name!=='string'||typeof c.level!=='string'||typeof c.status!=='string'||!integer(c.max_students)||c.max_students===0||!integer(c.active_enrolments)||!integer(c.available_places)||c.available_places!==Math.max(c.max_students-c.active_enrolments,0)||typeof c.occupancy_percentage!=='number'||!Number.isFinite(c.occupancy_percentage)||c.occupancy_percentage<0)throw Error('Invalid class record');}}
-function renderClasses(){if(!classesReady||!activeUserId)return;const q=$('class-search').value.trim().toLowerCase(),s=$('class-status').value;const filtered=classes.filter(c=>(!s||c.status===s)&&[c.name,c.level,c.teacher_name,c.description].some(v=>String(v??'').toLowerCase().includes(q)));const grid=$('class-grid');grid.replaceChildren();for(const c of filtered){const card=el('article','class-card'),head=el('div','between');head.append(el('h3','',c.name),el('span','tag '+(c.status==='active'?'active':''),c.status));const meter=el('div','meter'),fill=el('span');fill.style.width=Math.min(100,c.occupancy_percentage)+'%';meter.append(fill);meter.setAttribute('role','img');meter.setAttribute('aria-label','Occupancy '+c.occupancy_percentage+' percent');const count=el('div','between');count.append(el('strong','',`${c.active_enrolments} / ${c.max_students} students`),el('span','',`${c.occupancy_percentage}%`));card.append(head,el('p','muted',c.level+' · '+(c.description||'No description')),el('p','','Teacher: '+(c.teacher_name||'Unassigned')),count,meter,el('p','muted',c.available_places+' available places'+(c.active_enrolments>c.max_students?' · Over capacity':'')));const manage=el('button','button','Manage students');manage.onclick=()=>openManagement(c);const edit=el("button","button","Edit class");edit.onclick=()=>openEdit(c);const actions=el("div","create-actions");actions.append(manage,edit);card.append(actions);grid.append(card);}status('classes-status',filtered.length+' of '+classes.length+' classes shown · Updated from database','success');if(!filtered.length)grid.append(el('p','muted',classes.length?'No classes match your filters.':'No classes found.'));}
+function renderClasses(){if(!classesReady||!activeUserId)return;const q=$('class-search').value.trim().toLowerCase(),s=$('class-status').value;const filtered=classes.filter(c=>(!teacherClassFilter||c.teacher_id===teacherClassFilter)&&(!s||c.status===s)&&[c.name,c.level,c.teacher_name,c.description].some(v=>String(v??'').toLowerCase().includes(q)));const grid=$('class-grid');grid.replaceChildren();for(const c of filtered){const card=el('article','class-card'),head=el('div','between');head.append(el('h3','',c.name),el('span','tag '+(c.status==='active'?'active':''),c.status));const meter=el('div','meter'),fill=el('span');fill.style.width=Math.min(100,c.occupancy_percentage)+'%';meter.append(fill);meter.setAttribute('role','img');meter.setAttribute('aria-label','Occupancy '+c.occupancy_percentage+' percent');const count=el('div','between');count.append(el('strong','',`${c.active_enrolments} / ${c.max_students} students`),el('span','',`${c.occupancy_percentage}%`));card.append(head,el('p','muted',c.level+' · '+(c.description||'No description')),el('p','','Teacher: '+(c.teacher_name||'Unassigned')),count,meter,el('p','muted',c.available_places+' available places'+(c.active_enrolments>c.max_students?' · Over capacity':'')));const manage=el('button','button','Manage students');manage.onclick=()=>openManagement(c);const edit=el("button","button","Edit class");edit.onclick=()=>openEdit(c);const actions=el("div","create-actions");actions.append(manage,edit);card.append(actions);grid.append(card);}status('classes-status',filtered.length+' of '+classes.length+' classes shown · Updated from database','success');if(!filtered.length)grid.append(el('p','muted',classes.length?'No classes match your filters.':'No classes found.'));}
 async function load(kind){if(!activeUserId||loggingOut||busy[kind])return;reset(kind);const id=++requests[kind],uid=activeUserId;busy[kind]=true;const button=$('refresh-'+kind);button.disabled=true;button.textContent='Refreshing...';const current=()=>id===requests[kind]&&uid===activeUserId&&!loggingOut;try{const {data,error}=await window.supabaseClient.rpc(kind==='stats'?'get_admin_dashboard_stats':'get_admin_classes');if(!current())return;if(error)throw error;const user=await window.FluentStepsAuth.getUser();if(!current())return;if(!user||user.id!==uid){clearSession();location.replace('../login.html');return;}if(kind==='stats'){if(!data||Object.keys(statFields).some(k=>!integer(data[k])))throw Error('Invalid statistics');for(const [k,v] of Object.entries(statFields))$(v).textContent=data[k].toLocaleString('en-GB');status('stats-status','✓ Live database statistics · Updated '+new Date().toLocaleTimeString('en-GB'),'success');}else{validateClasses(data);classes=data;classesReady=true;const active=classes.filter(c=>c.status==='active');$('class-active').textContent=active.length;$('class-enrolled').textContent=active.reduce((a,c)=>a+c.active_enrolments,0);$('class-places').textContent=active.reduce((a,c)=>a+c.available_places,0);const select=$('class-status'),previous=select.value;select.replaceChildren(new Option('All statuses',''));for(const s of [...new Set(classes.map(c=>c.status))].sort())select.add(new Option(s,s));if([...select.options].some(o=>o.value===previous))select.value=previous;renderClasses();}}catch(e){if(!current())return;console.error('Dashboard request failed',e);if(e?.code==='42501'){deny('Access denied','Your account is not authorized to retrieve administrator data.');return;}status(kind+'-status','Unable to load '+kind+'. Please refresh and try again.','error');}finally{if(id===requests[kind]){busy[kind]=false;button.disabled=false;button.textContent=kind==='stats'?'↻ Refresh statistics':'↻ Refresh classes';}}}
 async function initialiseAdmin(){clearSession();const g=generation;loggingOut=false;$('logout-button').disabled=false;$('logout-button').textContent='Log out';$('app-error').hidden=true;$('denied-screen').hidden=true;$('loading-screen').hidden=false;try{if(!window.FluentStepsAuth||!window.supabaseClient)throw Error('Authentication unavailable');const profile=await window.FluentStepsAuth.requireRole(['admin']);if(g!==generation)return;if(!profile)return;if(profile.role!=='admin'){deny('Access denied','This workspace is restricted to administrators.');return;}const user=await window.FluentStepsAuth.getUser();if(g!==generation)return;if(!user||user.id!==profile.id){deny('Session verification failed','Please log in again.');return;}activeUserId=profile.id;$('admin-name').textContent=profile.username||'Admin';$('avatar').textContent=(profile.username||'Admin')[0].toUpperCase();$('loading-screen').hidden=true;$('admin-app').hidden=false;openPage('overview');await load('stats');}catch(e){if(g===generation){console.error(e);deny('Administrator access unavailable','Your account could not be verified. Please try again.');}}}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));$('refresh-stats').onclick=()=>load('stats');$('refresh-classes').onclick=()=>load('classes');$('class-search').oninput=renderClasses;$('class-status').onchange=renderClasses;$('menu-button').onclick=()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('menu-button').setAttribute('aria-expanded',String(open));};$('overlay').onclick=closeMenu;
-$('logout-button').onclick=async()=>{if(loggingOut||creating||enrolBusy)return;resetManagement();resetCreate();loggingOut=true;$('logout-button').disabled=true;$('logout-button').textContent='Logging out...';reset('stats');reset('classes');$('refresh-stats').disabled=true;$('refresh-classes').disabled=true;try{await window.FluentStepsAuth.logout();}catch(e){console.error(e);loggingOut=false;$('logout-button').disabled=false;$('logout-button').textContent='Log out';if(activeUserId){$('app-error').textContent='Unable to log out. Please try again.';$('app-error').hidden=false;$('refresh-stats').disabled=false;$('refresh-classes').disabled=false;await load('stats');if(page==='classes')await load('classes');}}};
+$('logout-button').onclick=async()=>{if(loggingOut||creating||enrolBusy||teacherMutationBusy)return;resetManagement();resetCreate();resetTeacherPage();resetTeacherClassFilter();loggingOut=true;$('logout-button').disabled=true;$('logout-button').textContent='Logging out...';reset('stats');reset('classes');$('refresh-stats').disabled=true;$('refresh-classes').disabled=true;try{await window.FluentStepsAuth.logout();}catch(e){console.error(e);loggingOut=false;$('logout-button').disabled=false;$('logout-button').textContent='Log out';if(activeUserId){$('app-error').textContent='Unable to log out. Please try again.';$('app-error').hidden=false;$('refresh-stats').disabled=false;$('refresh-classes').disabled=false;await load('stats');if(page==='classes')await load('classes');else if(page==='teachers')await loadTeacherDirectory();}}};
 
 let editingClass=null;
 let createGeneration=0, creating=false, teachersReady=false, teacherLoading=false;
@@ -60,6 +114,242 @@ function openManagement(c){if(enrolBusy||creating||!activeUserId)return;resetCre
 async function loadRoster(message=''){const uid=activeUserId,id=selectedClass,n=++manageRequest;if(!uid||!id||loggingOut)return;rosterReady=false;$('enrol-list').replaceChildren();$('enrol-select').replaceChildren();$('enrol-add').disabled=true;$('refresh-manage').disabled=true;$('manage-count').textContent='';status('manage-status','Loading enrolments...');const current=()=>n===manageRequest&&uid===activeUserId&&id===selectedClass&&!loggingOut;try{const [rows,students,allClasses]=await Promise.all([adminRPC('get_admin_class_enrolments',{p_class_id:id},uid),adminRPC('get_admin_students',{},uid),adminRPC('get_admin_classes',{},uid)]);if(!current())return;validStudents(students);validateClasses(allClasses);if(!Array.isArray(rows)||rows.some(r=>!r||typeof r.student_id!=='string'||typeof r.username!=='string'||!['active','withdrawn','completed'].includes(r.status)))throw Error('Invalid roster');const c=allClasses.find(x=>x.id===id);if(!c)throw Error('Class not found');const canAdd=c.status==='active'&&c.available_places>0;$('manage-count').textContent=`${c.active_enrolments} / ${c.max_students} active students · ${c.available_places} available places · ${c.status}`;const select=$('enrol-select');select.add(new Option('Select student',''));for(const st of students.filter(st=>!rows.some(r=>r.student_id===st.id)))select.add(new Option(st.username,st.id));select.disabled=!canAdd||select.options.length<2;$('enrol-add').disabled=true;select.onchange=()=>{$('enrol-add').disabled=!rosterReady||enrolBusy||!canAdd||!select.value;};for(const r of rows){const line=el('div','level-row'),info=el('div');info.append(el('strong','',r.username),el('p','muted',(r.current_level||'')+' · '+r.status));line.append(info);if(r.status!=='completed'){const withdraw=r.status==='active',b=el('button','button',withdraw?'Withdraw':'Re-enrol');b.disabled=!withdraw&&!canAdd;b.onclick=()=>changeEnrolment(withdraw?'withdraw_student':'enrol_student',r.student_id,r.username);line.append(b);} $('enrol-list').append(line);}if(!rows.length)$('enrol-list').append(el('p','muted','No enrolments yet.'));rosterReady=true;status('manage-status',message||'Enrolments updated from database.','success');}catch(e){if(!current())return;if(e.code==='42501'){deny('Access denied','Administrator access required.');return;}status('manage-status','Unable to load enrolments. Refresh to retry.','error');}finally{if(current())$('refresh-manage').disabled=false;}}
 async function changeEnrolment(fn,student,name){if(!rosterReady||enrolBusy||creating||!activeUserId||!selectedClass||!student)return;if(fn==='withdraw_student'&&!confirm('Withdraw '+name+' from this class?'))return;const uid=activeUserId,id=selectedClass,n=manageRequest;enrolBusy=true;rosterReady=false;for(const b of $('manage-panel').querySelectorAll('button,select'))b.disabled=true;$('logout-button').disabled=true;status('manage-status','Saving enrolment...');const current=()=>uid===activeUserId&&id===selectedClass&&n===manageRequest&&!loggingOut;let message='';try{const user=await window.FluentStepsAuth.getUser();if(!current())return;if(!user||user.id!==uid){clearSession();location.replace('../login.html');return;}const data=await adminRPC(fn,{p_class_id:id,p_student_id:student},uid);if(!current())return;if(!data||data.student_id!==student||data.class_id!==id||data.status!==(fn==='withdraw_student'?'withdrawn':'active'))throw Error('Unconfirmed change');message=fn==='withdraw_student'?'Student withdrawn.':'Student enrolled successfully.';}catch(e){if(!current())return;if(e.code==='42501'){deny('Access denied','Administrator access required.');return;}message=e.code==='P0001'?e.message:'Change could not be confirmed. Check refreshed enrolments before retrying.';}finally{if(current()){enrolBusy=false;$('close-manage').disabled=false;$('logout-button').disabled=false;reset('classes');reset('stats');await Promise.all([load('classes'),load('stats'),loadRoster(message)]);}}}
 $('refresh-students').onclick=loadStudents;$('student-search').oninput=renderStudents;$('close-manage').onclick=()=>{if(!enrolBusy)closeManagement();};$('refresh-manage').onclick=()=>{if(!enrolBusy)loadRoster();};$('enrol-add').onclick=()=>{const sel=$('enrol-select');changeEnrolment('enrol_student',sel.value,sel.selectedOptions[0]?.text||'student');};
+
+// Teacher Management V1.6 — all privileged operations go through protected RPCs or Edge Functions.
+let directoryRows=[],directoryRequest=0,directoryReady=false,directoryLoading=false;
+let teacherMutationBusy=false,teacherFormMode=null,teacherEditingId=null;
+let teacherClassFilter=null;
+const teacherFields=['teacher-username','teacher-full-name','teacher-email','teacher-specialization','teacher-password','teacher-confirm'];
+const teacherStatus=t=>['active','inactive'].includes(t.status)?t.status:'unknown';
+const syncStatus=t=>['synced','pending','failed'].includes(t.auth_sync_status)?t.auth_sync_status:'unknown';
+const syncSafe=t=>syncStatus(t)==='synced'&&t.auth_sync_operation_id==null&&t.auth_sync_target_status==null;
+const labelStatus=s=>s[0].toUpperCase()+s.slice(1);
+function clearTeacherPasswords(){ $('teacher-password').value='';$('teacher-confirm').value=''; }
+function resetTeacherForm(){
+    teacherFormMode=null;teacherEditingId=null;
+    $('teacher-profile-form').reset();clearTeacherPasswords();
+    $('teacher-username').readOnly=false;
+    for(const id of ['teacher-password','teacher-confirm'])$(id).required=false;
+    $('teacher-form-panel').hidden=true;status('teacher-form-status','');
+}
+function teacherControls(){
+    const disabled=teacherMutationBusy||!directoryReady;
+    $('open-teacher-create').disabled=disabled;
+    $('refresh-directory').disabled=teacherMutationBusy||directoryLoading;
+    $('refresh-directory').textContent=directoryLoading?'Refreshing...':'↻ Refresh teachers';
+    for(const id of ['teacher-search','teacher-status-filter','teacher-sync-filter'])$(id).disabled=teacherMutationBusy;
+    teacherFields.forEach(id=>$(id).disabled=teacherMutationBusy);
+    $('teacher-submit').disabled=disabled;
+    $('teacher-cancel').disabled=teacherMutationBusy;
+    for(const b of document.querySelectorAll('#teacher-grid button'))b.disabled=disabled||b.dataset.blocked==='true';
+}
+function resetTeacherPage(){
+    directoryRequest++;directoryRows=[];directoryReady=false;directoryLoading=false;teacherMutationBusy=false;
+    resetTeacherForm();$('teacher-grid').replaceChildren();
+    for(const id of ['teacher-total','teacher-active','teacher-inactive'])$(id).textContent='—';
+    for(const id of ['teacher-search','teacher-status-filter','teacher-sync-filter'])$(id).value='';
+    status('teacher-directory-status','');status('teacher-result','');teacherControls();
+}
+function resetTeacherClassFilter(){
+    teacherClassFilter=null;$('teacher-class-filter').hidden=true;$('teacher-class-filter-name').textContent='';
+}
+function openTeacherClasses(t){
+    if(teacherMutationBusy||!directoryReady||!activeUserId||loggingOut)return;
+    $('class-search').value='';$('class-status').value='';
+    openPage('classes');
+    if(page!=='classes')return;
+    teacherClassFilter=t.id;$('teacher-class-filter-name').textContent=t.username;
+    $('teacher-class-filter').hidden=false;renderClasses();
+}
+function validateTeacherDirectory(rows){
+    if(!Array.isArray(rows)||rows.some(t=>!t||typeof t.id!=='string'||typeof t.username!=='string'||
+        ['total_classes','active_classes','unique_students','active_enrolments'].some(k=>!integer(t[k]))||
+        t.active_classes>t.total_classes))throw Error('Invalid teacher directory');
+    return rows;
+}
+function teacherAction(text,handler,blocked=false){
+    const button=el('button','button',text);button.type='button';
+    button.dataset.blocked=String(blocked);button.disabled=blocked||teacherMutationBusy||!directoryReady;
+    button.addEventListener('click',handler);return button;
+}
+function renderTeacherDirectory(){
+    if(!directoryReady||!activeUserId)return;
+    const search=$('teacher-search').value.trim().toLowerCase(),account=$('teacher-status-filter').value,sync=$('teacher-sync-filter').value;
+    $('teacher-total').textContent=directoryRows.length;
+    $('teacher-active').textContent=directoryRows.filter(t=>teacherStatus(t)==='active').length;
+    $('teacher-inactive').textContent=directoryRows.filter(t=>teacherStatus(t)==='inactive').length;
+    const rows=directoryRows.filter(t=>(!account||teacherStatus(t)===account)&&(!sync||syncStatus(t)===sync)&&
+        [t.username,t.full_name,t.email,t.specialization].some(v=>String(v??'').toLowerCase().includes(search)));
+    const grid=$('teacher-grid');grid.replaceChildren();
+    for(const t of rows){
+        const accountStatus=teacherStatus(t),synced=syncSafe(t);
+        const card=el('article','class-card teacher-card'),head=el('div','between');
+        head.append(el('h3','',t.username),el('span','tag '+(accountStatus==='active'?'active':''),labelStatus(accountStatus)));
+        card.append(head,el('p','teacher-name',t.full_name||'No full name set'),el('p','teacher-detail',t.email||'No contact email set'),el('p','teacher-detail',t.specialization||'No specialization set'));
+        const metrics=el('dl','teacher-metrics');
+        for(const [name,value] of [['Total classes',t.total_classes],['Active classes',t.active_classes],['Unique active students',t.unique_students],['Active enrolments',t.active_enrolments]]){
+            const item=el('div');item.append(el('dt','muted',name),el('dd','',String(value)));metrics.append(item);
+        }
+        card.append(metrics);
+        const pill=el('span','teacher-sync '+(synced?'synced':'attention'),'Auth sync: '+labelStatus(syncStatus(t)));
+        card.append(pill);
+        const blocked=accountStatus==='unknown'||!synced||(accountStatus==='active'&&t.active_classes>0);
+        if(!synced||accountStatus==='unknown'){
+            card.append(el('p','teacher-warning','Account status changes are blocked until authentication and profile status are verified. Contact the administrator responsible for recovery.'));
+            if(t.auth_sync_operation_id)card.append(el('p','teacher-operation','Operation: '+t.auth_sync_operation_id));
+            if(t.auth_sync_target_status)card.append(el('p','teacher-operation','Target status: '+t.auth_sync_target_status));
+        }else if(accountStatus==='active'&&t.active_classes>0){
+            card.append(el('p','teacher-help','Reassign or deactivate active classes before deactivating this teacher.'));
+        }
+        const actions=el('div','create-actions');
+        actions.append(teacherAction('Edit profile',()=>openTeacherForm(t),accountStatus==='unknown'),
+            teacherAction('View classes',()=>openTeacherClasses(t)),
+            teacherAction(accountStatus==='active'?'Deactivate':accountStatus==='inactive'?'Activate':'Change status',()=>changeTeacherStatus(t),blocked));
+        card.append(actions);grid.append(card);
+    }
+    const unknown=directoryRows.filter(t=>teacherStatus(t)==='unknown').length;
+    status('teacher-directory-status',rows.length+' of '+directoryRows.length+' teachers shown · Updated from database'+(unknown?' · '+unknown+' unknown account status':''),'success');
+    if(!rows.length)grid.append(el('p','muted',directoryRows.length?'No teachers match your filters.':'No teachers found.'));
+    teacherControls();
+}
+async function loadTeacherDirectory(){
+    if(!activeUserId||loggingOut||teacherMutationBusy||page!=='teachers')return false;
+    const uid=activeUserId,g=generation,n=++directoryRequest;
+    const current=()=>n===directoryRequest&&g===generation&&uid===activeUserId&&page==='teachers'&&!loggingOut;
+    directoryReady=false;directoryLoading=true;directoryRows=[];
+    $('teacher-grid').replaceChildren();
+    for(const id of ['teacher-total','teacher-active','teacher-inactive'])$(id).textContent='—';
+    status('teacher-directory-status','Loading teacher directory...');teacherControls();
+    try{
+        const rows=validateTeacherDirectory(await adminRPC('get_admin_teacher_directory',{},uid));
+        if(!current())return false;
+        directoryRows=rows;directoryReady=true;renderTeacherDirectory();return true;
+    }catch(error){
+        if(!current())return false;
+        if(error?.code==='42501'){deny('Access denied','Administrator access required.');return false;}
+        status('teacher-directory-status','Unable to load teachers. Refresh to retry.','error');return false;
+    }finally{
+        if(current()){directoryLoading=false;teacherControls();}
+    }
+}
+function openTeacherForm(t=null){
+    if(!activeUserId||loggingOut||teacherMutationBusy||!directoryReady||page!=='teachers')return;
+    resetTeacherForm();status('teacher-result','');
+    const edit=!!t;teacherFormMode=edit?'edit':'create';teacherEditingId=t?.id||null;
+    $('teacher-form-title').textContent=edit?'Edit teacher — '+t.username:'Create teacher account';
+    $('teacher-submit').textContent=edit?'Save changes':'Create teacher';
+    $('teacher-username').readOnly=edit;$('teacher-username').value=t?.username||'';
+    $('teacher-full-name').value=t?.full_name||'';$('teacher-email').value=t?.email||'';
+    $('teacher-specialization').value=t?.specialization||'';
+    for(const id of ['teacher-password-label','teacher-confirm-label','teacher-password-help'])$(id).hidden=edit;
+    for(const id of ['teacher-password','teacher-confirm'])$(id).required=!edit;
+    $('teacher-form-panel').hidden=false;teacherControls();
+    $('teacher-form-panel').scrollIntoView({block:'start'});$(edit?'teacher-full-name':'teacher-username').focus();
+}
+function setTeacherMutation(value){
+    teacherMutationBusy=value;
+    $('logout-button').disabled=value;
+    document.querySelectorAll('[data-page]').forEach(b=>b.disabled=value);
+    teacherControls();
+}
+async function teacherEdge(name,body,uid){
+    // Session credentials are fetched at request time and are never stored in dashboard state.
+    const user=await window.FluentStepsAuth.getUser();
+    const session=await window.FluentStepsAuth.getSession();
+    if(!session?.access_token||session.user?.id!==uid||user?.id!==uid||activeUserId!==uid||loggingOut)throw Error('Session changed');
+    const response=await fetch('https://percihpbitoctfrltgjf.supabase.co/functions/v1/'+name,{
+        method:'POST',headers:{'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'},
+        body:JSON.stringify(body),cache:'no-store'
+    });
+    let data=null;try{data=await response.json();}catch{}
+    if(!response.ok){
+        const error=Error('Teacher operation failed');error.httpStatus=response.status;
+        error.operationId=typeof data?.operationId==='string'?data.operationId:null;
+        error.recoveryRequired=data?.recoveryRequired===true;
+        throw error;
+    }
+    return {data,httpStatus:response.status};
+}
+function teacherError(error,action){
+    if(error?.httpStatus===429)return 'Too many registration attempts. Please wait before trying again.';
+    if(error?.httpStatus===401||error?.httpStatus===403||error?.code==='42501')return 'Your session or administrator permissions could not be verified. Log in again before making changes.';
+    if(error?.httpStatus===409)return action==='create'?'Username or account conflict. Check the directory before trying again.':'Status change rejected. Check class assignments and authentication sync before trying again.';
+    if(error?.httpStatus===400)return 'The server rejected the submitted details. Review the refreshed directory and your inputs.';
+    if(error?.recoveryRequired||error?.httpStatus===503)return 'The operation could not be confirmed. Review authentication sync before retrying.'+(error.operationId?' Operation: '+error.operationId:'');
+    if(error?.code==='P0001'||error?.code==='23514')return 'The database rejected the change. Review the teacher profile and try again.';
+    return 'The change could not be confirmed. Review the refreshed teacher directory before retrying.';
+}
+async function finishTeacherMutation(current,message,success){
+    if(!current())return;
+    setTeacherMutation(false);resetTeacherForm();status('teacher-result',message,success?'success':'error');
+    // Refresh from authoritative server data even after an uncertain operation.
+    const pending=loadTeacherDirectory(),request=directoryRequest;
+    const loaded=await pending;
+    if(current()&&request===directoryRequest&&!loaded)status('teacher-result',message+' Directory refresh failed. Refresh manually before making another change.',success?'success':'error');
+    if(current()&&request===directoryRequest){reset('stats');await load('stats');}
+}
+$('teacher-profile-form').onsubmit=async event=>{
+    event.preventDefault();
+    if(!activeUserId||loggingOut||teacherMutationBusy||!directoryReady||!teacherFormMode||page!=='teachers')return;
+    const mode=teacherFormMode,id=teacherEditingId,username=$('teacher-username').value.trim().toLowerCase();
+    const fullName=$('teacher-full-name').value.trim(),email=$('teacher-email').value.trim(),specialization=$('teacher-specialization').value.trim();
+    const password=$('teacher-password').value;
+    if(!/^[a-z0-9_]{3,30}$/.test(username)||Array.from(fullName).length>150||Array.from(email).length>254||
+       (email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))||Array.from(specialization).length>500){
+        status('teacher-form-status','Check the username, email and profile field lengths.','error');return;
+    }
+    if(mode==='create'){
+        if(password.length<8||new TextEncoder().encode(password).length>72){status('teacher-form-status','Use at least 8 characters and at most 72 UTF-8 bytes for the password.','error');return;}
+        if(password!==$('teacher-confirm').value){status('teacher-form-status','Passwords do not match.','error');return;}
+    }
+    if(mode==='edit'&&!directoryRows.some(t=>t.id===id&&teacherStatus(t)!=='unknown')){status('teacher-form-status','The selected teacher is no longer available. Refresh the directory.','error');return;}
+    const uid=activeUserId,g=generation;
+    const current=()=>g===generation&&uid===activeUserId&&page==='teachers'&&!loggingOut;
+    setTeacherMutation(true);clearTeacherPasswords();
+    $('teacher-submit').textContent=mode==='create'?'Creating...':'Saving...';status('teacher-form-status','Saving teacher...');
+    let message='',success=false;
+    try{
+        if(mode==='create'){
+            const {data,httpStatus}=await teacherEdge('create-teacher',{username,password,fullName,email,specialization},uid);
+            if(!current())return;
+            if(httpStatus!==201||typeof data?.teacher?.id!=='string'||data.teacher.username!==username||data.teacher.role!=='teacher')throw Error('Unconfirmed teacher creation');
+            message='Teacher created: '+username+'.';
+        }else{
+            const data=await adminRPC('update_teacher_profile',{p_teacher_id:id,p_full_name:fullName,p_email:email,p_specialization:specialization},uid);
+            if(!current())return;
+            if(!data||data.teacher_id!==id)throw Error('Unconfirmed teacher update');
+            message='Teacher profile updated: '+username+'.';
+        }
+        success=true;
+    }catch(error){if(!current())return;message=teacherError(error,mode);}
+    finally{if(current())await finishTeacherMutation(current,message,success);}
+};
+async function changeTeacherStatus(t){
+    if(!activeUserId||loggingOut||teacherMutationBusy||!directoryReady||page!=='teachers')return;
+    const fresh=directoryRows.find(row=>row.id===t.id);
+    if(!fresh||!syncSafe(fresh)||teacherStatus(fresh)==='unknown')return;
+    const target=fresh.status==='active'?'inactive':'active';
+    if(target==='inactive'&&fresh.active_classes>0)return;
+    if(!confirm((target==='active'?'Activate':'Deactivate')+' '+fresh.username+'? '+(target==='active'?'This restores teaching account access.':'This removes teaching account access.')))return;
+    const uid=activeUserId,g=generation;
+    const current=()=>g===generation&&uid===activeUserId&&page==='teachers'&&!loggingOut;
+    resetTeacherForm();setTeacherMutation(true);status('teacher-result','Updating teacher account status...');
+    let message='',success=false;
+    try{
+        const {data,httpStatus}=await teacherEdge('manage-teacher-status',{teacherId:fresh.id,status:target},uid);
+        if(!current())return;
+        if(httpStatus!==200||data?.teacher?.id!==fresh.id||data.teacher.status!==target||data.teacher.auth_sync_status!=='synced')throw Error('Unconfirmed status change');
+        message='Teacher '+(target==='active'?'activated':'deactivated')+': '+fresh.username+'.';success=true;
+    }catch(error){if(!current())return;message=teacherError(error,'status');}
+    finally{if(current())await finishTeacherMutation(current,message,success);}
+}
+$('open-teacher-create').onclick=()=>openTeacherForm();
+$('teacher-cancel').onclick=()=>{if(!teacherMutationBusy)resetTeacherForm();};
+$('refresh-directory').onclick=()=>{if(!teacherMutationBusy){resetTeacherForm();loadTeacherDirectory();}};
+$('teacher-search').oninput=renderTeacherDirectory;
+$('teacher-status-filter').onchange=renderTeacherDirectory;
+$('teacher-sync-filter').onchange=renderTeacherDirectory;
+$('clear-teacher-class-filter').onclick=()=>{resetTeacherClassFilter();renderClasses();};
 
 if(window.supabaseClient)window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(activeUserId&&(!session||session.user.id!==activeUserId))){clearSession();location.replace('../login.html');}});window.addEventListener('pagehide',clearSession);window.addEventListener('pageshow',e=>{if(e.persisted)initialiseAdmin();});initialiseAdmin();
 </script></body></html>
