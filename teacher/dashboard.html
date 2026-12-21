@@ -20,6 +20,8 @@
 .roster-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:11px}.roster-table{border-collapse:collapse;width:100%;text-align:left;min-width:540px}.roster-table th,.roster-table td{padding:14px 15px;border-bottom:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}.roster-table th{color:#475569;background:#f8fafc;font-size:12px}.roster-table tbody tr:last-child td{border-bottom:0}.roster-table tbody tr:hover{background:#f8fafc}.roster-table td:first-child{font-weight:bold}.roster-empty{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;margin:0}
 .class-card .roster-toggle{margin-top:4px;width:100%}.class-card .roster-toggle[aria-expanded="true"]{background:#eef2ff;border-color:#a5b4fc;color:#4338ca}
 @media(max-width:600px){.roster-toolbar .actions{width:100%}.roster-toolbar .actions button{flex:1}.roster-table th,.roster-table td{padding:12px}}
+.results-selection{margin-bottom:18px}.results-class-filter{margin-bottom:10px}.results-class-filter label{max-width:620px}.results-note{margin:0}.results-heading{margin:0 0 16px}.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}.result-card{display:flex;flex-direction:column;gap:14px}.result-card h3{margin:0;font-size:19px;overflow-wrap:anywhere;line-height:1.35}.result-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.result-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.result-summary{font-size:13px;color:var(--muted);margin:0;line-height:1.55}.result-block{background:#f8fafc;border:1px solid var(--border);border-radius:11px;padding:14px}.result-block h4{margin:0 0 12px;font-size:14px}.result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result-metric strong{display:block;font-size:22px;color:#1e293b;margin-bottom:4px;overflow-wrap:anywhere}.result-metric span{display:block;font-size:12px;color:var(--muted);line-height:1.4}.result-metric .score-low{color:#92400e}.result-metric .score-good{color:#166534}.result-practice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.45}.result-no-activity{color:var(--muted);background:#f1f5f9;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.45}.result-date{border-top:1px solid var(--border);padding-top:12px;margin:0;margin-top:auto}
+@media(max-width:680px){.results-grid{grid-template-columns:1fr}.results-selection{padding:16px}.result-metric strong{font-size:20px}}
 </style>
 </head>
 <body>
@@ -27,7 +29,7 @@
 <section id="denied" class="status" hidden><article><img src="../assets/logo.svg" alt="FluentSteps"><h2>Teacher access unavailable</h2><p>This workspace requires a verified teacher or administrator account.</p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></article></section>
 <div id="app" hidden>
 <div id="overlay" class="overlay"></div>
-<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.3<br>Small steps. Big progress.</footer></aside>
+<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.4<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><div><button id="menu" class="outline menu" aria-label="Toggle navigation" aria-expanded="false">☰</button> <strong>Teaching Workspace</strong></div><div class="actions"><span id="role" class="role"></span><a id="admin-link" class="outline" href="../admin/dashboard.html" hidden>Admin Portal</a><button id="logout" class="outline">Log out</button></div></header>
 <div class="content"><p id="error" class="error" role="alert" hidden></p>
 <section id="overview"><div class="crumb">TEACHER STUDIO / OVERVIEW</div><div class="hero"><h1>Ready to teach, <span id="name"></span>?</h1><p>Make every lesson an opportunity to speak. Launch your classroom, guide practice and help students build confidence.</p></div>
@@ -80,15 +82,49 @@
   </section>
 
 </section>
+<section id="results-page" hidden>
+  <div class="crumb">TEACHER STUDIO / STUDENT RESULTS</div>
+  <div class="classes-toolbar">
+    <div><h1>Student Results</h1><p id="results-description"></p></div>
+    <button id="refresh-results" type="button" class="outline">↻ Refresh results</button>
+  </div>
+  <div class="card results-selection">
+    <div class="classes-filters results-class-filter">
+      <label class="class-search-label">Class<select id="results-class"><option value="">Select an active class</option></select></label>
+    </div>
+    <p class="muted results-note">Results are account-wide learning records for students actively enrolled in the selected class. They are not attributed to a specific class or homework assignment.</p>
+  </div>
+  <p id="results-notice" class="data-status error-text" role="status" hidden></p>
+  <p id="results-status" class="data-status" role="status"></p>
+  <div id="results-report" hidden>
+    <div class="classes-toolbar results-heading">
+      <div><h2 id="results-class-title"></h2><p id="results-class-meta" class="muted"></p></div>
+    </div>
+    <div class="grid class-summary">
+      <div class="card"><div class="muted">Active students</div><div class="stat" id="results-total">—</div></div>
+      <div class="card"><div class="muted">Completed lessons</div><div class="stat" id="results-completed">—</div><div class="muted">Across enrolled students</div></div>
+      <div class="card"><div class="muted">Assessments passed / attempted</div><div class="stat" id="results-assessments">—</div></div>
+      <div class="card"><div class="muted">Students needing practice</div><div class="stat" id="results-practice">—</div><div class="muted">At least one graded lesson below 80%</div></div>
+    </div>
+    <div class="classes-filters">
+      <label class="class-search-label">Search students<input id="results-search" type="search" placeholder="Username or English level"></label>
+      <label>Learning status<select id="results-filter"><option value="">All students</option><option value="practice">Needs practice</option><option value="no-results">No recorded results</option><option value="with-results">With recorded results</option></select></label>
+    </div>
+    <p id="results-filter-status" class="data-status" role="status"></p>
+    <div id="results-grid" class="results-grid"></div>
+    <p id="results-empty" class="card" hidden></p>
+    <p class="muted">Lesson averages include completed graded lessons with valid question counts and attempts only. Ungraded practice is counted as completion, not a score. A dash means no applicable score. Dates use UTC.</p>
+  </div>
+</section>
 <section id="module" hidden><div class="crumb" id="module-crumb"></div><div class="card"><div class="icon" id="module-icon"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned">Not yet implemented</span><p>This section will be connected in a future development phase. No live data or management operations are available here yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section>
-<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.3</footer></div></main></div>
+<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.4</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-client.js"></script>
 <script src="../auth.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const modules={overview:['▦','Overview',''],classroom:['🖥️','Live Classroom','Launch interactive presentations.'],classes:['👥','My Classes','View assigned classes and active enrolments.'],schedule:['📅','Schedule','Plan upcoming classroom lessons.'],library:['📚','Lesson Library','Explore teaching materials by level.'],homework:['📝','Homework','Assign lesson-based homework with deadlines, passing scores and feedback.'],challenges:['🏆','Live Challenges','Launch multiplayer games and view student rankings.'],audio:['🎧','Audio Library','Access original listening and pronunciation resources.'],results:['📊','Student Results','Review homework scores, challenge results and learning progress.']};
+const modules={overview:['▦','Overview',''],classroom:['🖥️','Live Classroom','Launch interactive presentations.'],classes:['👥','My Classes','View assigned classes and active enrolments.'],schedule:['📅','Schedule','Plan upcoming classroom lessons.'],library:['📚','Lesson Library','Explore teaching materials by level.'],homework:['📝','Homework','Assign lesson-based homework with deadlines, passing scores and feedback.'],challenges:['🏆','Live Challenges','Launch multiplayer games and view student rankings.'],audio:['🎧','Audio Library','Access original listening and pronunciation resources.'],results:['📊','Student Results','Review lesson progress, assessment performance and practice needs.']};
 let activeUser=null, activeRole=null, generation=0, loggingOut=false;
 let monitoring=false, monitorTimer=null;
 const MONITOR_INTERVAL=30000;
@@ -105,7 +141,7 @@ async function checkAccess(){
   if(!profile||profile.id!==expectedUser||profile.role!==expectedRole)throw new Error('Account changed');
   await auth.validateAccountAccess(profile);
   if(ticket!==generation||loggingOut)return;
-  if(currentPage==='overview'||currentPage==='classes')await loadClassOverview();
+  if(currentPage==='overview'||currentPage==='classes'||currentPage==='results')await loadClassOverview();
  }catch(error){
   if(ticket!==generation||loggingOut)return;
   hideApp();
@@ -124,24 +160,26 @@ function build(){
   card.append(textNode('div','icon',icon),stat,textNode('div','muted',label),textNode('p','muted',note));$('stats').append(card);
  }
  for(const target of ['featured','all-lessons'])for(const number of ['01','02']){const card=document.createElement('article');card.className='card lesson';card.innerHTML='<img src="../assets/home-furniture.webp" alt="Illustrated home and furniture"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · HOME &amp; FURNITURE</div><h3></h3><p>Interactive classroom presentation</p><a class="primary" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';card.querySelector('h3').textContent='Lesson '+number;card.querySelector('a').href='../a1-unit01-live'+number+'.html';$(target).append(card);}
- for(const key of ['classes','homework','challenges','audio','results','schedule']){const b=document.createElement('button');b.className='card tool';b.dataset.page=key;b.innerHTML='<div class="icon"></div><h3></h3><p></p><span class="planned">Planned</span>';b.querySelector('.icon').textContent=modules[key][0];b.querySelector('h3').textContent=modules[key][1];b.querySelector('p').textContent=modules[key][2];if(key==='classes')b.querySelector('.planned').textContent='Available';$('tools').append(b);}
+ for(const key of ['classes','homework','challenges','audio','results','schedule']){const b=document.createElement('button');b.className='card tool';b.dataset.page=key;b.innerHTML='<div class="icon"></div><h3></h3><p></p><span class="planned">Planned</span>';b.querySelector('.icon').textContent=modules[key][0];b.querySelector('h3').textContent=modules[key][1];b.querySelector('p').textContent=modules[key][2];if(key==='classes'||key==='results')b.querySelector('.planned').textContent='Available';$('tools').append(b);}
 }
 function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('menu').setAttribute('aria-expanded','false');}
 function openPage(key){
  if(!activeUser||loggingOut||!Object.hasOwn(modules,key))return;
  if(key!=='classes')resetRoster();
+ if(key!=='results'||currentPage!=='results')resetResults();
  currentPage=key;const library=key==='classroom'||key==='library';
  $('overview').hidden=key!=='overview';$('library').hidden=!library;
- $('classes-page').hidden=key!=='classes';$('module').hidden=key==='overview'||key==='classes'||library;
+ $('classes-page').hidden=key!=='classes';$('results-page').hidden=key!=='results';$('module').hidden=key==='overview'||key==='classes'||key==='results'||library;
  document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.page===key);if(b.dataset.page===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  if(library){$('library-title').textContent=modules[key][1];$('library-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}
  else if(key==='classes'||key==='overview'){if(classData){showClassStats();renderClasses();}loadClassOverview();}
+ else if(key==='results'){resultStatus('Loading active classes...');loadClassOverview();}
  else{$('module-icon').textContent=modules[key][0];$('module-title').textContent=modules[key][1];$('module-description').textContent=modules[key][2];$('module-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}
  closeMenu();window.scrollTo(0,0);
 }
 function hideApp(){stopMonitoring();generation++;activeUser=null;activeRole=null;resetClassData();$('app').hidden=true;$('name').textContent='';$('role').textContent='';$('admin-link').hidden=true;}
 async function initialise(){loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';$('error').hidden=true;hideApp();const ticket=generation;$('loading').hidden=false;$('denied').hidden=true;try{if(!window.FluentStepsAuth||!window.supabaseClient)throw new Error('Authentication unavailable');const profile=await window.FluentStepsAuth.requireRole(['teacher','admin']);if(ticket!==generation)return;if(!profile)return;if(!['teacher','admin'].includes(profile.role))throw new Error('Access denied');activeUser=profile.id;activeRole=profile.role;setClassScope();$('name').textContent=profile.username;$('role').textContent=profile.role==='admin'?'Administrator':'Teacher';$('admin-link').hidden=profile.role!=='admin';$('loading').hidden=true;$('app').hidden=false;openPage('overview');startMonitoring();}catch(error){if(ticket!==generation)return;console.error('Teacher access check failed',error);hideApp();$('loading').hidden=true;$('denied').hidden=false;}}
-// Teacher Studio V1.3 — read-only class information from RLS-protected RPC.
+// Teacher Studio V1.4 — read-only class information from RLS-protected RPC.
 let currentPage='overview',classRequest=0,classLoading=false,classData=null;
 const classStatIds={
  total_classes:['stat-total','summary-total'],
@@ -159,6 +197,7 @@ function classMessage(message,kind=''){
  }
 }
 function classButtons(){
+ syncResultsControls();
  for(const id of ['refresh-overview','refresh-classes']){
   $(id).disabled=classLoading||loggingOut;
   $(id).textContent=classLoading?'Refreshing...':'↻ Refresh '+(id==='refresh-overview'?'statistics':'classes');
@@ -167,6 +206,7 @@ function classButtons(){
 function clearClassData(){
  resetRoster();
  classData=null;
+ resetResults();
  for(const ids of Object.values(classStatIds))for(const id of ids)$(id).textContent='—';
  $('class-grid').replaceChildren();$('class-empty').hidden=true;$('class-empty').textContent='';
 }
@@ -200,6 +240,7 @@ function setClassScope(){
  $('classes-crumb').textContent='TEACHER STUDIO / '+title.toUpperCase();
  $('classes-description').textContent=admin?'Read-only view of academy classes and student rosters. Use the Admin Portal to manage them.':'View your assigned learning groups, enrolment capacity and active student rosters.';
  $('overview-scope').textContent=admin?'Academy-wide class statistics':'Your assigned class statistics';
+ $('results-description').textContent=admin?'Review student learning performance across active academy classes.':'Review learning performance for students in your assigned active classes.';
  for(const item of document.querySelectorAll('[data-page="classes"]')){
   if(item.classList.contains('nav')){
    item.replaceChildren(textNode('span','',modules.classes[0]),document.createTextNode(title));
@@ -258,6 +299,7 @@ async function loadClassOverview(){
  const ticket=generation,request=++classRequest,uid=activeUser,role=activeRole;
  const current=()=>ticket===generation&&request===classRequest&&uid===activeUser&&role===activeRole&&!loggingOut;
  classLoading=true;classButtons();classMessage('Refreshing class information...');
+ if(currentPage==='results'&&!selectedResultsClass)resultStatus('Loading active classes...');
  try{
   const {data,error}=await window.supabaseClient.rpc('get_teacher_class_overview');
   if(!current())return;
@@ -269,7 +311,7 @@ async function loadClassOverview(){
   catch{const err=Error('Account access unavailable');err.code='42501';throw err;}
   if(!current())return;
   classData=validateClassData(data,role,uid);
-  showClassStats();classMessage('✓ Live database statistics','success-text');renderClasses();reconcileRoster();
+  showClassStats();classMessage('✓ Live database statistics','success-text');renderClasses();reconcileRoster();reconcileResults();
  }catch(error){
   if(!current())return;
   const hadRoster=Boolean(selectedRosterClass);
@@ -281,6 +323,7 @@ async function loadClassOverview(){
    return;
   }
   classMessage('Unable to load class information. Please refresh and try again.','error-text');
+  if(currentPage==='results')resultStatus('Unable to verify active classes. Please refresh and try again.','error-text');
  }finally{
   if(current()){classLoading=false;classButtons();}
  }
@@ -442,13 +485,209 @@ $('refresh-roster').addEventListener('click',loadRoster);
 $('close-roster').addEventListener('click',()=>resetRoster('',true));
 $('roster-search').addEventListener('input',renderRoster);
 
+// V1.4: class-scoped, read-only student performance reports.
+let selectedResultsClass=null,resultsData=null,resultsRequest=0,resultsLoading=false;
+const resultCounts=['completed_lessons','graded_lessons','practice_lessons','lessons_needing_practice','assessments_attempted','assessments_passed'];
+const resultScores=['average_latest_score','average_best_score','average_latest_assessment','average_best_assessment'];
+const numberLabel=n=>n.toLocaleString('en-GB');
+const percentLabel=n=>n===null?'—':n.toLocaleString('en-GB',{minimumFractionDigits:0,maximumFractionDigits:2})+'%';
+const hasRecordedResults=s=>s.completed_lessons>0||s.assessments_attempted>0||s.last_activity!==null;
+function resultsEligible(id){
+ return Boolean(id&&activeUser&&!loggingOut&&currentPage==='results'&&classData?.classes.some(c=>c.id===id&&c.status==='active'));
+}
+function resultNotice(message=''){
+ $('results-notice').textContent=message;
+ $('results-notice').hidden=!message;
+}
+function resultStatus(message='',kind=''){
+ $('results-status').textContent=message;
+ $('results-status').className='data-status '+kind;
+}
+function syncResultsControls(){
+ const active=Boolean(activeUser&&!loggingOut);
+ $('refresh-results').disabled=!active||classLoading||resultsLoading;
+ $('refresh-results').textContent=classLoading||resultsLoading?'Refreshing...':'↻ Refresh results';
+ $('results-class').disabled=!active||classLoading||!classData?.classes.some(c=>c.status==='active');
+ $('results-search').disabled=!resultsData||resultsLoading||!active;
+ $('results-filter').disabled=!resultsData||resultsLoading||!active;
+}
+function clearResultsContent(){
+ resultsData=null;
+ $('results-report').hidden=true;
+ $('results-class-title').textContent='';$('results-class-meta').textContent='';
+ for(const id of ['results-total','results-completed','results-assessments','results-practice'])$(id).textContent='—';
+ $('results-grid').replaceChildren();$('results-filter-status').textContent='';
+ $('results-empty').textContent='';$('results-empty').hidden=true;
+ syncResultsControls();
+}
+function resetResults(){
+ resultsRequest++;selectedResultsClass=null;resultsLoading=false;
+ clearResultsContent();
+ const blank=textNode('option','','Select an active class');blank.value='';
+ $('results-class').replaceChildren(blank);$('results-class').value='';
+ $('results-search').value='';$('results-filter').value='';
+ resultStatus();resultNotice();syncResultsControls();
+}
+function validateResultsData(data,role,id){
+ const c=data?.class;
+ if(!data||data.scope!==(role==='admin'?'academy':'assigned')||!c||c.id!==id||c.status!=='active'||
+   typeof c.name!=='string'||typeof c.level!=='string'||!nonnegativeInt(c.max_students)||c.max_students===0||
+   !Array.isArray(data.students)||!nonnegativeInt(data.student_count)||data.student_count!==data.students.length)
+  throw Error('Invalid results response');
+ const ids=new Set();
+ for(const s of data.students){
+  if(!s||typeof s.student_id!=='string'||!s.student_id||ids.has(s.student_id)||
+   typeof s.username!=='string'||!s.username.trim()||
+   (s.current_level!==null&&typeof s.current_level!=='string')||
+   (s.last_activity!==null&&(typeof s.last_activity!=='string'||!Number.isFinite(Date.parse(s.last_activity)))))
+   throw Error('Invalid student result');
+  for(const key of resultCounts)if(!nonnegativeInt(s[key]))throw Error('Invalid result count');
+  for(const key of resultScores){
+   const n=s[key];if(n!==null&&(typeof n!=='number'||!Number.isFinite(n)||n<0||n>100))throw Error('Invalid score');
+  }
+  if(s.completed_lessons!==s.graded_lessons+s.practice_lessons||s.lessons_needing_practice>s.graded_lessons||s.assessments_passed>s.assessments_attempted)
+   throw Error('Inconsistent result counts');
+  if((s.graded_lessons===0&&(s.average_latest_score!==null||s.average_best_score!==null))||
+    (s.assessments_attempted===0&&(s.average_latest_assessment!==null||s.average_best_assessment!==null)))
+   throw Error('Inconsistent scores');
+  ids.add(s.student_id);
+ }
+ return data;
+}
+function resultMetric(label,value,cls=''){
+ const e=textNode('div','result-metric');
+ e.append(textNode('strong',cls,value),textNode('span','',label));return e;
+}
+function resultBlock(title,metrics){
+ const block=textNode('div','result-block'),grid=textNode('div','result-metrics');
+ grid.append(...metrics);block.append(textNode('h4','',title),grid);return block;
+}
+function scoreClass(score){return score===null?'':score<80?'score-low':'score-good';}
+function resultCard(s){
+ const card=textNode('article','card result-card');
+ const top=textNode('div','result-title');const tags=textNode('div','result-tags');
+ tags.append(textNode('span','class-level',s.current_level||'Level not set'));
+ if(!hasRecordedResults(s))tags.append(textNode('span','class-tag','No recorded results'));
+ else if(s.lessons_needing_practice>0)tags.append(textNode('span','class-tag archived','Needs practice'));
+ top.append(textNode('h3','',s.username),tags);card.append(top);
+ card.append(textNode('p','result-summary',numberLabel(s.completed_lessons)+' completed lessons · '+numberLabel(s.graded_lessons)+' graded · '+numberLabel(s.practice_lessons)+' ungraded'));
+ card.append(resultBlock('Lesson performance',[
+  resultMetric('Average latest score',percentLabel(s.average_latest_score),scoreClass(s.average_latest_score)),
+  resultMetric('Average best score',percentLabel(s.average_best_score),scoreClass(s.average_best_score))
+ ]));
+ card.append(resultBlock('Assessment performance',[
+  resultMetric('Average latest score',percentLabel(s.average_latest_assessment)),
+  resultMetric('Average best score',percentLabel(s.average_best_assessment)),
+  resultMetric('Assessments attempted',numberLabel(s.assessments_attempted)),
+  resultMetric('Assessments passed',numberLabel(s.assessments_passed))
+ ]));
+ if(s.lessons_needing_practice>0)card.append(textNode('div','result-practice',numberLabel(s.lessons_needing_practice)+(s.lessons_needing_practice===1?' graded lesson needs':' graded lessons need')+' further practice (latest score below 80%).'));
+ else if(!hasRecordedResults(s))card.append(textNode('div','result-no-activity','No recorded learning results yet.'));
+ const date=s.last_activity?new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'UTC'}).format(new Date(s.last_activity))+' UTC':'—';
+ card.append(textNode('p','muted result-date','Last recorded completion: '+date));
+ return card;
+}
+function renderResults(){
+ if(!resultsData||!resultsEligible(selectedResultsClass))return;
+ const all=resultsData.students;
+ const q=$('results-search').value.trim().toLowerCase(),f=$('results-filter').value;
+ const rows=all.filter(s=>[s.username,s.current_level].some(v=>String(v??'').toLowerCase().includes(q))&&(
+  !f||(f==='practice'&&s.lessons_needing_practice>0)||(f==='no-results'&&!hasRecordedResults(s))||(f==='with-results'&&hasRecordedResults(s))
+ ));
+ const sum=key=>all.reduce((total,s)=>total+s[key],0);
+ $('results-class-title').textContent=resultsData.class.name;
+ $('results-class-meta').textContent=resultsData.class.level+' · Active class · '+(activeRole==='admin'?'Academy access':'Assigned class');
+ $('results-total').textContent=numberLabel(resultsData.student_count);
+ $('results-completed').textContent=numberLabel(sum('completed_lessons'));
+ $('results-assessments').textContent=numberLabel(sum('assessments_passed'))+' / '+numberLabel(sum('assessments_attempted'));
+ $('results-practice').textContent=numberLabel(all.filter(s=>s.lessons_needing_practice>0).length);
+ const grid=$('results-grid');grid.replaceChildren();
+ for(const s of rows)grid.append(resultCard(s));
+ $('results-empty').hidden=rows.length!==0;
+ $('results-empty').textContent=rows.length?'':all.length?'No students match your search or filter.':'No active students are enrolled in this class.';
+ $('results-filter-status').textContent=rows.length+' of '+all.length+' students shown';
+ $('results-report').hidden=false;
+ resultStatus('✓ Student results updated from database','success-text');
+}
+async function loadResults(){
+ const id=selectedResultsClass;
+ if(!resultsEligible(id)||resultsLoading)return;
+ const ticket=generation,request=++resultsRequest,uid=activeUser,role=activeRole;
+ const current=()=>ticket===generation&&request===resultsRequest&&uid===activeUser&&role===activeRole&&selectedResultsClass===id&&resultsEligible(id);
+ resultsLoading=true;clearResultsContent();resultNotice();resultStatus('Loading student results...');
+ try{
+  let result;
+  try{result=await window.supabaseClient.rpc('get_teacher_class_results',{p_class_id:id});}
+  catch(error){result={data:null,error};}
+  if(!current())return;
+  try{
+   const profile=await window.FluentStepsAuth.getProfile();
+   if(!current())return;
+   if(!profile||profile.id!==uid||profile.role!==role)throw Error('Account changed');
+   await window.FluentStepsAuth.validateAccountAccess(profile);
+  }catch{
+   if(current())await denyRosterSession();
+   return;
+  }
+  if(!current())return;
+  if(result?.error)throw result.error;
+  resultsData=validateResultsData(result?.data,role,id);
+  renderResults();
+ }catch(error){
+  if(!current())return;
+  clearResultsContent();
+  if(error?.code==='42501'){
+   resetResults();
+   resultNotice('Class access denied or class unavailable. Class information will be refreshed.');
+   loadClassOverview();
+   return;
+  }
+  resultStatus('Unable to load student results. Please refresh and try again.','error-text');
+ }finally{
+  if(current()){resultsLoading=false;syncResultsControls();}
+ }
+}
+function reconcileResults(){
+ if(currentPage!=='results'||!classData)return;
+ const classes=classData.classes.filter(c=>c.status==='active').sort((a,b)=>a.name.localeCompare(b.name,'en-GB'));
+ const select=$('results-class');
+ if(selectedResultsClass&&!classes.some(c=>c.id===selectedResultsClass)){
+  resetResults();
+  resultNotice('The selected class is no longer active or available to your account.');
+ }
+ const blank=textNode('option','','Select an active class');blank.value='';
+ select.replaceChildren(blank);
+ for(const c of classes){
+  const option=textNode('option','',c.name+' · '+c.level);option.value=c.id;select.append(option);
+ }
+ select.value=selectedResultsClass||'';
+ if(selectedResultsClass)loadResults();
+ else resultStatus(classes.length?'Select an active class to view student results.':'No active classes available to your account.');
+ syncResultsControls();
+}
+function chooseResultsClass(){
+ const id=$('results-class').value;
+ resultsRequest++;selectedResultsClass=null;resultsLoading=false;
+ clearResultsContent();resultNotice();
+ $('results-search').value='';$('results-filter').value='';
+ if(!resultsEligible(id)){
+  $('results-class').value='';
+  resultStatus('Select an active class to view student results.');syncResultsControls();return;
+ }
+ selectedResultsClass=id;loadResults();
+}
+$('results-class').addEventListener('change',chooseResultsClass);
+$('refresh-results').addEventListener('click',loadClassOverview);
+$('results-search').addEventListener('input',renderResults);
+$('results-filter').addEventListener('change',renderResults);
+
 $('refresh-overview').addEventListener('click',loadClassOverview);
 $('refresh-classes').addEventListener('click',loadClassOverview);
 $('class-search').addEventListener('input',renderClasses);
 $('class-status-filter').addEventListener('change',renderClasses);
 
 build();document.addEventListener('click',event=>{const b=event.target.closest('[data-page]');if(b)openPage(b.dataset.page);});$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open));});$('overlay').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-$('logout').addEventListener('click',async()=>{if(loggingOut)return;loggingOut=true;classRequest++;classLoading=false;clearClassData();classButtons();$('logout').disabled=true;$('logout').textContent='Logging out…';try{await window.FluentStepsAuth.logout();}catch(error){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';classButtons();if(currentPage==='classes'||currentPage==='overview')loadClassOverview();}});
+$('logout').addEventListener('click',async()=>{if(loggingOut)return;loggingOut=true;classRequest++;classLoading=false;clearClassData();classButtons();$('logout').disabled=true;$('logout').textContent='Logging out…';try{await window.FluentStepsAuth.logout();}catch(error){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';classButtons();if(currentPage==='classes'||currentPage==='overview'||currentPage==='results')loadClassOverview();}});
 if(window.supabaseClient)window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(activeUser&&(!session||session.user.id!==activeUser))){hideApp();location.replace('../login.html');}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAccess();});window.addEventListener('focus',checkAccess);
 window.addEventListener('pagehide',hideApp);window.addEventListener('pageshow',event=>{if(event.persisted)initialise();});initialise();
