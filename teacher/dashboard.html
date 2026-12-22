@@ -23,6 +23,7 @@
 .results-selection{margin-bottom:18px}.results-class-filter{margin-bottom:10px}.results-class-filter label{max-width:620px}.results-note{margin:0}.results-heading{margin:0 0 16px}.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}.result-card{display:flex;flex-direction:column;gap:14px}.result-card h3{margin:0;font-size:19px;overflow-wrap:anywhere;line-height:1.35}.result-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.result-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.result-summary{font-size:13px;color:var(--muted);margin:0;line-height:1.55}.result-block{background:#f8fafc;border:1px solid var(--border);border-radius:11px;padding:14px}.result-block h4{margin:0 0 12px;font-size:14px}.result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result-metric strong{display:block;font-size:22px;color:#1e293b;margin-bottom:4px;overflow-wrap:anywhere}.result-metric span{display:block;font-size:12px;color:var(--muted);line-height:1.4}.result-metric .score-low{color:#92400e}.result-metric .score-good{color:#166534}.result-practice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.45}.result-no-activity{color:var(--muted);background:#f1f5f9;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.45}.result-date{border-top:1px solid var(--border);padding-top:12px;margin:0;margin-top:auto}
 @media(max-width:680px){.results-grid{grid-template-columns:1fr}.results-selection{padding:16px}.result-metric strong{font-size:20px}}
 .individual-panel{margin:18px 0 25px;scroll-margin-top:16px}.individual-panel h2:focus-visible{outline:2px solid #818cf8;outline-offset:3px;border-radius:4px}.individual-panel h3{margin:20px 0 12px;font-size:17px}.individual-panel .roster-empty{margin-bottom:20px}.individual-table-wrap{margin-bottom:20px}.individual-table{min-width:780px}.individual-table th,.individual-table td{padding:12px 10px;vertical-align:top}.individual-table td:first-child{min-width:135px}.individual-table .muted{display:block;line-height:1.4;margin-top:5px;font-size:12px}.individual-score{font-weight:bold;white-space:nowrap}.individual-score.score-low{color:#92400e}.individual-score.score-good{color:#166534}.individual-focus{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:11px;padding:14px 16px}.individual-focus h3{margin:0 0 8px;color:#9a3412}.individual-focus ul{padding-left:20px;margin:6px 0}.individual-focus li{line-height:1.55}.individual-focus p{margin:8px 0 0;color:#9a3412}.individual-note{margin-bottom:0}.result-card .report-toggle{width:100%;margin-top:0}.result-card .report-toggle[aria-expanded="true"]{background:#eef2ff;border-color:#a5b4fc;color:#4338ca}
+.homework-form-panel{margin-bottom:20px;scroll-margin-top:16px}.homework-form-panel h2:focus-visible{outline:2px solid #818cf8;outline-offset:3px}.homework-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.homework-fields label{display:grid;gap:7px;min-width:0;font-size:12px;font-weight:bold;color:#475569}.homework-full{grid-column:1/-1}.homework-fields input,.homework-fields select,.homework-fields textarea{width:100%;min-width:0;max-width:100%;border:1px solid var(--border);border-radius:9px;padding:12px;background:white;color:#1e293b;font:14px Arial,sans-serif}.homework-fields textarea{resize:vertical;min-height:84px}.homework-fields input:focus,.homework-fields select:focus,.homework-fields textarea:focus{outline:2px solid #818cf8;outline-offset:2px}.homework-requirement{background:#eef2ff;color:#3730a3;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:bold}.homework-card{display:flex;flex-direction:column;gap:12px}.homework-card h3{margin:0;line-height:1.35;overflow-wrap:anywhere;font-size:19px}.homework-card p{margin:0;overflow-wrap:anywhere}.homework-card .homework-details{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;padding:11px 12px;border-radius:9px;font-size:13px}.homework-card .homework-report-toggle{margin-top:auto;width:100%}.homework-card .homework-report-toggle[aria-expanded=true]{background:#eef2ff;border-color:#a5b4fc;color:#4338ca}.homework-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#f8fafc;border:1px solid var(--border);border-radius:11px;padding:12px}.homework-counts strong{display:block;font-size:19px;margin-bottom:3px}.homework-counts span{font-size:11px;color:var(--muted);line-height:1.4}.homework-meter span{background:#16a34a}.homework-badge.overdue{background:#fee2e2;color:#991b1b}.homework-badge.completed_late,.homework-badge.needs_practice{background:#fef3c7;color:#92400e}.homework-badge.completed{background:#dcfce7;color:#166534}.homework-table{min-width:900px}.homework-table td:first-child{min-width:125px}.homework-table td{vertical-align:middle}.homework-table .class-tag{display:inline-block;white-space:nowrap}.homework-date{font-size:12px;line-height:1.5;color:var(--muted)}@media(max-width:600px){.homework-fields{grid-template-columns:1fr}.homework-full{grid-column:auto}.homework-counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -30,7 +31,7 @@
 <section id="denied" class="status" hidden><article><img src="../assets/logo.svg" alt="FluentSteps"><h2>Teacher access unavailable</h2><p>This workspace requires a verified teacher or administrator account.</p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></article></section>
 <div id="app" hidden>
 <div id="overlay" class="overlay"></div>
-<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.5<br>Small steps. Big progress.</footer></aside>
+<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.6<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><div><button id="menu" class="outline menu" aria-label="Toggle navigation" aria-expanded="false">☰</button> <strong>Teaching Workspace</strong></div><div class="actions"><span id="role" class="role"></span><a id="admin-link" class="outline" href="../admin/dashboard.html" hidden>Admin Portal</a><button id="logout" class="outline">Log out</button></div></header>
 <div class="content"><p id="error" class="error" role="alert" hidden></p>
 <section id="overview"><div class="crumb">TEACHER STUDIO / OVERVIEW</div><div class="hero"><h1>Ready to teach, <span id="name"></span>?</h1><p>Make every lesson an opportunity to speak. Launch your classroom, guide practice and help students build confidence.</p></div>
@@ -160,15 +161,67 @@
     <p class="muted">Lesson averages include completed graded lessons with valid question counts and attempts only. Ungraded practice is counted as completion, not a score. A dash means no applicable score. Dates use UTC.</p>
   </div>
 </section>
+<section id="homework-page" hidden>
+  <div class="crumb">TEACHER STUDIO / HOMEWORK</div>
+  <div class="classes-toolbar">
+    <div><h1>Homework Management</h1><p id="homework-description"></p></div>
+    <div class="actions"><button id="homework-create" class="primary" type="button" disabled>+ Create homework</button><button id="homework-refresh" class="outline" type="button">↻ Refresh homework</button></div>
+  </div>
+  <div class="card results-selection">
+    <div class="classes-filters results-class-filter"><label class="class-search-label">Class<select id="homework-class"><option value="">Select an active class</option></select></label></div>
+    <p class="muted results-note">Homework uses verified attempts completed after publication. Graded work requires 80%; speaking requires 20 practice tasks. Late work is accepted.</p>
+    <p class="muted results-note" id="homework-timezone"></p>
+  </div>
+  <p id="homework-status" class="data-status" role="status"></p>
+  <p id="homework-notice" class="data-status" role="status" hidden></p>
+  <section id="homework-form-panel" class="card homework-form-panel" aria-labelledby="homework-form-title" hidden>
+    <div class="classes-toolbar"><div><h2 id="homework-form-title" tabindex="-1">Publish homework</h2><p id="homework-form-meta"></p></div><button id="homework-cancel" class="outline" type="button">Cancel</button></div>
+    <form id="homework-form" novalidate>
+      <div class="homework-fields">
+        <label>Activity<select id="homework-activity" required><option value="">Choose an activity</option></select></label>
+        <label>Deadline (local date and time)<input id="homework-due" type="datetime-local" required></label>
+        <label class="homework-full">Title<input id="homework-title" type="text" maxlength="120" required placeholder="e.g. Unit 01 — Vocabulary"></label>
+        <label class="homework-full">Instructions (optional)<textarea id="homework-instructions" rows="3" maxlength="1000" placeholder="What should students practise?"></textarea></label>
+      </div>
+      <p id="homework-requirement" class="homework-requirement">Select an activity to see its completion requirement.</p>
+      <p class="muted">All actively enrolled students at publication receive this assignment. Review the class and deadline before publishing.</p>
+      <p id="homework-form-status" class="data-status" role="status"></p>
+      <button id="homework-publish" class="primary" type="submit">Publish homework</button>
+    </form>
+  </section>
+  <div id="homework-content" hidden>
+    <div class="grid class-summary">
+      <div class="card"><div class="muted">Assignments</div><div class="stat" id="homework-total">—</div></div>
+      <div class="card"><div class="muted">Active assigned tasks</div><div class="stat" id="homework-tasks">—</div><div class="muted">Across current recipients</div></div>
+      <div class="card"><div class="muted">Completed tasks</div><div class="stat" id="homework-completed">—</div><div class="muted">Includes late completions</div></div>
+      <div class="card"><div class="muted">Overdue tasks</div><div class="stat" id="homework-overdue">—</div></div>
+    </div>
+    <div class="classes-filters"><label class="class-search-label">Search homework<input id="homework-search" type="search" placeholder="Title or learning activity"></label><label>Deadline<select id="homework-filter"><option value="">All deadlines</option><option value="open">Upcoming</option><option value="past">Passed</option></select></label></div>
+    <p id="homework-filter-status" class="data-status" role="status"></p>
+    <div id="homework-grid" class="results-grid"></div>
+    <p id="homework-empty" class="card" hidden></p>
+    <section id="homework-report" class="card individual-panel" aria-labelledby="homework-report-title" hidden>
+      <div class="classes-toolbar roster-toolbar"><div><div class="tag">HOMEWORK RESULTS</div><h2 id="homework-report-title" tabindex="-1"></h2><p id="homework-report-meta" class="muted"></p></div><div class="actions"><button id="homework-report-refresh" class="outline" type="button">↻ Refresh report</button><button id="homework-report-close" class="outline" type="button">Close</button></div></div>
+      <p id="homework-report-status" class="data-status" role="status"></p>
+      <div id="homework-report-content" hidden>
+        <div class="classes-filters"><label class="class-search-label">Search students<input id="homework-report-search" type="search" placeholder="Username or English level"></label><label>Status<select id="homework-report-filter"><option value="">All statuses</option><option value="not_started">Not started</option><option value="needs_practice">Needs practice</option><option value="completed">Completed</option><option value="completed_late">Completed late</option><option value="overdue">Overdue</option></select></label></div>
+        <p id="homework-report-count" class="data-status"></p>
+        <div id="homework-report-table" class="roster-table-wrap" hidden><table class="roster-table individual-table homework-table"><thead><tr><th scope="col">Student</th><th scope="col">Level</th><th scope="col">Status</th><th scope="col">Attempts</th><th scope="col">Latest result</th><th scope="col">Best result</th><th scope="col">Completed on</th><th scope="col">Last attempt</th></tr></thead><tbody id="homework-report-body"></tbody></table></div>
+        <p id="homework-report-empty" class="roster-empty" hidden></p>
+        <p class="muted individual-note">Only original recipients who remain actively enrolled are shown. Completion is based on the first qualifying attempt; a later lower score does not undo completion.</p>
+      </div>
+    </section>
+  </div>
+</section>
 <section id="module" hidden><div class="crumb" id="module-crumb"></div><div class="card"><div class="icon" id="module-icon"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned">Not yet implemented</span><p>This section will be connected in a future development phase. No live data or management operations are available here yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section>
-<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.5</footer></div></main></div>
+<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.6</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-client.js"></script>
 <script src="../auth.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const modules={overview:['▦','Overview',''],classroom:['🖥️','Live Classroom','Launch interactive presentations.'],classes:['👥','My Classes','View assigned classes and active enrolments.'],schedule:['📅','Schedule','Plan upcoming classroom lessons.'],library:['📚','Lesson Library','Explore teaching materials by level.'],homework:['📝','Homework','Assign lesson-based homework with deadlines, passing scores and feedback.'],challenges:['🏆','Live Challenges','Launch multiplayer games and view student rankings.'],audio:['🎧','Audio Library','Access original listening and pronunciation resources.'],results:['📊','Student Results','Review lesson progress, assessment performance and practice needs.']};
+const modules={overview:['▦','Overview',''],classroom:['🖥️','Live Classroom','Launch interactive presentations.'],classes:['👥','My Classes','View assigned classes and active enrolments.'],schedule:['📅','Schedule','Plan upcoming classroom lessons.'],library:['📚','Lesson Library','Explore teaching materials by level.'],homework:['📝','Homework','Publish learning activities, review completion and track deadlines.'],challenges:['🏆','Live Challenges','Launch multiplayer games and view student rankings.'],audio:['🎧','Audio Library','Access original listening and pronunciation resources.'],results:['📊','Student Results','Review lesson progress, assessment performance and practice needs.']};
 let activeUser=null, activeRole=null, generation=0, loggingOut=false;
 let monitoring=false, monitorTimer=null;
 const MONITOR_INTERVAL=30000;
@@ -185,7 +238,7 @@ async function checkAccess(){
   if(!profile||profile.id!==expectedUser||profile.role!==expectedRole)throw new Error('Account changed');
   await auth.validateAccountAccess(profile);
   if(ticket!==generation||loggingOut)return;
-  if(currentPage==='overview'||currentPage==='classes'||currentPage==='results')await loadClassOverview();
+  if(currentPage==='overview'||currentPage==='classes'||currentPage==='results'||currentPage==='homework')await loadClassOverview();
  }catch(error){
   if(ticket!==generation||loggingOut)return;
   hideApp();
@@ -204,26 +257,28 @@ function build(){
   card.append(textNode('div','icon',icon),stat,textNode('div','muted',label),textNode('p','muted',note));$('stats').append(card);
  }
  for(const target of ['featured','all-lessons'])for(const number of ['01','02']){const card=document.createElement('article');card.className='card lesson';card.innerHTML='<img src="../assets/home-furniture.webp" alt="Illustrated home and furniture"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · HOME &amp; FURNITURE</div><h3></h3><p>Interactive classroom presentation</p><a class="primary" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';card.querySelector('h3').textContent='Lesson '+number;card.querySelector('a').href='../a1-unit01-live'+number+'.html';$(target).append(card);}
- for(const key of ['classes','homework','challenges','audio','results','schedule']){const b=document.createElement('button');b.className='card tool';b.dataset.page=key;b.innerHTML='<div class="icon"></div><h3></h3><p></p><span class="planned">Planned</span>';b.querySelector('.icon').textContent=modules[key][0];b.querySelector('h3').textContent=modules[key][1];b.querySelector('p').textContent=modules[key][2];if(key==='classes'||key==='results')b.querySelector('.planned').textContent='Available';$('tools').append(b);}
+ for(const key of ['classes','homework','challenges','audio','results','schedule']){const b=document.createElement('button');b.className='card tool';b.dataset.page=key;b.innerHTML='<div class="icon"></div><h3></h3><p></p><span class="planned">Planned</span>';b.querySelector('.icon').textContent=modules[key][0];b.querySelector('h3').textContent=modules[key][1];b.querySelector('p').textContent=modules[key][2];if(key==='classes'||key==='results'||key==='homework')b.querySelector('.planned').textContent='Available';$('tools').append(b);}
 }
 function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('menu').setAttribute('aria-expanded','false');}
 function openPage(key){
  if(!activeUser||loggingOut||!Object.hasOwn(modules,key))return;
  if(key!=='classes')resetRoster();
  if(key!=='results'||currentPage!=='results')resetResults();
+ if(key!=='homework'||currentPage!=='homework')resetHomework();
  currentPage=key;const library=key==='classroom'||key==='library';
  $('overview').hidden=key!=='overview';$('library').hidden=!library;
- $('classes-page').hidden=key!=='classes';$('results-page').hidden=key!=='results';$('module').hidden=key==='overview'||key==='classes'||key==='results'||library;
+ $('classes-page').hidden=key!=='classes';$('results-page').hidden=key!=='results';$('homework-page').hidden=key!=='homework';$('module').hidden=key==='overview'||key==='classes'||key==='results'||key==='homework'||library;
  document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.page===key);if(b.dataset.page===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  if(library){$('library-title').textContent=modules[key][1];$('library-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}
  else if(key==='classes'||key==='overview'){if(classData){showClassStats();renderClasses();}loadClassOverview();}
  else if(key==='results'){resultStatus('Loading active classes...');loadClassOverview();}
+ else if(key==='homework'){homeworkStatus('Loading active classes...');loadClassOverview();}
  else{$('module-icon').textContent=modules[key][0];$('module-title').textContent=modules[key][1];$('module-description').textContent=modules[key][2];$('module-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}
  closeMenu();window.scrollTo(0,0);
 }
 function hideApp(){stopMonitoring();generation++;activeUser=null;activeRole=null;resetClassData();$('app').hidden=true;$('name').textContent='';$('role').textContent='';$('admin-link').hidden=true;}
 async function initialise(){loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';$('error').hidden=true;hideApp();const ticket=generation;$('loading').hidden=false;$('denied').hidden=true;try{if(!window.FluentStepsAuth||!window.supabaseClient)throw new Error('Authentication unavailable');const profile=await window.FluentStepsAuth.requireRole(['teacher','admin']);if(ticket!==generation)return;if(!profile)return;if(!['teacher','admin'].includes(profile.role))throw new Error('Access denied');activeUser=profile.id;activeRole=profile.role;setClassScope();$('name').textContent=profile.username;$('role').textContent=profile.role==='admin'?'Administrator':'Teacher';$('admin-link').hidden=profile.role!=='admin';$('loading').hidden=true;$('app').hidden=false;openPage('overview');startMonitoring();}catch(error){if(ticket!==generation)return;console.error('Teacher access check failed',error);hideApp();$('loading').hidden=true;$('denied').hidden=false;}}
-// Teacher Studio V1.5 — read-only class information from RLS-protected RPC.
+// Teacher Studio V1.6 — read-only class information from RLS-protected RPC.
 let currentPage='overview',classRequest=0,classLoading=false,classData=null;
 const classStatIds={
  total_classes:['stat-total','summary-total'],
@@ -241,7 +296,7 @@ function classMessage(message,kind=''){
  }
 }
 function classButtons(){
- syncResultsControls();
+ syncResultsControls();syncHomeworkControls();
  for(const id of ['refresh-overview','refresh-classes']){
   $(id).disabled=classLoading||loggingOut;
   $(id).textContent=classLoading?'Refreshing...':'↻ Refresh '+(id==='refresh-overview'?'statistics':'classes');
@@ -250,7 +305,7 @@ function classButtons(){
 function clearClassData(){
  resetRoster();
  classData=null;
- resetResults();
+ resetResults();resetHomework();
  for(const ids of Object.values(classStatIds))for(const id of ids)$(id).textContent='—';
  $('class-grid').replaceChildren();$('class-empty').hidden=true;$('class-empty').textContent='';
 }
@@ -284,6 +339,7 @@ function setClassScope(){
  $('classes-crumb').textContent='TEACHER STUDIO / '+title.toUpperCase();
  $('classes-description').textContent=admin?'Read-only view of academy classes and student rosters. Use the Admin Portal to manage them.':'View your assigned learning groups, enrolment capacity and active student rosters.';
  $('overview-scope').textContent=admin?'Academy-wide class statistics':'Your assigned class statistics';
+ $('homework-description').textContent=admin?'Publish homework and review completion across active academy classes.':'Publish homework and review completion for your assigned active classes.';
  $('results-description').textContent=admin?'Review student learning performance across active academy classes.':'Review learning performance for students in your assigned active classes.';
  for(const item of document.querySelectorAll('[data-page="classes"]')){
   if(item.classList.contains('nav')){
@@ -344,6 +400,7 @@ async function loadClassOverview(){
  const current=()=>ticket===generation&&request===classRequest&&uid===activeUser&&role===activeRole&&!loggingOut;
  classLoading=true;classButtons();classMessage('Refreshing class information...');
  if(currentPage==='results'&&!selectedResultsClass)resultStatus('Loading active classes...');
+ if(currentPage==='homework'&&!selectedHomeworkClass)homeworkStatus('Loading active classes...');
  try{
   const {data,error}=await window.supabaseClient.rpc('get_teacher_class_overview');
   if(!current())return;
@@ -355,7 +412,7 @@ async function loadClassOverview(){
   catch{const err=Error('Account access unavailable');err.code='42501';throw err;}
   if(!current())return;
   classData=validateClassData(data,role,uid);
-  showClassStats();classMessage('✓ Live database statistics','success-text');renderClasses();reconcileRoster();reconcileResults();
+  showClassStats();classMessage('✓ Live database statistics','success-text');renderClasses();reconcileRoster();reconcileResults();reconcileHomework();
  }catch(error){
   if(!current())return;
   const hadRoster=Boolean(selectedRosterClass);
@@ -368,6 +425,7 @@ async function loadClassOverview(){
   }
   classMessage('Unable to load class information. Please refresh and try again.','error-text');
   if(currentPage==='results')resultStatus('Unable to verify active classes. Please refresh and try again.','error-text');
+  if(currentPage==='homework')homeworkStatus('Unable to verify active classes. Please refresh and try again.','error-text');
  }finally{
   if(current()){classLoading=false;classButtons();}
  }
@@ -965,13 +1023,294 @@ $('individual-unit').addEventListener('change',()=>{
  individualUnit=$('individual-unit').value;renderIndividual();
 });
 
+// V1.6: verified homework publication and role-scoped reporting.
+const homeworkCatalogue=[
+ ['a1-unit01-vocabulary','Vocabulary','graded_lesson'],
+ ['a1-unit01-grammar','Grammar','graded_lesson'],
+ ['a1-unit01-listening','Listening','graded_lesson'],
+ ['a1-unit01-reading','Reading','graded_lesson'],
+ ['a1-unit01-writing','Writing','graded_lesson'],
+ ['a1-unit01-speaking','Speaking','practice_lesson'],
+ ['a1-unit01-assessment','Unit assessment','assessment']
+];
+const homeworkStatuses={not_started:'Not started',needs_practice:'Needs practice',completed:'Completed',completed_late:'Completed late',overdue:'Overdue'};
+let selectedHomeworkClass=null,homeworkData=null,homeworkRequest=0,homeworkLoading=false,homeworkView=0;
+let homeworkReportId=null,homeworkReportData=null,homeworkReportRequest=0,homeworkReportLoading=false;
+let homeworkPublishing=null,homeworkFormOpen=false,homeworkSuggestedTitle='';
+function homeworkEligible(id){return Boolean(id&&activeUser&&!loggingOut&&currentPage==='homework'&&classData?.classes.some(c=>c.id===id&&c.status==='active'));}
+function homeworkBusy(){return Boolean(homeworkPublishing&&homeworkPublishing.generation===generation);}
+function homeworkClass(){return classData?.classes.find(c=>c.id===selectedHomeworkClass&&c.status==='active');}
+function homeworkStatus(message='',kind=''){$('homework-status').textContent=message;$('homework-status').className='data-status '+kind;}
+function homeworkNotice(message='',kind=''){$('homework-notice').textContent=message;$('homework-notice').className='data-status '+kind;$('homework-notice').hidden=!message;}
+function homeworkFormStatus(message='',kind=''){$('homework-form-status').textContent=message;$('homework-form-status').className='data-status '+kind;}
+function homeworkReportStatus(message='',kind=''){$('homework-report-status').textContent=message;$('homework-report-status').className='data-status '+kind;}
+function homeworkActivity(id){const entry=homeworkCatalogue.find(a=>a[0]===id);if(entry)return 'A1 · Unit 01 — '+entry[1];const p=activityParts(id);return p.unitLabel+' — '+p.name;}
+function homeworkRequirement(h){return h.activity_type==='practice_lesson'?h.required_practice_tasks+' practice tasks':'At least 80%';}
+function homeworkDate(value){return value?new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value)):'—';}
+function localInputDate(date){const pad=n=>String(n).padStart(2,'0');return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+'T'+pad(date.getHours())+':'+pad(date.getMinutes());}
+function syncHomeworkControls(){
+ const eligible=homeworkEligible(selectedHomeworkClass),busy=homeworkBusy(),ready=eligible&&Boolean(homeworkData)&&!homeworkLoading&&!classLoading&&!busy;
+ $('homework-refresh').disabled=!activeUser||loggingOut||classLoading||homeworkLoading||busy;
+ $('homework-refresh').textContent=classLoading||homeworkLoading?'Refreshing...':'↻ Refresh homework';
+ $('homework-class').disabled=!activeUser||loggingOut||classLoading||busy||!classData?.classes.some(c=>c.status==='active');
+ $('homework-create').disabled=!ready||homeworkFormOpen||!(homeworkClass()?.active_enrolments>0);
+ $('homework-search').disabled=!ready;$('homework-filter').disabled=!ready;
+ $('homework-publish').disabled=!ready||!homeworkFormOpen||!(homeworkClass()?.active_enrolments>0);
+ $('homework-publish').textContent=busy?'Publishing…':'Publish homework';
+ $('homework-cancel').disabled=busy;
+ for(const id of ['homework-activity','homework-title','homework-due','homework-instructions'])$(id).disabled=busy||!eligible;
+ $('homework-report-refresh').disabled=!ready||!homeworkReportId||homeworkReportLoading;
+ $('homework-report-refresh').textContent=homeworkReportLoading?'Refreshing...':'↻ Refresh report';
+ $('homework-report-search').disabled=!homeworkReportData||homeworkReportLoading;
+ $('homework-report-filter').disabled=!homeworkReportData||homeworkReportLoading;
+ for(const b of $('homework-grid').querySelectorAll('[data-homework-report]')){
+  const open=b.dataset.homeworkReport===homeworkReportId;b.textContent=open?'Hide results':'View results';b.setAttribute('aria-expanded',String(open));b.disabled=!ready;
+ }
+}
+function clearHomeworkReportContent(){
+ homeworkReportData=null;$('homework-report-content').hidden=true;$('homework-report-body').replaceChildren();$('homework-report-table').hidden=true;$('homework-report-empty').hidden=true;$('homework-report-count').textContent='';
+}
+function resetHomeworkReport(focus=false){
+ const old=homeworkReportId;homeworkReportRequest++;homeworkReportId=null;homeworkReportLoading=false;clearHomeworkReportContent();
+ $('homework-report').hidden=true;$('homework-report-title').textContent='';$('homework-report-meta').textContent='';$('homework-report-search').value='';$('homework-report-filter').value='';homeworkReportStatus();syncHomeworkControls();
+ if(focus&&old)Array.from($('homework-grid').querySelectorAll('[data-homework-report]')).find(b=>b.dataset.homeworkReport===old)?.focus();
+}
+function resetHomeworkForm(focus=false){
+ homeworkFormOpen=false;homeworkSuggestedTitle='';$('homework-form-panel').hidden=true;$('homework-form').reset();$('homework-form-meta').textContent='';$('homework-requirement').textContent='Select an activity to see its completion requirement.';homeworkFormStatus();syncHomeworkControls();
+ if(focus)$('homework-create').focus();
+}
+function clearHomeworkContent(){
+ homeworkData=null;$('homework-content').hidden=true;$('homework-grid').replaceChildren();$('homework-empty').hidden=true;$('homework-filter-status').textContent='';
+ for(const id of ['homework-total','homework-tasks','homework-completed','homework-overdue'])$(id).textContent='—';
+ homeworkReportRequest++;homeworkReportLoading=false;clearHomeworkReportContent();$('homework-report').hidden=true;syncHomeworkControls();
+}
+function resetHomework(){
+ homeworkView++;homeworkRequest++;homeworkLoading=false;selectedHomeworkClass=null;resetHomeworkReport();resetHomeworkForm();clearHomeworkContent();
+ const blank=textNode('option','','Select an active class');blank.value='';$('homework-class').replaceChildren(blank);$('homework-class').value='';
+ $('homework-search').value='';$('homework-filter').value='';homeworkStatus();homeworkNotice();syncHomeworkControls();
+}
+function validateHomeworkClass(data,role,id){
+ const c=data?.class;if(!data||data.scope!==(role==='admin'?'academy':'assigned')||!c||c.id!==id||c.status!=='active'||typeof c.name!=='string'||typeof c.level!=='string')throw Error('Invalid homework scope');
+}
+function validateHomeworkAssignment(h,classId){
+ if(!h||typeof h.id!=='string'||!h.id||h.class_id!==classId||typeof h.title!=='string'||!h.title.trim()||typeof h.activity_id!=='string'||!h.activity_id||
+  !['graded_lesson','practice_lesson','assessment'].includes(h.activity_type)||
+  (h.instructions!==null&&typeof h.instructions!=='string')||!validTimestamp(h.assigned_at)||!h.assigned_at||!validTimestamp(h.due_at)||!h.due_at||Date.parse(h.due_at)<=Date.parse(h.assigned_at)||
+  (h.activity_type==='practice_lesson'?(!nonnegativeInt(h.required_practice_tasks)||h.required_practice_tasks<1||h.required_practice_tasks>1000):h.required_practice_tasks!==null))throw Error('Invalid assignment');
+ return h;
+}
+function validateHomeworkOverview(data,role,id){
+ validateHomeworkClass(data,role,id);
+ if(!Array.isArray(data.assignments)||data.assignment_count!==data.assignments.length)throw Error('Invalid assignment list');
+ const ids=new Set();
+ for(const h of data.assignments){
+  validateHomeworkAssignment(h,id);
+  if(ids.has(h.id)||!nonnegativeInt(h.recipient_count)||!h.stats||!nonnegativeInt(h.stats.active_recipients)||h.stats.active_recipients>h.recipient_count)throw Error('Invalid recipient counts');
+  for(const key of Object.keys(homeworkStatuses))if(!nonnegativeInt(h.stats[key]))throw Error('Invalid homework count');
+  if(Object.keys(homeworkStatuses).reduce((sum,key)=>sum+h.stats[key],0)!==h.stats.active_recipients)throw Error('Inconsistent homework counts');
+  ids.add(h.id);
+ }
+ return data;
+}
+function validateHomeworkReport(data,role,classId,id){
+ validateHomeworkClass(data,role,classId);const h=validateHomeworkAssignment(data.assignment,classId);
+ if(h.id!==id||!Array.isArray(data.students)||!nonnegativeInt(data.recipient_count)||data.student_count!==data.students.length||data.student_count>data.recipient_count)throw Error('Invalid homework report');
+ const ids=new Set();
+ for(const s of data.students){
+  if(!s||s.assignment_id!==id||typeof s.student_id!=='string'||!s.student_id||ids.has(s.student_id)||typeof s.username!=='string'||!s.username.trim()||
+   (s.current_level!==null&&typeof s.current_level!=='string')||!Object.hasOwn(homeworkStatuses,s.status)||!nonnegativeInt(s.attempt_count)||
+   !validPercentage(s.latest_percentage)||!validPercentage(s.best_percentage)||!validTimestamp(s.completed_at)||!validTimestamp(s.last_attempt_at)||
+   typeof s.is_late!=='boolean'||typeof s.is_overdue!=='boolean')throw Error('Invalid recipient result');
+  for(const k of ['latest_practice_tasks','best_practice_tasks'])if(s[k]!==null&&!nonnegativeInt(s[k]))throw Error('Invalid practice result');
+  const complete=s.status==='completed'||s.status==='completed_late';
+  if(s.is_late!==(s.status==='completed_late')||s.is_overdue!==(s.status==='overdue')||complete!==Boolean(s.completed_at)||
+   (s.attempt_count===0&&(s.latest_percentage!==null||s.best_percentage!==null||s.latest_practice_tasks!==null||s.best_practice_tasks!==null||s.last_attempt_at!==null||complete))||
+   (s.attempt_count>0&&!s.last_attempt_at)||(s.status==='not_started'&&s.attempt_count!==0)||(s.status==='needs_practice'&&s.attempt_count===0)||
+   (h.activity_type==='practice_lesson'&&(s.latest_percentage!==null||s.best_percentage!==null)))throw Error('Inconsistent homework result');
+  ids.add(s.student_id);
+ }
+ return data;
+}
+async function homeworkRPC(name,args,current,uid,role){
+ let result;try{result=await window.supabaseClient.rpc(name,args);}catch(error){result={data:null,error};}
+ if(!current())return null;
+ try{const profile=await window.FluentStepsAuth.getProfile();if(!current())return null;if(!profile||profile.id!==uid||profile.role!==role)throw Error('Account changed');await window.FluentStepsAuth.validateAccountAccess(profile);}
+ catch{if(current())await denyRosterSession();return null;}
+ if(!current())return null;
+ if(result?.error)throw result.error;return result?.data;
+}
+function homeworkCard(h){
+ const card=textNode('article','card homework-card'),top=textNode('div','result-title');
+ const past=Date.parse(h.due_at)<Date.now();
+ top.append(textNode('span','tag',homeworkActivity(h.activity_id)),textNode('span','class-tag '+(past?'archived':'active'),past?'Deadline passed':'Upcoming deadline'));
+ card.append(top,textNode('h3','',h.title),textNode('p','muted','Due: '+homeworkDate(h.due_at)),textNode('p','muted','Requirement: '+homeworkRequirement(h)));
+ if(h.instructions)card.append(textNode('p','homework-details',h.instructions));
+ const stats=h.stats,done=stats.completed+stats.completed_late,rate=stats.active_recipients?Math.round(done/stats.active_recipients*100):null;
+ const counts=textNode('div','homework-counts');
+ for(const [name,value] of [['Active recipients',stats.active_recipients],['On time',stats.completed],['Completed late',stats.completed_late],['Not started',stats.not_started],['Needs practice',stats.needs_practice],['Overdue',stats.overdue]]){
+  const cell=textNode('div');cell.append(textNode('strong','',numberLabel(value)),textNode('span','',name));counts.append(cell);
+ }
+ card.append(counts);const meter=textNode('div','class-meter homework-meter'),fill=textNode('span');fill.style.width=(rate??0)+'%';meter.setAttribute('role','img');meter.setAttribute('aria-label',rate===null?'No active recipients':rate+'% completed');meter.append(fill);
+ card.append(meter,textNode('p','muted',rate===null?'No active recipients':done+' of '+stats.active_recipients+' completed · '+rate+'%'));
+ if(h.recipient_count!==stats.active_recipients)card.append(textNode('p','muted',h.recipient_count+' original recipients; '+stats.active_recipients+' currently active.'));
+ card.append(textNode('p','homework-date','Published: '+homeworkDate(h.assigned_at)));
+ const b=textNode('button','outline homework-report-toggle','View results');b.type='button';b.dataset.homeworkReport=h.id;b.setAttribute('aria-controls','homework-report');b.addEventListener('click',()=>openHomeworkReport(h.id));card.append(b);return card;
+}
+function renderHomework(){
+ if(!homeworkData||!homeworkEligible(selectedHomeworkClass))return;
+ const all=homeworkData.assignments,q=$('homework-search').value.trim().toLowerCase(),filter=$('homework-filter').value,now=Date.now();
+ const rows=all.filter(h=>[h.title,h.activity_id,homeworkActivity(h.activity_id)].some(v=>v.toLowerCase().includes(q))&&(!filter||(filter==='open'&&Date.parse(h.due_at)>=now)||(filter==='past'&&Date.parse(h.due_at)<now)));
+ const total=k=>all.reduce((a,h)=>a+h.stats[k],0);
+ $('homework-total').textContent=numberLabel(all.length);$('homework-tasks').textContent=numberLabel(total('active_recipients'));$('homework-completed').textContent=numberLabel(total('completed')+total('completed_late'));$('homework-overdue').textContent=numberLabel(total('overdue'));
+ $('homework-grid').replaceChildren(...rows.map(homeworkCard));$('homework-filter-status').textContent=rows.length+' of '+all.length+' assignments shown';
+ $('homework-empty').hidden=rows.length!==0;$('homework-empty').textContent=rows.length?'':all.length?'No homework matches your search or deadline filter.':'No homework has been published for this class.';
+ $('homework-content').hidden=false;homeworkStatus('✓ Homework updated from database','success-text');syncHomeworkControls();
+}
+async function loadHomework(){
+ const id=selectedHomeworkClass;if(!homeworkEligible(id)||homeworkLoading||homeworkBusy())return;
+ const ticket=generation,request=++homeworkRequest,uid=activeUser,role=activeRole;
+ const current=()=>ticket===generation&&request===homeworkRequest&&uid===activeUser&&role===activeRole&&selectedHomeworkClass===id&&homeworkEligible(id);
+ homeworkLoading=true;clearHomeworkContent();homeworkStatus('Loading homework...');
+ try{
+  const data=await homeworkRPC('get_teacher_homework_overview',{p_class_id:id},current,uid,role);if(!current())return;
+  homeworkData=validateHomeworkOverview(data,role,id);renderHomework();
+  if(homeworkReportId){if(homeworkData.assignments.some(h=>h.id===homeworkReportId))loadHomeworkReport();else resetHomeworkReport();}
+ }catch(error){
+  if(!current())return;clearHomeworkContent();resetHomeworkReport();resetHomeworkForm();
+  if(error?.code==='42501'){resetHomework();homeworkNotice('Class access denied or class unavailable. Refresh to verify your classes.','error-text');return;}
+  homeworkStatus('Unable to load homework. Please refresh and try again.','error-text');
+ }finally{if(current()){homeworkLoading=false;syncHomeworkControls();}}
+}
+function reconcileHomework(){
+ if(currentPage!=='homework'||!classData)return;
+ const classes=classData.classes.filter(c=>c.status==='active').sort((a,b)=>a.name.localeCompare(b.name,'en-GB'));
+ if(selectedHomeworkClass&&!classes.some(c=>c.id===selectedHomeworkClass)){resetHomework();homeworkNotice('The selected class is no longer active or available to your account.','error-text');}
+ const blank=textNode('option','','Select an active class');blank.value='';
+ $('homework-class').replaceChildren(blank);
+ for(const c of classes){const o=textNode('option','',c.name+' · '+c.level);o.value=c.id;$('homework-class').append(o);}
+ $('homework-class').value=selectedHomeworkClass||'';
+ if(selectedHomeworkClass){
+  if(homeworkFormOpen)$('homework-form-meta').textContent=homeworkClass().name+' · '+homeworkClass().active_enrolments+' active enrolments';
+  if(!homeworkBusy())loadHomework();
+ }else homeworkStatus(classes.length?'Select an active class to view or publish homework.':'No active classes available to your account.');
+ syncHomeworkControls();
+}
+function chooseHomeworkClass(){
+ const id=$('homework-class').value;if(homeworkBusy())return;
+ homeworkView++;homeworkRequest++;homeworkLoading=false;selectedHomeworkClass=null;resetHomeworkReport();resetHomeworkForm();clearHomeworkContent();homeworkNotice();
+ $('homework-search').value='';$('homework-filter').value='';
+ if(!homeworkEligible(id)){$('homework-class').value='';homeworkStatus('Select an active class to view or publish homework.');syncHomeworkControls();return;}
+ selectedHomeworkClass=id;loadHomework();
+}
+function openHomeworkForm(){
+ if(!homeworkEligible(selectedHomeworkClass)||!homeworkData||homeworkLoading||classLoading||homeworkBusy()||!(homeworkClass()?.active_enrolments>0))return;
+ resetHomeworkForm();homeworkNotice();homeworkFormOpen=true;
+ $('homework-form-meta').textContent=homeworkClass().name+' · '+homeworkClass().active_enrolments+' active enrolments';
+ $('homework-due').min=localInputDate(new Date());$('homework-due').value=localInputDate(new Date(Date.now()+7*86400000));
+ $('homework-form-panel').hidden=false;syncHomeworkControls();$('homework-form-title').focus();$('homework-form-panel').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function updateHomeworkActivity(){
+ const a=homeworkCatalogue.find(x=>x[0]===$('homework-activity').value);
+ $('homework-requirement').textContent=a?(a[2]==='practice_lesson'?'Completion requirement: 20 practice tasks.':'Completion requirement: at least 80%.'):'Select an activity to see its completion requirement.';
+ const title=$('homework-title');const suggestion=a?'Unit 01 — '+a[1]:'';
+ if(!title.value.trim()||title.value===homeworkSuggestedTitle)title.value=suggestion;homeworkSuggestedTitle=suggestion;
+}
+async function publishHomework(event){
+ event.preventDefault();
+ const id=selectedHomeworkClass;
+ if(!homeworkFormOpen||!homeworkEligible(id)||!homeworkData||homeworkLoading||classLoading||homeworkBusy()||!(homeworkClass()?.active_enrolments>0))return;
+ const activity=homeworkCatalogue.find(a=>a[0]===$('homework-activity').value),title=$('homework-title').value.trim(),instructions=$('homework-instructions').value.trim(),raw=$('homework-due').value,due=new Date(raw);
+ if(!activity){homeworkFormStatus('Choose a learning activity.','error-text');return;}
+ if(!title||title.length>120||instructions.length>1000){homeworkFormStatus('Enter a title of 1–120 characters and instructions of at most 1,000 characters.','error-text');return;}
+ if(!raw||!Number.isFinite(due.getTime())||due.getTime()<=Date.now()||localInputDate(due)!==raw){homeworkFormStatus('Choose a valid future deadline in your local time zone.','error-text');return;}
+ const operation={generation,uid:activeUser,role:activeRole,view:homeworkView,id};homeworkPublishing=operation;
+ const current=()=>homeworkPublishing===operation&&generation===operation.generation&&activeUser===operation.uid&&activeRole===operation.role&&!loggingOut;
+ const visible=()=>current()&&homeworkView===operation.view&&selectedHomeworkClass===id&&homeworkEligible(id);
+ syncHomeworkControls();homeworkFormStatus('Publishing homework...');
+ try{
+  // Recheck identity before sending a write as well as after receiving it.
+  try{
+   const profile=await window.FluentStepsAuth.getProfile();
+   if(!current())return;
+   if(!profile||profile.id!==operation.uid||profile.role!==operation.role)throw Error('Account changed');
+   await window.FluentStepsAuth.validateAccountAccess(profile);
+  }catch{if(current())await denyRosterSession();return;}
+  if(!current())return;
+  const data=await homeworkRPC('create_homework_assignment',{p_class_id:id,p_activity_id:activity[0],p_title:title,p_due_at:due.toISOString(),p_instructions:instructions||null},current,operation.uid,operation.role);
+  if(!current())return;
+  if(!data||!nonnegativeInt(data.recipient_count)||data.recipient_count<1)throw Error('Invalid publication response');
+  const h=validateHomeworkAssignment(data.assignment,id);
+  if(h.activity_id!==activity[0]||h.activity_type!==activity[2])throw Error('Unexpected published activity');
+  if(visible()){resetHomeworkForm();homeworkNotice('✓ Published: '+h.title+' · '+data.recipient_count+' recipients.','success-text');}
+ }catch(error){
+  if(!visible())return;
+  if(error?.code==='42501'){resetHomework();homeworkNotice('Class access denied or class unavailable. Refresh your classes.','error-text');}
+  else if(error?.code==='23505')homeworkFormStatus('This class already has open homework for this activity.','error-text');
+  else if(error?.code==='22023')homeworkFormStatus('Homework was not published. Check the activity, deadline, title and active enrolments.','error-text');
+  else homeworkFormStatus('Publication could not be confirmed. Refresh homework before trying again to avoid duplicates.','error-text');
+ }finally{
+  if(homeworkPublishing===operation){homeworkPublishing=null;syncHomeworkControls();if(generation===operation.generation&&activeUser===operation.uid&&!loggingOut&&currentPage==='homework'&&homeworkEligible(selectedHomeworkClass))loadHomework();}
+ }
+}
+function renderHomeworkReport(){
+ if(!homeworkReportData||!homeworkEligible(selectedHomeworkClass))return;
+ const d=homeworkReportData,h=d.assignment,q=$('homework-report-search').value.trim().toLowerCase(),f=$('homework-report-filter').value;
+ const all=d.students,rows=all.filter(s=>(!f||s.status===f)&&[s.username,s.current_level].some(v=>String(v??'').toLowerCase().includes(q)));
+ $('homework-report-title').textContent=h.title;
+ $('homework-report-meta').textContent=d.class.name+' · '+homeworkActivity(h.activity_id)+' · Requirement: '+homeworkRequirement(h)+' · Due: '+homeworkDate(h.due_at);
+ $('homework-report-count').textContent=rows.length+' of '+all.length+' active recipients shown · '+d.recipient_count+' originally assigned';
+ const body=$('homework-report-body');body.replaceChildren();
+ const label=(s,which)=>h.activity_type==='practice_lesson'?(s[which+'_practice_tasks']===null?'—':s[which+'_practice_tasks']+' / '+h.required_practice_tasks+' tasks'):percentLabel(s[which+'_percentage']);
+ for(const s of rows){
+  const tr=textNode('tr'),status=textNode('td');status.append(textNode('span','class-tag homework-badge '+s.status,homeworkStatuses[s.status]));
+  tr.append(textNode('td','',s.username),textNode('td','',s.current_level||'—'),status,textNode('td','',numberLabel(s.attempt_count)),textNode('td','',label(s,'latest')),textNode('td','',label(s,'best')),textNode('td','',homeworkDate(s.completed_at)),textNode('td','',homeworkDate(s.last_attempt_at)));body.append(tr);
+ }
+ $('homework-report-table').hidden=rows.length===0;$('homework-report-empty').hidden=rows.length!==0;$('homework-report-empty').textContent=rows.length?'':all.length?'No recipients match your search or status.':'No original recipients are currently actively enrolled.';
+ $('homework-report-content').hidden=false;$('homework-report').hidden=false;homeworkReportStatus('✓ Homework results updated from database','success-text');syncHomeworkControls();
+}
+function openHomeworkReport(id){
+ if(!homeworkEligible(selectedHomeworkClass)||!homeworkData||homeworkLoading||homeworkBusy()||!homeworkData.assignments.some(h=>h.id===id))return;
+ if(homeworkReportId===id){resetHomeworkReport(true);return;}
+ resetHomeworkReport();homeworkReportId=id;loadHomeworkReport();$('homework-report-title').focus();$('homework-report').scrollIntoView({block:'start',behavior:'smooth'});
+}
+async function loadHomeworkReport(){
+ const id=homeworkReportId,classId=selectedHomeworkClass;
+ const h=homeworkData?.assignments.find(a=>a.id===id);
+ if(!h||!homeworkEligible(classId)||homeworkReportLoading||homeworkBusy())return;
+ const ticket=generation,request=++homeworkReportRequest,uid=activeUser,role=activeRole;
+ const current=()=>ticket===generation&&request===homeworkReportRequest&&uid===activeUser&&role===activeRole&&homeworkReportId===id&&selectedHomeworkClass===classId&&homeworkEligible(classId);
+ homeworkReportLoading=true;clearHomeworkReportContent();$('homework-report-title').textContent=h.title;$('homework-report-meta').textContent=homeworkData.class.name+' · '+homeworkActivity(h.activity_id);$('homework-report').hidden=false;homeworkReportStatus('Loading homework results...');syncHomeworkControls();
+ try{
+  const data=await homeworkRPC('get_teacher_homework_report',{p_class_id:classId,p_assignment_id:id},current,uid,role);if(!current())return;
+  homeworkReportData=validateHomeworkReport(data,role,classId,id);renderHomeworkReport();
+ }catch(error){
+  if(!current())return;clearHomeworkReportContent();
+  if(error?.code==='42501'){resetHomeworkReport();clearHomeworkContent();homeworkNotice('Homework access denied or assignment unavailable. Refresh your homework.','error-text');return;}
+  homeworkReportStatus('Unable to load homework results. Refresh the report and try again.','error-text');
+ }finally{if(current()){homeworkReportLoading=false;syncHomeworkControls();}}
+}
+for(const a of homeworkCatalogue){const o=textNode('option','','A1 · Unit 01 — '+a[1]);o.value=a[0];$('homework-activity').append(o);}
+$('homework-timezone').textContent='Dates and deadlines use your local time zone ('+(Intl.DateTimeFormat().resolvedOptions().timeZone||'browser local time')+').';
+$('homework-class').addEventListener('change',chooseHomeworkClass);
+$('homework-refresh').addEventListener('click',()=>{homeworkNotice();loadClassOverview();});
+$('homework-create').addEventListener('click',openHomeworkForm);
+$('homework-cancel').addEventListener('click',()=>{if(!homeworkBusy())resetHomeworkForm(true);});
+$('homework-activity').addEventListener('change',updateHomeworkActivity);
+$('homework-form').addEventListener('submit',publishHomework);
+$('homework-search').addEventListener('input',renderHomework);
+$('homework-filter').addEventListener('change',renderHomework);
+$('homework-report-refresh').addEventListener('click',loadHomeworkReport);
+$('homework-report-close').addEventListener('click',()=>resetHomeworkReport(true));
+$('homework-report-search').addEventListener('input',renderHomeworkReport);
+$('homework-report-filter').addEventListener('change',renderHomeworkReport);
+
 $('refresh-overview').addEventListener('click',loadClassOverview);
 $('refresh-classes').addEventListener('click',loadClassOverview);
 $('class-search').addEventListener('input',renderClasses);
 $('class-status-filter').addEventListener('change',renderClasses);
 
 build();document.addEventListener('click',event=>{const b=event.target.closest('[data-page]');if(b)openPage(b.dataset.page);});$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open));});$('overlay').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-$('logout').addEventListener('click',async()=>{if(loggingOut)return;loggingOut=true;classRequest++;classLoading=false;clearClassData();classButtons();$('logout').disabled=true;$('logout').textContent='Logging out…';try{await window.FluentStepsAuth.logout();}catch(error){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';classButtons();if(currentPage==='classes'||currentPage==='overview'||currentPage==='results')loadClassOverview();}});
+$('logout').addEventListener('click',async()=>{if(loggingOut)return;loggingOut=true;classRequest++;classLoading=false;clearClassData();classButtons();$('logout').disabled=true;$('logout').textContent='Logging out…';try{await window.FluentStepsAuth.logout();}catch(error){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';classButtons();if(currentPage==='classes'||currentPage==='overview'||currentPage==='results'||currentPage==='homework')loadClassOverview();}});
 if(window.supabaseClient)window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(activeUser&&(!session||session.user.id!==activeUser))){hideApp();location.replace('../login.html');}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAccess();});window.addEventListener('focus',checkAccess);
 window.addEventListener('pagehide',hideApp);window.addEventListener('pageshow',event=>{if(event.persisted)initialise();});initialise();
