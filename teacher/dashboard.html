@@ -45,6 +45,49 @@
 .sc-danger{color:#991b1b;border-color:#fecaca}
 #sc-submit.sc-danger{background:#b91c1c;color:white}
 @media(max-width:600px){.sc-range label,.sc-range button{flex:1 1 100%}}
+/* Live Challenges */
+.ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.ch-form{display:grid;grid-template-columns:1.2fr 1.2fr 0.6fr auto;gap:12px;align-items:end}
+.ch-form label{display:grid;gap:7px;min-width:0;font-size:12px;font-weight:bold;color:var(--muted)}
+.ch-form select,.ch-form input{width:100%;min-width:0;border:1px solid var(--border);border-radius:9px;padding:11px 12px;color:#1e293b;background:white;font:inherit;font-size:14px}
+.ch-form .primary{white-space:nowrap;min-height:43px}
+.ch-room-card{display:flex;flex-direction:column;gap:12px}
+.ch-room-card h3,.ch-room-card p{margin:0;overflow-wrap:anywhere}
+.ch-room-card .actions{margin-top:auto}
+.ch-code-small{font:700 22px/1.2 Arial,sans-serif;letter-spacing:3px;color:var(--dark)}
+.ch-lobby-code{background:#eef2ff;border:1px solid #c7d2fe;border-radius:15px;text-align:center;padding:24px;margin:12px 0 18px}
+.ch-lobby-code strong{display:block;font-size:clamp(34px,6vw,60px);letter-spacing:0.14em;line-height:1.25;color:var(--dark);margin:7px 0;overflow-wrap:anywhere;user-select:all}
+.ch-lobby-code p{margin:8px 0 0;color:#4338ca}
+.ch-room-panel{margin-bottom:20px;scroll-margin-top:16px}
+.ch-player-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.ch-player{border:1px solid var(--border);border-radius:20px;padding:7px 12px;background:#f8fafc;color:#334155;overflow-wrap:anywhere;max-width:100%}
+.ch-question{border:1px solid #c7d2fe;background:#f8faff;border-radius:13px;padding:20px;margin:12px 0 18px}
+.ch-question h3{margin:14px 0 18px;font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.ch-question-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ch-timer{font-size:22px;font-weight:bold;font-variant-numeric:tabular-nums;color:#4338ca}
+.ch-timer.danger{color:#b91c1c}
+.ch-timer-bar{height:8px;border-radius:10px;background:#e2e8f0;overflow:hidden;margin:12px 0}
+.ch-timer-bar>span{display:block;height:100%;width:0;background:#4f46e5;transition:width .2s linear}
+.ch-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ch-option{display:flex;align-items:center;gap:11px;border:1px solid #dbe3ee;border-radius:11px;background:white;padding:15px;min-width:0;overflow-wrap:anywhere}
+.ch-option>span:first-child{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;flex-shrink:0;background:#eef2ff;color:#4338ca;font-weight:bold}
+.ch-option.correct{background:#dcfce7;border-color:#86efac;color:#166534;font-weight:bold}
+.ch-option.correct>span:first-child{background:#15803d;color:white}
+.ch-answer-note{margin-top:13px;background:#ecfdf5;border-radius:10px;padding:13px;color:#166534;line-height:1.55}
+.ch-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ch-danger{color:#991b1b;border-color:#fecaca}
+.ch-rank-table{min-width:470px}
+.ch-rank-table td:first-child{font-size:17px;color:var(--purple)}
+.ch-rank-table td:last-child{font-weight:bold;font-variant-numeric:tabular-nums}
+.ch-history-card{margin-top:20px}
+.ch-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding:13px 0}
+.ch-history-row:last-child{border-bottom:0}
+.ch-history-row strong{display:block;overflow-wrap:anywhere}
+.ch-history-row p{margin:4px 0 0;font-size:12px;overflow-wrap:anywhere}
+.ch-history-row .outline{flex-shrink:0}
+.ch-history-report{margin-top:18px}
+@media(max-width:1100px){.ch-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.ch-grid,.ch-options,.ch-form{grid-template-columns:1fr}.ch-question{padding:15px}.ch-history-row{flex-wrap:wrap}.ch-controls button{flex:1}.ch-room-panel .actions{width:100%}}
 </style>
 </head>
 <body>
@@ -52,7 +95,7 @@
 <section id="denied" class="status" hidden><article><img src="../assets/logo.svg" alt="FluentSteps"><h2>Teacher access unavailable</h2><p>This workspace requires a verified teacher or administrator account.</p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></article></section>
 <div id="app" hidden>
 <div id="overlay" class="overlay"></div>
-<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.7<br>Small steps. Big progress.</footer></aside>
+<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.8<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><div><button id="menu" class="outline menu" aria-label="Toggle navigation" aria-expanded="false">☰</button> <strong>Teaching Workspace</strong></div><div class="actions"><span id="role" class="role"></span><a id="admin-link" class="outline" href="../admin/dashboard.html" hidden>Admin Portal</a><button id="logout" class="outline">Log out</button></div></header>
 <div class="content"><p id="error" class="error" role="alert" hidden></p>
 <section id="overview"><div class="crumb">TEACHER STUDIO / OVERVIEW</div><div class="hero"><h1>Ready to teach, <span id="name"></span>?</h1><p>Make every lesson an opportunity to speak. Launch your classroom, guide practice and help students build confidence.</p></div>
@@ -287,8 +330,80 @@
     </div>
   </section>
 </section>
+<section id="challenges-page" hidden>
+    <div class="crumb">TEACHER STUDIO / LIVE CHALLENGES</div>
+    <div class="classes-toolbar">
+        <div><h1>Live Challenges</h1><p id="ch-description">Host timed multiplayer quizzes for your active classes.</p></div>
+        <button id="ch-refresh" type="button" class="outline">↻ Refresh challenges</button>
+    </div>
+    <p id="ch-status" class="data-status" role="status"></p>
+    <section class="card" id="ch-create-panel">
+        <h2 class="section-title">Create a challenge</h2>
+        <form id="ch-create-form" class="ch-form">
+            <label>Class<select id="ch-class" required><option value="">Select class</option></select></label>
+            <label>Quiz<select id="ch-quiz" required><option value="">Select quiz</option></select></label>
+            <label>Seconds per question<input id="ch-time" type="number" min="5" max="120" value="20" required></label>
+            <button type="submit" class="primary" id="ch-create" disabled>+ Create lobby</button>
+        </form>
+        <p id="ch-create-note" class="data-status">Select a class and quiz.</p>
+    </section>
+    <h2 class="section-title" style="margin-top:24px">Open challenges</h2>
+    <div id="ch-open" class="ch-grid"></div>
+    <section id="ch-room" class="card ch-room-panel" hidden>
+        <div class="classes-toolbar roster-toolbar">
+            <div><div id="ch-room-badge" class="tag"></div><h2 id="ch-room-title" tabindex="-1"></h2><p id="ch-room-meta" class="muted"></p></div>
+            <div class="actions"><button id="ch-room-refresh" class="outline" type="button">↻ Refresh room</button><button id="ch-room-close" class="outline" type="button">Close room view</button></div>
+        </div>
+        <p id="ch-room-status" class="data-status" role="status"></p>
+        <div id="ch-room-content" hidden>
+            <div id="ch-lobby" hidden>
+                <div class="ch-lobby-code"><span class="tag">JOINING CODE</span><strong id="ch-room-code"></strong><button id="ch-copy" class="outline" type="button">Copy code</button><p>Students enter this code in their Student Portal.</p></div>
+                <div class="roster-summary"><span>Joined students</span><strong id="ch-player-count">0</strong></div>
+                <div id="ch-players" class="ch-player-list"></div>
+                <p id="ch-lobby-help" class="muted">Wait for students to join, then start the challenge.</p>
+            </div>
+            <div id="ch-question" class="ch-question" hidden>
+                <div class="ch-question-head">
+                    <div class="tag" id="ch-question-number"></div>
+                    <div id="ch-timer" class="ch-timer"></div>
+                </div>
+                <div id="ch-timer-bar" class="ch-timer-bar" aria-hidden="true"><span id="ch-timer-fill"></span></div>
+                <p class="muted" id="ch-answer-count"></p>
+                <h3 id="ch-prompt"></h3>
+                <div id="ch-options" class="ch-options"></div>
+                <div id="ch-explanation" class="ch-answer-note" hidden></div>
+            </div>
+            <section id="ch-ranking" hidden>
+                <h3 id="ch-ranking-title">Leaderboard</h3>
+                <div class="roster-table-wrap">
+                    <table class="roster-table ch-rank-table">
+                        <thead><tr><th scope="col">Rank</th><th scope="col">Student</th><th scope="col">Correct</th><th scope="col">Answered</th><th scope="col">Points</th></tr></thead>
+                        <tbody id="ch-rank-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            <div class="ch-controls">
+                <button id="ch-start" class="primary" type="button" hidden>Start challenge</button>
+                <button id="ch-reveal" class="primary" type="button" hidden>Reveal answer</button>
+                <button id="ch-next" class="primary" type="button" hidden>Next question</button>
+                <button id="ch-finish" class="primary" type="button" hidden>Finish challenge</button>
+                <button id="ch-cancel" class="outline ch-danger" type="button" hidden>Cancel challenge</button>
+            </div>
+            <p id="ch-action-status" class="data-status" role="status"></p>
+        </div>
+    </section>
+    <section class="card ch-history-card">
+        <div class="classes-toolbar"><div><h2>Challenge history</h2><p class="muted">Latest 50 completed or cancelled challenges.</p></div></div>
+        <div id="ch-history"></div>
+        <section class="ch-history-report" id="ch-history-report" hidden>
+            <div class="classes-toolbar"><div><h3 id="ch-report-title"></h3><p class="muted" id="ch-report-meta"></p></div><button id="ch-report-close" class="outline" type="button">Close results</button></div>
+            <p id="ch-report-status" class="data-status" role="status"></p>
+            <div id="ch-report-content" class="roster-table-wrap" hidden><table class="roster-table ch-rank-table"><thead><tr><th scope="col">Rank</th><th scope="col">Student</th><th scope="col">Correct</th><th scope="col">Answered</th><th scope="col">Points</th></tr></thead><tbody id="ch-report-body"></tbody></table></div>
+        </section>
+    </section>
+</section>
 <section id="module" hidden><div class="crumb" id="module-crumb"></div><div class="card"><div class="icon" id="module-icon"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned">Not yet implemented</span><p>This section will be connected in a future development phase. No live data or management operations are available here yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section>
-<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.7</footer></div></main></div>
+<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.8</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-client.js"></script>
 <script src="../auth.js"></script>
@@ -330,34 +445,37 @@ function build(){
   card.append(textNode('div','icon',icon),stat,textNode('div','muted',label),textNode('p','muted',note));$('stats').append(card);
  }
  for(const target of ['featured','all-lessons'])for(const number of ['01','02']){const card=document.createElement('article');card.className='card lesson';card.innerHTML='<img src="../assets/home-furniture.webp" alt="Illustrated home and furniture"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · HOME &amp; FURNITURE</div><h3></h3><p>Interactive classroom presentation</p><a class="primary" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';card.querySelector('h3').textContent='Lesson '+number;card.querySelector('a').href='../a1-unit01-live'+number+'.html';$(target).append(card);}
- for(const key of ['classes','homework','challenges','audio','results','schedule']){const b=document.createElement('button');b.className='card tool';b.dataset.page=key;b.innerHTML='<div class="icon"></div><h3></h3><p></p><span class="planned">Planned</span>';b.querySelector('.icon').textContent=modules[key][0];b.querySelector('h3').textContent=modules[key][1];b.querySelector('p').textContent=modules[key][2];if(key==='classes'||key==='results'||key==='homework'||key==='schedule')b.querySelector('.planned').textContent='Available';$('tools').append(b);}
+ for(const key of ['classes','homework','challenges','audio','results','schedule']){const b=document.createElement('button');b.className='card tool';b.dataset.page=key;b.innerHTML='<div class="icon"></div><h3></h3><p></p><span class="planned">Planned</span>';b.querySelector('.icon').textContent=modules[key][0];b.querySelector('h3').textContent=modules[key][1];b.querySelector('p').textContent=modules[key][2];if(key==='classes'||key==='results'||key==='homework'||key==='schedule'||key==='challenges')b.querySelector('.planned').textContent='Available';$('tools').append(b);}
 }
 function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('menu').setAttribute('aria-expanded','false');}
 function openPage(key){
- if(!activeUser||loggingOut||!Object.hasOwn(modules,key)||scOperation)return;
+ if(!activeUser||loggingOut||!Object.hasOwn(modules,key)||scOperation||chActionBusy)return;
  if(currentPage==='schedule'&&key!=='schedule'&&scDirty&&!confirm('Discard unsaved attendance changes?'))return;
  if(currentPage==='schedule'&&key==='schedule')return;
+ if(currentPage==='challenges'&&key==='challenges')return;
+ if(key!=='challenges')chReset();
  if(key!=='schedule')scReset();
  if(key!=='classes')resetRoster();
  if(key!=='results'||currentPage!=='results')resetResults();
  if(key!=='homework'||currentPage!=='homework')resetHomework();
  currentPage=key;const library=key==='classroom'||key==='library';
  $('overview').hidden=key!=='overview';$('library').hidden=!library;
- $('classes-page').hidden=key!=='classes';$('results-page').hidden=key!=='results';$('homework-page').hidden=key!=='homework';$('schedule-page').hidden=key!=='schedule';$('module').hidden=key==='overview'||key==='classes'||key==='results'||key==='homework'||key==='schedule'||library;
+ $('classes-page').hidden=key!=='classes';$('results-page').hidden=key!=='results';$('homework-page').hidden=key!=='homework';$('schedule-page').hidden=key!=='schedule';$('challenges-page').hidden=key!=='challenges';$('module').hidden=key==='overview'||key==='classes'||key==='results'||key==='homework'||key==='schedule'||key==='challenges'||library;
  document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.page===key);if(b.dataset.page===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  if(library){$('library-title').textContent=modules[key][1];$('library-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}
  else if(key==='classes'||key==='overview'){if(classData){showClassStats();renderClasses();}loadClassOverview();}
  else if(key==='results'){resultStatus('Loading active classes...');loadClassOverview();}
  else if(key==='homework'){homeworkStatus('Loading active classes...');loadClassOverview();}
  else if(key==='schedule'){scEnter();}
+ else if(key==='challenges'){chEnter();}
  else{$('module-icon').textContent=modules[key][0];$('module-title').textContent=modules[key][1];$('module-description').textContent=modules[key][2];$('module-crumb').textContent='TEACHER STUDIO / '+modules[key][1].toUpperCase();}
  closeMenu();window.scrollTo(0,0);
 }
-function hideApp(){stopMonitoring();generation++;activeUser=null;activeRole=null;resetClassData();scReset();currentPage='overview';$('app').hidden=true;$('name').textContent='';$('role').textContent='';$('admin-link').hidden=true;}
+function hideApp(){stopMonitoring();generation++;activeUser=null;activeRole=null;resetClassData();scReset();chReset();currentPage='overview';$('app').hidden=true;$('name').textContent='';$('role').textContent='';$('admin-link').hidden=true;}
 // V1.6.2: opt-in entry views from the Admin Portal, resolved only after role verification.
 function initialTeachingPage(){
  const view=new URLSearchParams(location.search).get('view');
- return ['homework','results','schedule'].includes(view)?view:'overview';
+ return ['homework','results','schedule','challenges'].includes(view)?view:'overview';
 }
 async function initialise(){loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';$('error').hidden=true;hideApp();const ticket=generation;$('loading').hidden=false;$('denied').hidden=true;try{if(!window.FluentStepsAuth||!window.supabaseClient)throw new Error('Authentication unavailable');const profile=await window.FluentStepsAuth.requireRole(['teacher','admin']);if(ticket!==generation)return;if(!profile)return;if(!['teacher','admin'].includes(profile.role))throw new Error('Access denied');activeUser=profile.id;activeRole=profile.role;setClassScope();$('name').textContent=profile.username;$('role').textContent=profile.role==='admin'?'Administrator':'Teacher';$('admin-link').hidden=profile.role!=='admin';$('loading').hidden=true;$('app').hidden=false;openPage(initialTeachingPage());startMonitoring();}catch(error){if(ticket!==generation)return;console.error('Teacher access check failed',error);hideApp();$('loading').hidden=true;$('denied').hidden=false;}}
 // Teacher Studio V1.6 — read-only class information from RLS-protected RPC.
@@ -1405,6 +1523,7 @@ async function quietDashboardRead(name,args,current,uid,role,previous,validate,a
 async function quietlyVerifyDashboard(ticket,uid,role){
  const page=currentPage,request=classRequest,snapshot=classData;
  if(page==='schedule'){await scQuietVerify();return;}
+ if(page==='challenges'){await chLoadLists(true);if(chRoomId&&(!chState||!chOpen(chState.session.status)))await chLoadState(true);return;}
  if(!['overview','classes','results','homework'].includes(page)||!snapshot||classLoading)return;
  const current=()=>ticket===generation&&uid===activeUser&&role===activeRole&&!loggingOut&&!document.hidden&&page===currentPage&&request===classRequest&&!classLoading;
  let changed=false;
@@ -1596,13 +1715,323 @@ $('sc-reg-refresh').addEventListener('click',()=>scLoadRegister());$('sc-reg-clo
 $('sc-open').addEventListener('click',()=>{const d=scRegData;if(d?.can_open&&!scOperation&&confirm('Open attendance and capture the active student roster?'))scMutation('open_class_session_attendance',{p_session_id:d.session_id,p_expected_revision:d.revision},r=>r.session_id===d.session_id&&r.revision===d.revision+1&&r.student_count>0,'Attendance opened successfully.',d.session_id);});
 $('sc-save').addEventListener('click',()=>scSubmitAttendance(false));$('sc-finalize').addEventListener('click',()=>scSubmitAttendance(true));
 
+// V1.8: protected, teacher-led Live Challenges.
+// Only the selected room polls for updates; no page reload or global polling.
+let chCatalog=null,chPast=null,chState=null,chRoomId=null,chReportId=null;
+let chListReq=0,chStateReq=0,chReportReq=0,chView=0;
+let chListBusy=false,chStateBusy=false,chActionBusy=false,chReportBusy=false;
+let chPollTimer=null,chClockTimer=null,chServerAt=0,chClockAt=0,chStateKey='';
+const chScope=()=>activeRole==='admin'?'academy':'assigned';
+const chCurrent=()=>!!activeUser&&['teacher','admin'].includes(activeRole)&&currentPage==='challenges'&&!loggingOut;
+const chText=v=>typeof v==='string'&&v.trim().length>0;
+const chStamp=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+const chMaybeStamp=v=>v===null||chStamp(v);
+const chInt=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+const chOpen=s=>['lobby','question','review'].includes(s);
+const chLabel=s=>({lobby:'Waiting in lobby',question:'Question open',review:'Answer review',completed:'Completed',cancelled:'Cancelled'})[s]||s;
+const chError=e=>['22023','23505','40001','42501'].includes(e?.code)&&chText(e.message)?e.message:'Request could not be confirmed. Refresh the challenge before retrying.';
+function chMessage(id,msg='',kind=''){$(id).className='data-status '+kind;$(id).textContent=msg;}
+function chOptions(select,rows,empty,previous=''){
+    const blank=textNode('option','',empty);blank.value='';select.replaceChildren(blank);
+    for(const [id,label,disabled] of rows){const o=textNode('option','',label);o.value=id;o.disabled=!!disabled;select.append(o);}
+    select.value=rows.some(r=>r[0]===previous&&!r[2])?previous:'';
+}
+function chHeader(s){
+    if(!s||!chText(s.id)||!chText(s.class_id)||!chText(s.quiz_id)||!chText(s.quiz_title)||!(/^[A-HJ-NP-Z2-9]{6}$/).test(s.join_code)
+       ||!['lobby','question','review','completed','cancelled'].includes(s.status)||!chInt(s.question_count,1,50)
+       ||!chInt(s.current_question,0,s.question_count)||!chInt(s.time_limit_seconds,5,120)||!chInt(s.revision,1)
+       ||!chStamp(s.created_at)||!chStamp(s.expires_at)||Date.parse(s.expires_at)<=Date.parse(s.created_at)
+       ||!['started_at','question_opened_at','question_closes_at','question_revealed_at','ended_at'].every(k=>chMaybeStamp(s[k]))
+       ||(s.status==='lobby'&&s.current_question!==0)
+       ||(['question','review','completed'].includes(s.status)&&(!s.current_question||!s.question_opened_at||!s.question_closes_at||Date.parse(s.question_closes_at)<=Date.parse(s.question_opened_at)))
+       ||(s.status==='completed'&&s.current_question!==s.question_count))throw Error('Invalid challenge metadata');
+    return s;
+}
+function chValidateCatalog(d){
+    if(!d||d.scope!==chScope()||!chStamp(d.server_time)||!Array.isArray(d.classes)||!Array.isArray(d.quizzes)||!Array.isArray(d.open_sessions))throw Error('Invalid challenge catalogue');
+    const ids=new Set(),quizzes=new Set(),rooms=new Set();
+    for(const c of d.classes){if(!c||!chText(c.id)||ids.has(c.id)||!chText(c.name)||!['A1','A2','B1','B2'].includes(c.level)||!chInt(c.active_students))throw Error('Invalid challenge class');ids.add(c.id);}
+    for(const q of d.quizzes){if(!q||!chText(q.id)||quizzes.has(q.id)||!chText(q.title)||typeof q.description!=='string'||!['A1','A2','B1','B2'].includes(q.level)||!chInt(q.question_count,1,50))throw Error('Invalid quiz');quizzes.add(q.id);}
+    for(const s of d.open_sessions){chHeader(s);if(rooms.has(s.id)||!ids.has(s.class_id)||!chOpen(s.status)||!chText(s.class_name)||!chInt(s.participant_count))throw Error('Invalid open challenge');rooms.add(s.id);}
+}
+function chValidateHistory(d){
+    if(!d||d.scope!==chScope()||!chStamp(d.server_time)||!Array.isArray(d.history)||d.history.length>50)throw Error('Invalid challenge history');
+    const ids=new Set();
+    for(const h of d.history){
+        if(!h||!chText(h.session_id)||ids.has(h.session_id)||!chText(h.class_id)||!chText(h.class_name)||!chText(h.quiz_title)
+           ||!['completed','cancelled'].includes(h.status)||!chInt(h.question_count,1,50)||!chInt(h.participant_count)||!chStamp(h.ended_at))throw Error('Invalid history record');
+        ids.add(h.session_id);
+    }
+}
+function chValidateRanks(rows,count,maxQuestions){
+    if(!Array.isArray(rows)||rows.length!==count)throw Error('Invalid leaderboard');
+    let previous=null,place=0;
+    for(let i=0;i<rows.length;i++){
+        const r=rows[i];
+        if(!r||!chText(r.username)||!chInt(r.rank,1,count)||!chInt(r.answered_questions,0,maxQuestions)||!chInt(r.correct_answers,0,r.answered_questions)||r.points!==100*r.correct_answers)throw Error('Invalid challenge score');
+        if(previous===null||r.points<previous)place=i+1;
+        if((previous!==null&&r.points>previous)||r.rank!==place)throw Error('Invalid challenge rank');
+        previous=r.points;
+    }
+}
+function chValidateState(d,id){
+    if(!d||d.scope!==chScope()||d.student_id!==null||!chText(d.class_name)||!chStamp(d.server_time)||typeof d.expired!=='boolean'||d.session?.id!==id
+       ||!chInt(d.participant_count)||!chInt(d.answered_count,0,d.participant_count)||!Array.isArray(d.participants)||d.participants.length!==d.participant_count||d.own_answer!==null)throw Error('Invalid room scope');
+    const s=chHeader(d.session),q=d.question,reveal=['review','completed'].includes(s.status);
+    if(d.participants.some(p=>!p||!chText(p.username)||!chStamp(p.joined_at)))throw Error('Invalid participant');
+    if(!d.controls||!['can_start','can_reveal','can_next','can_finish','can_cancel','can_submit'].every(k=>typeof d.controls[k]==='boolean')||d.controls.can_submit)throw Error('Invalid host controls');
+    if(['question','review','completed'].includes(s.status)){
+        if(!q||q.question_number!==s.current_question||!chText(q.prompt)||!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>!chText(o)))throw Error('Invalid question');
+        if(reveal){if(!chInt(q.correct_option,1,4)||typeof q.explanation!=='string')throw Error('Invalid answer reveal');}
+        else if(Object.hasOwn(q,'correct_option')||Object.hasOwn(q,'explanation'))throw Error('Answer key exposed early');
+    }else if(q!==null)throw Error('Unexpected question');
+    if(reveal)chValidateRanks(d.leaderboard,d.participant_count,s.current_question);
+    else if(d.leaderboard!==null)throw Error('Unexpected live scores');
+}
+function chValidateReport(d,id){
+    if(!d||d.scope!==chScope()||d.session_id!==id||!chText(d.class_name)||!chText(d.class_id)||!chText(d.quiz_title)
+       ||!chInt(d.question_count,1,50)||!chInt(d.participant_count)||!chStamp(d.ended_at))throw Error('Invalid report');
+    chValidateRanks(d.leaderboard,d.participant_count,d.question_count);
+}
+function chStopPoll(){clearInterval(chPollTimer);clearInterval(chClockTimer);chPollTimer=null;chClockTimer=null;}
+function chClearRoomData(){
+    chState=null;chStateKey='';$('ch-room-content').hidden=true;$('ch-room-code').textContent='';$('ch-room-badge').textContent='';$('ch-room-title').textContent='';$('ch-room-meta').textContent='';
+    $('ch-prompt').textContent='';$('ch-question-number').textContent='';$('ch-answer-count').textContent='';$('ch-explanation').textContent='';$('ch-player-count').textContent='';
+    for(const id of ['ch-players','ch-options','ch-rank-body'])$(id).replaceChildren();
+    $('ch-timer').textContent='';$('ch-timer-fill').style.width='0%';
+}
+function chCloseRoom(refresh=false){
+    chStateReq++;chRoomId=null;chStateBusy=false;chStopPoll();chClearRoomData();$('ch-room').hidden=true;
+    chMessage('ch-room-status');chMessage('ch-action-status');chSyncControls();
+    if(refresh&&chCurrent())chLoadLists();
+}
+function chCloseReport(){
+    chReportReq++;chReportId=null;chReportBusy=false;$('ch-history-report').hidden=true;$('ch-report-content').hidden=true;
+    $('ch-report-title').textContent='';$('ch-report-meta').textContent='';$('ch-report-body').replaceChildren();chMessage('ch-report-status');
+}
+function chReset(){
+    chView++;chListReq++;chListBusy=false;chActionBusy=false;chCatalog=null;chPast=null;
+    chCloseRoom();chCloseReport();$('ch-open').replaceChildren();$('ch-history').replaceChildren();
+    chOptions($('ch-class'),[],'Select class');chOptions($('ch-quiz'),[],'Select quiz');$('ch-time').value='20';
+    chMessage('ch-status');chMessage('ch-create-note','Select a class and quiz.');chSyncControls();
+}
+function chSyncForm(){
+    const c=chCatalog?.classes.find(x=>x.id===$('ch-class').value),q=chCatalog?.quizzes.find(x=>x.id===$('ch-quiz').value),room=c&&chCatalog?.open_sessions.find(x=>x.class_id===c.id);
+    const time=Number($('ch-time').value),ready=!!c&&c.active_students>0&&!!q&&q.level===c.level&&!room&&chInt(time,5,120)&&!!chCatalog;
+    const disabled=!chCurrent()||chListBusy||chActionBusy||!chCatalog;
+    for(const id of ['ch-class','ch-quiz','ch-time'])$(id).disabled=disabled;
+    $('ch-create').disabled=disabled||!ready;
+    const note=!chCatalog?'Waiting for challenge catalogue.':!chCatalog.classes.length?'No active classes are available.':!c?'Select a class and quiz.':!c.active_students?'This class has no active students.':room?'This class already has an open challenge. Resume it below.':!q?'Select an available quiz for '+c.level+'.':q.question_count+' questions · 100 points for each correct answer. Joining closes when the challenge starts.';
+    if(!chActionBusy)chMessage('ch-create-note',note);
+}
+function chSyncControls(){
+    chSyncForm();
+    $('ch-refresh').disabled=chListBusy||chActionBusy||!chCurrent();
+    $('ch-room-refresh').disabled=chStateBusy||chActionBusy||!chRoomId;
+    $('ch-room-close').disabled=chActionBusy;
+    $('ch-report-close').disabled=false;
+    const d=chState,s=d?.session;
+    const visible={start:s?.status==='lobby',reveal:s?.status==='question',next:s?.status==='review'&&s.current_question<s.question_count,finish:s?.status==='review'&&s.current_question===s.question_count,cancel:!!s&&chOpen(s.status)};
+    for(const action of ['start','reveal','next','finish','cancel']){
+        const b=$('ch-'+action);b.hidden=!visible[action];b.disabled=!d?.controls?.['can_'+action]||chActionBusy||chListBusy||!chCurrent();
+    }
+}
+function chQuizOptions(){
+    const c=chCatalog?.classes.find(x=>x.id===$('ch-class').value);
+    const prev=$('ch-quiz').value,rows=chCatalog?.quizzes.filter(q=>q.level===c?.level).map(q=>[q.id,q.title+' · '+q.question_count+' questions'])||[];
+    chOptions($('ch-quiz'),rows,c?'Select '+c.level+' quiz':'Select a class first',prev);
+    if(!$('ch-quiz').value&&rows.length===1)$('ch-quiz').value=rows[0][0];
+    chSyncForm();
+}
+function chDate(v){return new Date(v).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function chRenderList(){
+    const c=chCatalog;const previous=$('ch-class').value;
+    chOptions($('ch-class'),c.classes.map(x=>[x.id,x.name+' · '+x.level+' ('+x.active_students+' students)',x.active_students===0]),'Select an active class',previous);
+    chQuizOptions();
+    const grid=$('ch-open');grid.replaceChildren();
+    for(const s of c.open_sessions){
+        const card=textNode('article','card ch-room-card');
+        const head=textNode('div','class-heading');head.append(textNode('span','tag',s.class_name),textNode('span','class-tag active',chLabel(s.status)));
+        const button=textNode('button','outline','Resume challenge');button.type='button';button.addEventListener('click',()=>chOpenRoom(s.id));
+        card.append(head,textNode('h3','',s.quiz_title),textNode('div','ch-code-small',s.join_code),textNode('p','muted',s.participant_count+' joined · '+s.question_count+' questions · '+s.time_limit_seconds+'s each'),textNode('p','muted','Expires '+chDate(s.expires_at)),button);grid.append(card);
+    }
+    if(!c.open_sessions.length)grid.append(textNode('p','muted','No open challenges. Create a lobby to get started.'));
+    chSyncControls();
+}
+function chRenderHistory(){
+    const root=$('ch-history');root.replaceChildren();
+    if(!chPast.history.length){root.append(textNode('p','muted','No completed or cancelled challenges yet.'));return;}
+    for(const h of chPast.history){
+        const row=textNode('div','ch-history-row'),left=textNode('div');
+        left.append(textNode('strong','',h.quiz_title),textNode('p','muted',h.class_name+' · '+chDate(h.ended_at)+' · '+h.participant_count+' students'));
+        row.append(left);
+        if(h.status==='completed'){const b=textNode('button','outline','View rankings');b.type='button';b.addEventListener('click',()=>chOpenReport(h.session_id));row.append(b);}
+        else row.append(textNode('span','class-tag archived','Cancelled'));
+        root.append(row);
+    }
+}
+const chListKey=d=>JSON.stringify({...d,server_time:null});
+async function chLoadLists(quiet=false){
+    if(!chCurrent()||chListBusy||chActionBusy)return;
+    const n=++chListReq,v=chView,g=generation,uid=activeUser,role=activeRole;
+    const current=()=>n===chListReq&&v===chView&&g===generation&&uid===activeUser&&role===activeRole&&chCurrent();
+    chListBusy=true;if(!quiet)chMessage('ch-status','Loading challenges…');chSyncControls();
+    try{
+        const catalog=await homeworkRPC('get_teacher_challenge_catalog',{},current,uid,role);
+        if(!current())return;chValidateCatalog(catalog);
+        const history=await homeworkRPC('get_teacher_challenge_history',{p_limit:50},current,uid,role);
+        if(!current())return;chValidateHistory(history);
+        const listChanged=!chCatalog||chListKey(catalog)!==chListKey(chCatalog),historyChanged=!chPast||chListKey(history)!==chListKey(chPast);
+        chCatalog=catalog;chPast=history;
+        if(listChanged)chRenderList();if(historyChanged)chRenderHistory();
+        if(chReportId&&!history.history.some(h=>h.session_id===chReportId&&h.status==='completed'))chCloseReport();
+        chMessage('ch-status','✓ Challenges updated from database','success-text');
+    }catch(error){
+        if(!current())return;chCatalog=null;chPast=null;$('ch-open').replaceChildren();$('ch-history').replaceChildren();
+        chOptions($('ch-class'),[],'Select class');chOptions($('ch-quiz'),[],'Select quiz');chCloseRoom();chCloseReport();
+        chMessage('ch-status',chError(error),'error-text');
+    }finally{if(current()){chListBusy=false;chSyncControls();}}
+}
+function chEnter(){chReset();$('ch-description').textContent=activeRole==='admin'?'Host and monitor challenges across academy classes.':'Host timed multiplayer quizzes for your assigned classes.';chLoadLists();}
+function chRenderRanks(target,rows){
+    const body=$(target);body.replaceChildren();
+    for(const r of rows){const tr=textNode('tr');for(const v of [r.rank,r.username,r.correct_answers,r.answered_questions,r.points.toLocaleString('en-GB')])tr.append(textNode('td','',v));body.append(tr);}
+    if(!rows.length){const tr=textNode('tr'),td=textNode('td','muted','No participants');td.setAttribute('colspan','5');tr.append(td);body.append(tr);}
+}
+function chTick(){
+    if(!chCurrent()||!chState||chState.session.status!=='question')return;
+    const s=chState.session,remaining=Math.max(0,Date.parse(s.question_closes_at)-(chServerAt+Math.max(0,performance.now()-chClockAt)));
+    const seconds=Math.ceil(remaining/1000);$('ch-timer').textContent=seconds?seconds+'s':'Time up';
+    $('ch-timer').className='ch-timer'+(seconds<=5?' danger':'');
+    $('ch-timer-fill').style.width=Math.min(100,Math.max(0,remaining/(s.time_limit_seconds*1000)*100))+'%';
+}
+function chRenderState(){
+    if(!chState)return;const d=chState,s=d.session,q=d.question;
+    $('ch-room-title').textContent=s.quiz_title;$('ch-room-meta').textContent=d.class_name+' · '+s.question_count+' questions · '+s.time_limit_seconds+' seconds per question';
+    $('ch-room-badge').textContent=d.expired?'EXPIRED':chLabel(s.status);
+    $('ch-room-content').hidden=false;$('ch-lobby').hidden=s.status!=='lobby';$('ch-question').hidden=!q;$('ch-ranking').hidden=d.leaderboard===null;
+    $('ch-room-code').textContent=s.join_code;$('ch-player-count').textContent=d.participant_count;
+    const players=$('ch-players');players.replaceChildren();
+    for(const p of d.participants)players.append(textNode('span','ch-player',p.username));
+    if(!d.participant_count)players.append(textNode('p','muted','No students have joined yet.'));
+    $('ch-lobby-help').textContent=d.expired?'This room has expired. Cancel it or create a new lobby.':'Wait for students to join, then start. Joining closes at the start of question 1.';
+    $('ch-timer-bar').hidden=s.status!=='question';$('ch-timer').textContent=s.status==='question'?'':s.status==='completed'?'Final question':'Answer revealed';
+    $('ch-timer').className='ch-timer';
+    $('ch-question-number').textContent=q?'QUESTION '+q.question_number+' OF '+s.question_count:'';
+    $('ch-answer-count').textContent=q?d.answered_count+' of '+d.participant_count+' students answered':'';
+    $('ch-prompt').textContent=q?.prompt||'';$('ch-options').replaceChildren();
+    for(const [i,opt] of (q?.options||[]).entries()){
+        const selected=q.correct_option===i+1,part=textNode('div','ch-option'+(selected?' correct':''));
+        part.append(textNode('span','',String.fromCharCode(65+i)),textNode('span','',opt+(selected?' · Correct answer':'')));$('ch-options').append(part);
+    }
+    $('ch-explanation').hidden=!q||!Object.hasOwn(q,'correct_option');
+    $('ch-explanation').textContent=q?.explanation||'';
+    $('ch-ranking-title').textContent=s.status==='completed'?'Final leaderboard':'Leaderboard';
+    $('ch-rank-body').replaceChildren();if(d.leaderboard!==null)chRenderRanks('ch-rank-body',d.leaderboard);
+    if(s.status==='cancelled')chMessage('ch-room-status','This challenge was cancelled.','error-text');
+    else if(d.expired)chMessage('ch-room-status','This challenge has expired. Cancel it or finish the final review.','error-text');
+    else chMessage('ch-room-status',s.status==='completed'?'✓ Challenge completed · Final scores saved':'✓ Connected to live challenge','success-text');
+    chTick();chSyncControls();
+}
+async function chLoadState(quiet=false){
+    if(!chCurrent()||!chRoomId||chStateBusy||chActionBusy||(quiet&&document.hidden))return;
+    const id=chRoomId,n=++chStateReq,v=chView,g=generation,uid=activeUser,role=activeRole;
+    const current=()=>n===chStateReq&&id===chRoomId&&v===chView&&g===generation&&uid===activeUser&&role===activeRole&&chCurrent();
+    chStateBusy=true;if(!quiet)chMessage('ch-room-status','Loading live challenge…');
+    try{
+        const {data,error}=await window.supabaseClient.rpc('get_live_challenge_state',{p_session_id:id});
+        if(!current())return;
+        // The RPC rechecks server-side role, class ownership and account status.
+        // Confirm the local authenticated identity before using its response.
+        const {data:sessionData,error:sessionError}=await window.supabaseClient.auth.getSession();
+        if(!current())return;
+        if(sessionError||sessionData?.session?.user?.id!==uid){await denyRosterSession();return;}
+        if(error)throw error;
+        chValidateState(data,id);
+        chServerAt=Date.parse(data.server_time);chClockAt=performance.now();
+        const key=JSON.stringify({...data,server_time:null});
+        chState=data;
+        if(key!==chStateKey){chStateKey=key;chRenderState();}else{chTick();chSyncControls();}
+        if(!chOpen(data.session.status)){
+            chStopPoll();if(chCatalog?.open_sessions.some(s=>s.id===id))chLoadLists();
+        }
+    }catch(error){
+        if(!current())return;
+        if(error?.code==='42501'){
+            chCloseRoom();chMessage('ch-status','Challenge unavailable or access denied. Refreshing challenge catalogue.','error-text');chLoadLists();return;
+        }
+        chClearRoomData();chMessage('ch-room-status',chError(error),'error-text');
+    }finally{if(current()){chStateBusy=false;chSyncControls();}}
+}
+function chOpenRoom(id,created=false){
+    if(!chCurrent()||chActionBusy||(!created&&!chCatalog?.open_sessions.some(s=>s.id===id)))return;
+    chCloseRoom();chCloseReport();chRoomId=id;$('ch-room').hidden=false;
+    chMessage('ch-room-status','Connecting to room…');$('ch-room').scrollIntoView?.({block:'start'});
+    chPollTimer=setInterval(()=>chLoadState(true),2000);chClockTimer=setInterval(chTick,250);
+    chLoadState();chSyncControls();
+}
+async function chCreate(e){
+    e.preventDefault();if(!chCurrent()||chActionBusy||$('ch-create').disabled)return;
+    const classId=$('ch-class').value,quizId=$('ch-quiz').value,time=Number($('ch-time').value);
+    const g=generation,v=chView,uid=activeUser,role=activeRole;const current=()=>g===generation&&v===chView&&uid===activeUser&&role===activeRole&&chCurrent();
+    let created=null,notice='',kind='error-text';
+    chActionBusy=true;chMessage('ch-create-note','Creating challenge lobby…');chSyncControls();
+    try{
+        const d=await homeworkRPC('create_live_challenge',{p_class_id:classId,p_quiz_id:quizId,p_time_limit_seconds:time},current,uid,role);
+        if(!current())return;
+        if(!d||d.scope!==chScope()||d.participant_count!==0||d.session?.class_id!==classId||d.session?.quiz_id!==quizId||d.session?.status!=='lobby'||d.session?.time_limit_seconds!==time)throw Error('Unconfirmed lobby');
+        chHeader(d.session);created=d.session.id;notice='✓ Challenge lobby created';kind='success-text';
+    }catch(error){if(current())notice=chError(error);}
+    finally{if(current()){chActionBusy=false;chSyncControls();chMessage('ch-status',notice,kind);await chLoadLists();if(current()&&created)chOpenRoom(created,true);if(current())chMessage('ch-status',notice,kind);}}
+}
+async function chHostAction(action){
+    if(!chCurrent()||chActionBusy||chListBusy||!chState||!chState.controls['can_'+action])return;
+    if(action==='cancel'&&!confirm('Cancel this live challenge? It cannot be resumed.'))return;
+    const id=chRoomId,rev=chState.session.revision,g=generation,v=chView,uid=activeUser,role=activeRole;
+    const current=()=>id===chRoomId&&g===generation&&v===chView&&uid===activeUser&&role===activeRole&&chCurrent();
+    const statusMap={start:'question',reveal:'review',next:'question',finish:'completed',cancel:'cancelled'};
+    chStateReq++;chStateBusy=false;chActionBusy=true;chMessage('ch-action-status','Saving…');chSyncControls();
+    let notice='',kind='error-text';
+    try{
+        const d=await homeworkRPC('manage_live_challenge',{p_session_id:id,p_expected_revision:rev,p_action:action},current,uid,role);
+        if(!current())return;
+        if(!d||d.scope!==chScope()||d.session?.id!==id||d.session?.revision!==rev+1||d.session?.status!==statusMap[action])throw Error('Unconfirmed challenge change');
+        chHeader(d.session);notice='✓ '+d.message;kind='success-text';
+    }catch(error){if(current())notice=chError(error);}
+    finally{if(current()){
+        chActionBusy=false;chClearRoomData();chSyncControls();await chLoadState(false);
+        if(current()){chMessage('ch-action-status',notice,kind);if(action==='finish'||action==='cancel')chLoadLists();}
+    }}
+}
+async function chOpenReport(id){
+    if(!chCurrent()||chActionBusy||!chPast?.history.some(h=>h.session_id===id&&h.status==='completed'))return;
+    chCloseReport();chReportId=id;const n=++chReportReq,g=generation,v=chView,uid=activeUser,role=activeRole;
+    const current=()=>chReportId===id&&chReportReq===n&&g===generation&&v===chView&&uid===activeUser&&role===activeRole&&chCurrent();
+    chReportBusy=true;$('ch-history-report').hidden=false;chMessage('ch-report-status','Loading final rankings…');
+    try{
+        const d=await homeworkRPC('get_teacher_challenge_report',{p_session_id:id},current,uid,role);
+        if(!current())return;chValidateReport(d,id);$('ch-report-title').textContent=d.quiz_title+' — Final rankings';$('ch-report-meta').textContent=d.class_name+' · '+chDate(d.ended_at)+' · '+d.participant_count+' participants';
+        chRenderRanks('ch-report-body',d.leaderboard);$('ch-report-content').hidden=false;chMessage('ch-report-status','✓ Final results verified','success-text');$('ch-history-report').scrollIntoView?.({block:'start'});
+    }catch(error){if(current())chMessage('ch-report-status',chError(error),'error-text');}
+    finally{if(current())chReportBusy=false;}
+}
+$('ch-create-form').addEventListener('submit',chCreate);
+$('ch-class').addEventListener('change',chQuizOptions);$('ch-quiz').addEventListener('change',chSyncForm);$('ch-time').addEventListener('input',chSyncForm);
+$('ch-refresh').addEventListener('click',()=>{chLoadLists();if(chRoomId)chLoadState();});
+$('ch-room-refresh').addEventListener('click',()=>chLoadState());
+$('ch-room-close').addEventListener('click',()=>{if(!chActionBusy)chCloseRoom(true);});
+$('ch-report-close').addEventListener('click',chCloseReport);
+for(const action of ['start','reveal','next','finish','cancel'])$('ch-'+action).addEventListener('click',()=>chHostAction(action));
+$('ch-copy').addEventListener('click',async()=>{if(!chState||chState.session.status!=='lobby')return;const id=chRoomId;try{await navigator.clipboard.writeText(chState.session.join_code);if(chCurrent()&&chRoomId===id)chMessage('ch-action-status','✓ Joining code copied','success-text');}catch{if(chCurrent()&&chRoomId===id)chMessage('ch-action-status','Select the joining code and copy it manually.');}});
+document.addEventListener('visibilitychange',()=>{if(chCurrent()&&!document.hidden&&chRoomId)chLoadState(true);});
+
 $('refresh-overview').addEventListener('click',loadClassOverview);
 $('refresh-classes').addEventListener('click',loadClassOverview);
 $('class-search').addEventListener('input',renderClasses);
 $('class-status-filter').addEventListener('change',renderClasses);
 
 build();document.addEventListener('click',event=>{const b=event.target.closest('[data-page]');if(b)openPage(b.dataset.page);});$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open));});$('overlay').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-$('logout').addEventListener('click',async()=>{if(loggingOut||scOperation)return;loggingOut=true;scReset();classRequest++;classLoading=false;clearClassData();classButtons();$('logout').disabled=true;$('logout').textContent='Logging out…';try{await window.FluentStepsAuth.logout();}catch(error){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';classButtons();if(currentPage==='schedule')scEnter();else if(currentPage==='classes'||currentPage==='overview'||currentPage==='results'||currentPage==='homework')loadClassOverview();}});
+$('logout').addEventListener('click',async()=>{if(loggingOut||scOperation||chActionBusy)return;loggingOut=true;scReset();chReset();classRequest++;classLoading=false;clearClassData();classButtons();$('logout').disabled=true;$('logout').textContent='Logging out…';try{await window.FluentStepsAuth.logout();}catch(error){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;loggingOut=false;$('logout').disabled=false;$('logout').textContent='Log out';classButtons();if(currentPage==='schedule')scEnter();else if(currentPage==='challenges')chEnter();else if(currentPage==='classes'||currentPage==='overview'||currentPage==='results'||currentPage==='homework')loadClassOverview();}});
 if(window.supabaseClient)window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(activeUser&&(!session||session.user.id!==activeUser))){hideApp();location.replace('../login.html');}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAccess();});window.addEventListener('focus',checkAccess);
 window.addEventListener('pagehide',hideApp);window.addEventListener('pageshow',event=>{if(event.persisted)initialise();});initialise();
