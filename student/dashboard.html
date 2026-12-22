@@ -91,7 +91,7 @@
 </style></head><body>
 <section class="status" id="loading"><div><img src="../assets/logo.svg" alt="FluentSteps"><h2>Student Portal</h2><p>Verifying your account…</p></div></section>
 <section class="status" id="denied" hidden><div><img src="../assets/logo.svg" alt="FluentSteps"><h2>Student access unavailable</h2><p id="denied-message">This workspace requires a student account.</p><a class="primary" href="../login.html">Return to login</a><p><a href="../index.html">Return to homepage</a></p></div></section>
-<div id="app" hidden><div id="overlay" class="overlay"></div><aside class="sidebar" id="sidebar"><div class="brand"><img src="../assets/logo.svg" alt=""><div><strong>FluentSteps</strong><small>Student Portal</small></div></div><div class="nav-label">MY WORKSPACE</div><button class="nav active" data-page="overview">▦ &nbsp; Overview</button><button class="nav" data-page="lessons">📅 &nbsp; My Lessons</button><button class="nav" data-page="homework">📝 &nbsp; My Homework</button><button class="nav" data-page="challenge">🎮 &nbsp; Join Challenge</button><button class="nav" data-page="rankings">🏆 &nbsp; My Rankings</button><div class="nav-label">MY LEARNING</div><button class="nav" data-page="progress">📊 &nbsp; My Progress</button><button class="nav" data-page="revision">📚 &nbsp; Revision Library</button><button class="nav" data-page="account">⚙️ &nbsp; My Account</button><footer>Student Portal V2.3<br>Small steps. Big progress.</footer></aside>
+<div id="app" hidden><div id="overlay" class="overlay"></div><aside class="sidebar" id="sidebar"><div class="brand"><img src="../assets/logo.svg" alt=""><div><strong>FluentSteps</strong><small>Student Portal</small></div></div><div class="nav-label">MY WORKSPACE</div><button class="nav active" data-page="overview">▦ &nbsp; Overview</button><button class="nav" data-page="lessons">📅 &nbsp; My Lessons</button><button class="nav" data-page="homework">📝 &nbsp; My Homework</button><button class="nav" data-page="challenge">🎮 &nbsp; Join Challenge</button><button class="nav" data-page="rankings">🏆 &nbsp; My Rankings</button><div class="nav-label">MY LEARNING</div><button class="nav" data-page="progress">📊 &nbsp; My Progress</button><button class="nav" data-page="revision">📚 &nbsp; Revision Library</button><button class="nav" data-page="account">⚙️ &nbsp; My Account</button><footer>Student Portal V2.3.1<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><button class="secondary menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><strong>My Learning Workspace</strong><span class="pill">Student</span><button class="secondary" id="logout">Log out</button></header><div class="content"><div id="error" class="error" role="alert" hidden></div>
 <section id="overview"><div class="crumb">STUDENT PORTAL / OVERVIEW</div><div class="hero"><h1>Welcome back, <span id="name"></span>!</h1><p>Your English journey continues. Learn, practise and speak with confidence.</p><span class="pill" id="level"></span></div>
 <div class="stats"><div class="card"><div class="symbol">📅</div><div class="value" id="overview-attended">—</div>Lessons attended<div class="note" id="overview-attended-note">Loading attendance…</div></div><div class="card"><div class="symbol">📝</div><div class="value" id="overview-homework">—</div>Homework completed<div class="note" id="overview-homework-note">Loading assignments…</div></div><div class="card"><div class="symbol">📚</div><div class="value" id="completed">—</div>A1 practice modules<div class="note">Of 72 planned modules</div></div><div class="card"><div class="symbol">📊</div><div class="value" id="average">—</div>Average best practice score<div class="note">Graded modules only</div></div></div>
@@ -223,7 +223,7 @@
         </div>
     </div>
 </section>
-<section id="detail" hidden><div class="crumb" id="detail-crumb"></div><div class="card"><div class="symbol" id="detail-icon"></div><h1 id="detail-title"></h1><p id="detail-description"></p><div id="planned"><span class="tag">Not yet connected</span><p>This feature is planned and is not yet connected.</p></div><div id="revision-content" hidden><a class="primary" href="../a1.html">Open A1 revision library</a></div><div id="progress-content" hidden><p id="detail-progress"></p><a class="primary" href="../a1.html">View existing A1 results</a></div><div id="account-content" hidden><p class="account-row">Username: <strong id="account-name"></strong></p><p>Role: Student</p><p>Current level: <strong id="account-level"></strong></p></div><p><button class="secondary" data-page="overview">Return to overview</button></p></div></section><footer class="footer">FluentSteps © 2026 · Student Portal V2.3</footer></div></main></div>
+<section id="detail" hidden><div class="crumb" id="detail-crumb"></div><div class="card"><div class="symbol" id="detail-icon"></div><h1 id="detail-title"></h1><p id="detail-description"></p><div id="planned"><span class="tag">Not yet connected</span><p>This feature is planned and is not yet connected.</p></div><div id="revision-content" hidden><a class="primary" href="../a1.html">Open A1 revision library</a></div><div id="progress-content" hidden><p id="detail-progress"></p><a class="primary" href="../a1.html">View existing A1 results</a></div><div id="account-content" hidden><p class="account-row">Username: <strong id="account-name"></strong></p><p>Role: Student</p><p>Current level: <strong id="account-level"></strong></p></div><p><button class="secondary" data-page="overview">Return to overview</button></p></div></section><footer class="footer">FluentSteps © 2026 · Student Portal V2.3.1</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-client.js"></script><script src="../auth.js"></script><script>
 const $=id=>document.getElementById(id);let activeId=null,generation=0;const pages={lessons:['📅','My Lessons','View upcoming classroom lessons and your personal attendance history.'],homework:['📝','My Homework','Complete assigned activities and track deadlines.'],challenge:['🎮','Join Challenge','Join live classroom quizzes using your teacher’s game code.'],rankings:['🏆','My Rankings','View your completed classroom competition results.'],progress:['📊','My Progress','Review your existing practice results. Homework results will be separate.'],revision:['📚','Revision Library','Revisit our existing A1 practice materials and assessments.'],account:['⚙️','My Account','Your verified student profile.']};
 function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
@@ -232,7 +232,7 @@ function hideApp(){stopHomeworkMonitor();generation++;activeId=null;resetHomewor
 function deny(message){hideApp();$('loading').hidden=true;$('denied-message').textContent=message;$('denied').hidden=false}
 async function initialise(){loggingOut=false;hideApp();$('logout').disabled=false;$('error').hidden=true;const run=generation;$('loading').hidden=false;$('denied').hidden=true;try{const client=window.supabaseClient;if(!client)throw Error('Authentication unavailable');const {data,error}=await client.auth.getUser();if(run!==generation)return;if(error||!data.user){location.replace('../login.html');return}const id=data.user.id;const {data:profile,error:profileError}=await client.from('profiles').select('id,username,current_level,role').eq('id',id).single();if(run!==generation)return;if(profileError||!profile||profile.id!==id)throw Error('Profile unavailable');if(profile.role!=='student'){deny('This workspace is restricted to student accounts.');return}activeId=id;$('name').textContent=profile.username;$('level').textContent=profile.current_level||'Level not assigned';$('account-name').textContent=profile.username;$('account-level').textContent=profile.current_level||'Not assigned';$('loading').hidden=true;$('app').hidden=false;openPage('overview');startHomeworkMonitor();await Promise.all([loadProgress(client,id,run),loadStudentHomework(false),loadStudentSchedule(false)])}catch(e){if(run===generation)deny('Your student account could not be verified. Please sign in again.')}}
 async function loadProgress(client,id,run){for(const key of ['completed','average','percent'])$(key).textContent='—';$('fill').style.width='0%';$('bar').removeAttribute('aria-valuenow');$('progress-note').textContent='Loading saved practice results…';$('detail-progress').textContent='Loading saved practice results…';try{const ids=Array.from({length:12},(_,i)=>['vocabulary','grammar','listening','reading','speaking','writing'].map(s=>`a1-unit${String(i+1).padStart(2,'0')}-${s}`)).flat();const {data,error}=await client.from('lesson_progress').select('lesson_id,completed,best_percentage,is_graded').eq('user_id',id).in('lesson_id',ids);if(run!==generation||activeId!==id||loggingOut)return;if(error)throw error;const done=(data||[]).filter(r=>r.completed===true);const graded=done.filter(r=>r.is_graded===true&&r.best_percentage!==null&&Number.isFinite(Number(r.best_percentage)));const pct=Math.round(done.length/72*100);$('completed').textContent=done.length+'/72';$('average').textContent=graded.length?Math.round(graded.reduce((a,r)=>a+Number(r.best_percentage),0)/graded.length)+'%':'—';$('percent').textContent=pct+'%';$('fill').style.width=pct+'%';$('bar').setAttribute('aria-valuenow',String(pct));$('progress-note').textContent=done.length+' of 72 planned A1 practice modules completed.';$('detail-progress').textContent=$('progress-note').textContent+' Average best graded score: '+$('average').textContent+'.'}catch(e){if(run===generation){$('progress-note').textContent='Saved practice results are temporarily unavailable.';$('detail-progress').textContent=$('progress-note').textContent}}}
-// Student Portal V2.3: only verified, account-scoped homework is displayed.
+// Student Portal V2.3.1: only verified, account-scoped homework is displayed.
 const hwCatalogue={
  'a1-unit01-vocabulary':'Vocabulary',
  'a1-unit01-grammar':'Grammar',
@@ -370,7 +370,7 @@ function checkStudentHomework(){
  if(!activeId||loggingOut||document.hidden||Date.now()-hwLastCheck<25000)return;
  hwLastCheck=Date.now();loadStudentHomework(true);if(currentPage==='overview'||currentPage==='lessons')loadStudentSchedule(true);if(pcCurrent()&&!pcRoomId)pcLoadDashboard(true);
 }
-// Student Portal V2.3: personal schedules and finalised attendance, read only.
+// Student Portal V2.3.1: personal schedules and finalised attendance, read only.
 const lsStatuses={scheduled:'Scheduled',completed:'Completed',cancelled:'Cancelled'};
 const lsMarks={present:'Present',late:'Late',absent:'Absent',excused:'Excused'};
 const lsZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
@@ -447,10 +447,11 @@ $('ls-zone-note').textContent='Date filters use '+lsZone+'. Lesson times use the
 $('ls-range-form').addEventListener('submit',e=>{e.preventDefault();if(!activeId||loggingOut||(lsBusy&&lsManual))return;try{const next=lsReadRange();lsRequest++;lsBusy=false;lsManual=false;lsRange=next;lsClear(false);loadStudentSchedule(false);}catch(err){lsStatus(err.message,'bad');}});
 $('ls-refresh').addEventListener('click',()=>loadStudentSchedule(false));$('ls-search').addEventListener('input',renderStudentSchedule);for(const id of ['ls-class','ls-filter','ls-attendance-filter'])$(id).addEventListener('change',renderStudentSchedule);
 
-// Student Portal V2.3 — server-scoped Live Challenges and personal history.
+// Student Portal V2.3.1 — server-scoped Live Challenges and personal history.
 let pcDashboard=null,pcState=null,pcRoomId=null,pcPending=null,pcAck=null,pcKey='';
 let pcView=0,pcListReq=0,pcRoomReq=0,pcListBusy=false,pcRoomBusy=false,pcActionBusy=false;
 let pcPoll=null,pcClock=null,pcServerAt=0,pcClockAt=0;
+const pcOpenBadges=new Map();
 const pcCurrent=()=>!!activeId&&!loggingOut&&(currentPage==='challenge'||currentPage==='rankings');
 const pcRoomCurrent=()=>pcCurrent()&&currentPage==='challenge'&&!!pcRoomId;
 const pcText=v=>typeof v==='string'&&v.trim().length>0;
@@ -562,7 +563,7 @@ function pcCloseRoom(refresh=false){
     pcMessage('pc-room-status');pcMessage('pc-action-status');pcControls();if(refresh&&pcCurrent())pcLoadDashboard();
 }
 function pcClearDashboard(){
-    pcDashboard=null;$('pc-open').replaceChildren();$('pc-history-body').replaceChildren();$('pc-ranking-content').hidden=true;
+    pcDashboard=null;pcOpenBadges.clear();$('pc-open').replaceChildren();$('pc-history-body').replaceChildren();$('pc-ranking-content').hidden=true;
     for(const id of ['pc-h-count','pc-h-points','pc-h-best','pc-h-first'])$(id).textContent='—';
 }
 function pcReset(){
@@ -571,14 +572,17 @@ function pcReset(){
 }
 function pcRankLabel(n){return '#'+n;}
 function pcRenderDashboard(){
-    const d=pcDashboard,grid=$('pc-open');grid.replaceChildren();
+    const d=pcDashboard,grid=$('pc-open');pcOpenBadges.clear();grid.replaceChildren();
     for(const s of d.open_sessions){
         const card=hwNode('article','card pc-open-card'),top=hwNode('div','hw-card-top');
-        top.append(hwNode('span','hw-class',s.class_name),hwNode('span','ls-badge scheduled',pcLabel(s.status)));
+        const badge=hwNode('span','ls-badge scheduled',pcLabel(s.status));
+        pcOpenBadges.set(s.id,{badge,revision:s.revision});
+        top.append(hwNode('span','hw-class',s.class_name),badge);
         const b=hwNode('button','secondary','Resume challenge');b.type='button';b.addEventListener('click',()=>pcOpenRoom(s.id));
         card.append(top,hwNode('h3','',s.quiz_title),hwNode('p','muted',s.question_count+' questions · '+s.time_limit_seconds+' seconds per question'),b);grid.append(card);
     }
     if(!d.open_sessions.length)grid.append(hwNode('p','muted','No open challenges. Enter a joining code from your teacher.'));
+    pcSyncOpenBadge();
     const h=d.history;$('pc-h-count').textContent=hwNum(h.length);$('pc-h-points').textContent=hwNum(h.reduce((sum,r)=>sum+r.points,0));$('pc-h-best').textContent=h.length?pcRankLabel(Math.min(...h.map(r=>r.rank))):'—';$('pc-h-first').textContent=hwNum(h.filter(r=>r.rank===1).length);
     const body=$('pc-history-body');body.replaceChildren();
     for(const r of h){
@@ -587,6 +591,15 @@ function pcRenderDashboard(){
         body.append(tr);
     }
     $('pc-history-empty').hidden=!!h.length;$('pc-history-table').hidden=!h.length;$('pc-ranking-content').hidden=false;pcControls();
+}
+// Synchronise the open-room badge using the already-authorised live state.
+function pcSyncOpenBadge(){
+    if(!pcState)return;
+    const s=pcState.session,entry=pcOpenBadges.get(s.id);
+    if(!entry||s.revision<entry.revision)return;
+    const label=pcState.expired&&pcOpen(s.status)?'Expired':pcLabel(s.status);
+    if(entry.badge.textContent!==label)entry.badge.textContent=label;
+    entry.revision=s.revision;
 }
 async function pcLoadDashboard(quiet=false){
     if(!pcCurrent()||pcActionBusy||pcListBusy)return;
@@ -677,7 +690,7 @@ async function pcLoadState(quiet=false){
             pcPending=null;pcAck=null;
         }
         if(old&&(old.current_question!==d.session.current_question||old.status!==d.session.status))pcMessage('pc-action-status');
-        pcServerAt=Date.parse(d.server_time);pcClockAt=performance.now();pcState=d;
+        pcServerAt=Date.parse(d.server_time);pcClockAt=performance.now();pcState=d;pcSyncOpenBadge();
         const key=JSON.stringify({...d,server_time:null});
         if(key!==pcKey){pcKey=key;pcRenderState();}else{pcTick();pcControls();}
         if(!pcOpen(d.session.status)){pcStop();if(pcDashboard?.open_sessions.some(s=>s.id===id)||d.session.status==='completed'&&!pcDashboard?.history.some(h=>h.session_id===id))pcLoadDashboard();}
