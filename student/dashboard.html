@@ -26,10 +26,72 @@
 .ls-badge.excused{background:#dbeafe;color:#1e40af}
 .ls-present{color:#166534}.ls-late{color:#92400e}.ls-absent{color:#991b1b}.ls-excused{color:#1e40af}
 @media(max-width:600px){.ls-range label,.ls-range button{flex:1 1 100%}.ls-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Student Live Challenges */
+.pc-join-card{padding:24px;margin-bottom:24px}
+.pc-join-card h2{margin:0 0 8px}
+.pc-join-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:18px}
+.pc-join-form label{display:grid;gap:8px;font-size:12px;font-weight:bold;color:#475569;flex:1;max-width:330px}
+.pc-join-form input{border:1px solid #c7d2fe;border-radius:11px;padding:13px 15px;letter-spacing:0.18em;text-transform:uppercase;font:bold 22px Arial,sans-serif;color:var(--dark);width:100%;background:#fafbff}
+.pc-join-form input::placeholder{font-size:15px;letter-spacing:0.07em;font-weight:normal;color:var(--muted)}
+.pc-join-form button{min-height:53px;padding:14px 22px}
+.pc-open-card{display:flex;flex-direction:column;gap:12px}
+.pc-open-card h3,.pc-open-card p{margin:0;overflow-wrap:anywhere}
+.pc-open-card button{margin-top:auto}
+.pc-room{margin-bottom:25px;scroll-margin-top:16px}
+.pc-room h2,.pc-room h3{margin:0;overflow-wrap:anywhere}
+.pc-room-toolbar{margin-bottom:6px;align-items:start}
+.pc-room-toolbar .pc-room-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.pc-wait{background:linear-gradient(135deg,#eef2ff,#f8faff);border:1px solid #c7d2fe;border-radius:16px;padding:26px;text-align:center;margin:15px 0}
+.pc-wait-icon{display:grid;place-items:center;background:white;border-radius:18px;width:62px;height:62px;font-size:29px;margin:0 auto 15px}
+.pc-wait h3{font-size:23px}
+.pc-wait p{margin:9px 0}
+.pc-wait strong{font-size:25px;color:var(--dark)}
+.pc-question{border:1px solid #c7d2fe;border-radius:16px;padding:22px;background:#f8faff;margin:14px 0}
+.pc-question-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pc-timer{font-size:27px;font-weight:bold;font-variant-numeric:tabular-nums;color:#4338ca}
+.pc-timer.danger{color:#b91c1c}
+.pc-timer-bar{height:9px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:12px 0 19px}
+.pc-timer-bar span{height:100%;display:block;width:0;background:#4f46e5;transition:width .2s linear}
+.pc-question h3{font-size:23px;line-height:1.45;margin:12px 0 18px}
+.pc-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.pc-option{display:flex;align-items:center;gap:13px;text-align:left;background:white;border:2px solid #c7d2fe;border-radius:12px;padding:16px;min-height:73px;font-size:16px;font-weight:bold;color:#1e293b;overflow-wrap:anywhere;line-height:1.4;min-width:0}
+.pc-option:hover:not(:disabled){background:#eef2ff;border-color:#818cf8}
+.pc-option:disabled{opacity:1;cursor:default}
+.pc-option:disabled:not(.waiting):not(.chosen):not(.right):not(.wrong){background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+.pc-option .pc-letter{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:#eef2ff;color:#4338ca}
+.pc-option .pc-option-text{min-width:0}
+.pc-option.chosen,.pc-option.waiting{background:#e0e7ff;border-color:#6366f1;color:#3730a3}
+.pc-option.chosen .pc-letter,.pc-option.waiting .pc-letter{background:#4f46e5;color:white}
+.pc-option.right{background:#dcfce7;border-color:#86efac;color:#166534}
+.pc-option.right .pc-letter{background:#15803d;color:white}
+.pc-option.wrong{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.pc-option.wrong .pc-letter{background:#b91c1c;color:white}
+.pc-answer-notice{margin:15px 0 0;padding:13px;background:#eef2ff;border-radius:10px;color:#3730a3;font-weight:bold;font-size:14px;line-height:1.5}
+.pc-answer-notice.good{background:#dcfce7;color:#166534}
+.pc-answer-notice.bad{background:#fef3c7;color:#92400e}
+.pc-explanation{font-size:14px;line-height:1.6;margin:12px 0 0;color:#166534}
+.pc-retry{margin-top:11px}
+.pc-leaderboard{margin-top:20px}
+.pc-personal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.pc-personal>div{background:#f8fafc;border:1px solid var(--border);border-radius:11px;padding:15px;min-width:0}
+.pc-personal strong{display:block;color:var(--dark);font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums}
+.pc-personal span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.pc-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:11px;margin-top:14px}
+.pc-table{border-collapse:collapse;min-width:500px;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+.pc-table th,.pc-table td{padding:13px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.pc-table th{background:#f8fafc;color:#475569;font-size:12px}
+.pc-table tr:last-child td{border-bottom:0}
+.pc-table .pc-you{background:#eef2ff;color:#3730a3;font-weight:bold}
+.pc-table td:last-child{font-weight:bold}
+.pc-history-table{min-width:740px}
+.pc-history-table td:first-child strong,.pc-history-table td:first-child small{display:block;overflow-wrap:anywhere}
+.pc-history-table small{color:var(--muted);margin-top:4px;font-size:12px}
+.pc-finish-actions{margin-top:16px}
+@media(max-width:680px){.pc-answer-grid{grid-template-columns:1fr}.pc-question{padding:15px}.pc-option{min-height:60px;padding:13px}.pc-join-form label{max-width:none;flex-basis:100%}.pc-join-form button{width:100%}.pc-personal{gap:7px}.pc-personal>div{padding:10px}.pc-personal strong{font-size:20px}.pc-room-buttons{width:100%}.pc-room-buttons button{flex:1}}
 </style></head><body>
 <section class="status" id="loading"><div><img src="../assets/logo.svg" alt="FluentSteps"><h2>Student Portal</h2><p>Verifying your account…</p></div></section>
 <section class="status" id="denied" hidden><div><img src="../assets/logo.svg" alt="FluentSteps"><h2>Student access unavailable</h2><p id="denied-message">This workspace requires a student account.</p><a class="primary" href="../login.html">Return to login</a><p><a href="../index.html">Return to homepage</a></p></div></section>
-<div id="app" hidden><div id="overlay" class="overlay"></div><aside class="sidebar" id="sidebar"><div class="brand"><img src="../assets/logo.svg" alt=""><div><strong>FluentSteps</strong><small>Student Portal</small></div></div><div class="nav-label">MY WORKSPACE</div><button class="nav active" data-page="overview">▦ &nbsp; Overview</button><button class="nav" data-page="lessons">📅 &nbsp; My Lessons</button><button class="nav" data-page="homework">📝 &nbsp; My Homework</button><button class="nav" data-page="challenge">🎮 &nbsp; Join Challenge</button><button class="nav" data-page="rankings">🏆 &nbsp; My Rankings</button><div class="nav-label">MY LEARNING</div><button class="nav" data-page="progress">📊 &nbsp; My Progress</button><button class="nav" data-page="revision">📚 &nbsp; Revision Library</button><button class="nav" data-page="account">⚙️ &nbsp; My Account</button><footer>Student Portal V2.2<br>Small steps. Big progress.</footer></aside>
+<div id="app" hidden><div id="overlay" class="overlay"></div><aside class="sidebar" id="sidebar"><div class="brand"><img src="../assets/logo.svg" alt=""><div><strong>FluentSteps</strong><small>Student Portal</small></div></div><div class="nav-label">MY WORKSPACE</div><button class="nav active" data-page="overview">▦ &nbsp; Overview</button><button class="nav" data-page="lessons">📅 &nbsp; My Lessons</button><button class="nav" data-page="homework">📝 &nbsp; My Homework</button><button class="nav" data-page="challenge">🎮 &nbsp; Join Challenge</button><button class="nav" data-page="rankings">🏆 &nbsp; My Rankings</button><div class="nav-label">MY LEARNING</div><button class="nav" data-page="progress">📊 &nbsp; My Progress</button><button class="nav" data-page="revision">📚 &nbsp; Revision Library</button><button class="nav" data-page="account">⚙️ &nbsp; My Account</button><footer>Student Portal V2.3<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><button class="secondary menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><strong>My Learning Workspace</strong><span class="pill">Student</span><button class="secondary" id="logout">Log out</button></header><div class="content"><div id="error" class="error" role="alert" hidden></div>
 <section id="overview"><div class="crumb">STUDENT PORTAL / OVERVIEW</div><div class="hero"><h1>Welcome back, <span id="name"></span>!</h1><p>Your English journey continues. Learn, practise and speak with confidence.</p><span class="pill" id="level"></span></div>
 <div class="stats"><div class="card"><div class="symbol">📅</div><div class="value" id="overview-attended">—</div>Lessons attended<div class="note" id="overview-attended-note">Loading attendance…</div></div><div class="card"><div class="symbol">📝</div><div class="value" id="overview-homework">—</div>Homework completed<div class="note" id="overview-homework-note">Loading assignments…</div></div><div class="card"><div class="symbol">📚</div><div class="value" id="completed">—</div>A1 practice modules<div class="note">Of 72 planned modules</div></div><div class="card"><div class="symbol">📊</div><div class="value" id="average">—</div>Average best practice score<div class="note">Graded modules only</div></div></div>
@@ -81,16 +143,96 @@
     <p class="note hw-footnote">Activities open in a new tab. Your teacher sees verified attempts completed after publication; previous learning scores do not complete new homework. Late work is accepted. Dates use your browser's local time zone (<span id="hw-timezone"></span>).</p>
   </div>
 </section>
-<section id="detail" hidden><div class="crumb" id="detail-crumb"></div><div class="card"><div class="symbol" id="detail-icon"></div><h1 id="detail-title"></h1><p id="detail-description"></p><div id="planned"><span class="tag">Not yet connected</span><p>This feature is planned and is not yet connected.</p></div><div id="revision-content" hidden><a class="primary" href="../a1.html">Open A1 revision library</a></div><div id="progress-content" hidden><p id="detail-progress"></p><a class="primary" href="../a1.html">View existing A1 results</a></div><div id="account-content" hidden><p class="account-row">Username: <strong id="account-name"></strong></p><p>Role: Student</p><p>Current level: <strong id="account-level"></strong></p></div><p><button class="secondary" data-page="overview">Return to overview</button></p></div></section><footer class="footer">FluentSteps © 2026 · Student Portal V2.2</footer></div></main></div>
+<section id="challenge-page" hidden>
+    <div class="crumb">STUDENT PORTAL / JOIN CHALLENGE</div>
+    <div class="hw-toolbar">
+        <div><h1>Join Challenge</h1><p class="muted">Play live quizzes with your classmates and earn points for correct answers.</p></div>
+        <button id="pc-refresh" class="secondary" type="button">↻ Refresh challenges</button>
+    </div>
+    <p id="pc-status" class="hw-status" role="status"></p>
+    <section class="card pc-join-card">
+        <h2>Enter your joining code</h2>
+        <p>Ask your teacher for the six-character challenge code.</p>
+        <form id="pc-join-form" class="pc-join-form">
+            <label>Challenge code<input id="pc-code" type="text" maxlength="6" placeholder="ABC234" autocapitalize="characters" spellcheck="false" autocomplete="off" required></label>
+            <button type="submit" class="primary" id="pc-join" disabled>Join challenge</button>
+        </form>
+        <p id="pc-join-status" class="hw-status" role="status"></p>
+    </section>
+    <h2>My open challenges</h2>
+    <div id="pc-open" class="hw-grid"></div>
+    <section id="pc-room" class="card pc-room" hidden>
+        <div class="hw-toolbar pc-room-toolbar">
+            <div><span class="tag" id="pc-room-badge"></span><h2 id="pc-room-title" style="margin-top:10px" tabindex="-1"></h2><p id="pc-room-meta" class="muted"></p></div>
+            <div class="pc-room-buttons"><button id="pc-room-refresh" class="secondary" type="button">↻ Reconnect</button><button id="pc-room-close" class="secondary" type="button">Close room view</button></div>
+        </div>
+        <p id="pc-room-status" class="hw-status" role="status"></p>
+        <div id="pc-room-content" hidden>
+            <div class="pc-wait" id="pc-lobby" hidden>
+                <div class="pc-wait-icon" aria-hidden="true">🏆</div>
+                <h3>You're in!</h3>
+                <p id="pc-lobby-text">Waiting for your teacher to start the challenge.</p>
+                <strong id="pc-participants">0</strong>
+                <p class="note">Students joined</p>
+            </div>
+            <section id="pc-question" class="pc-question" hidden>
+                <div class="pc-question-head"><span class="tag" id="pc-question-number"></span><span id="pc-timer" class="pc-timer"></span></div>
+                <div class="pc-timer-bar" id="pc-timer-bar" aria-hidden="true"><span id="pc-timer-fill"></span></div>
+                <p class="note" id="pc-question-help">Choose one answer. Your first submitted answer is final.</p>
+                <h3 id="pc-prompt"></h3>
+                <div id="pc-options" class="pc-answer-grid"></div>
+                <p id="pc-answer-notice" class="pc-answer-notice"></p>
+                <button id="pc-retry" class="secondary pc-retry" type="button" hidden>Retry selected answer</button>
+                <p id="pc-explanation" class="pc-explanation" hidden></p>
+            </section>
+            <p id="pc-action-status" class="hw-status" role="status"></p>
+            <section class="pc-leaderboard" id="pc-leaderboard" hidden>
+                <h3 id="pc-board-title">Leaderboard</h3>
+                <div class="pc-personal">
+                    <div><strong id="pc-my-rank">—</strong><span>My rank</span></div>
+                    <div><strong id="pc-my-points">—</strong><span>My points</span></div>
+                    <div><strong id="pc-my-correct">—</strong><span>Correct answers</span></div>
+                </div>
+                <div class="pc-table-wrap" tabindex="0" aria-label="Challenge leaderboard">
+                    <table class="pc-table"><thead><tr><th scope="col">Rank</th><th scope="col">Student</th><th scope="col">Correct</th><th scope="col">Points</th></tr></thead><tbody id="pc-board-body"></tbody></table>
+                </div>
+                <p class="note" id="pc-board-note">Equal scores share the same rank.</p>
+                <div id="pc-finish-actions" class="pc-finish-actions" hidden><button type="button" class="primary" data-page="rankings">View my rankings</button></div>
+            </section>
+        </div>
+    </section>
+</section>
+<section id="rankings-page" hidden>
+    <div class="crumb">STUDENT PORTAL / MY RANKINGS</div>
+    <div class="hw-toolbar"><div><h1>My Rankings</h1><p class="muted">Your personal results from completed classroom challenges.</p></div><button id="pc-rank-refresh" class="secondary" type="button">↻ Refresh rankings</button></div>
+    <p id="pc-rank-status" class="hw-status" role="status"></p>
+    <div id="pc-ranking-content" hidden>
+        <div class="stats hw-stats">
+            <div class="card"><div class="note">Completed challenges</div><div class="value" id="pc-h-count">—</div><div class="note">Latest 50 results</div></div>
+            <div class="card"><div class="note">Points earned</div><div class="value" id="pc-h-points">—</div><div class="note">Across displayed results</div></div>
+            <div class="card"><div class="note">Best rank</div><div class="value" id="pc-h-best">—</div><div class="note">Among displayed results</div></div>
+            <div class="card"><div class="note">First place</div><div class="value" id="pc-h-first">—</div><div class="note">Includes ties</div></div>
+        </div>
+        <div class="card">
+            <div class="hw-toolbar"><h2 style="margin:0">Challenge history</h2><button class="secondary" data-page="challenge">Join a challenge</button></div>
+            <p class="note">Only completed challenges are included. Results are verified from your submitted answers.</p>
+            <p id="pc-history-empty" class="muted" hidden>No completed challenges yet. Join a live challenge to earn your first ranking.</p>
+            <div class="pc-table-wrap" id="pc-history-table" tabindex="0" aria-label="Personal challenge results" hidden>
+                <table class="pc-table pc-history-table"><thead><tr><th scope="col">Challenge / class</th><th scope="col">Completed</th><th scope="col">Rank</th><th scope="col">Correct</th><th scope="col">Answered</th><th scope="col">Points</th></tr></thead><tbody id="pc-history-body"></tbody></table>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="detail" hidden><div class="crumb" id="detail-crumb"></div><div class="card"><div class="symbol" id="detail-icon"></div><h1 id="detail-title"></h1><p id="detail-description"></p><div id="planned"><span class="tag">Not yet connected</span><p>This feature is planned and is not yet connected.</p></div><div id="revision-content" hidden><a class="primary" href="../a1.html">Open A1 revision library</a></div><div id="progress-content" hidden><p id="detail-progress"></p><a class="primary" href="../a1.html">View existing A1 results</a></div><div id="account-content" hidden><p class="account-row">Username: <strong id="account-name"></strong></p><p>Role: Student</p><p>Current level: <strong id="account-level"></strong></p></div><p><button class="secondary" data-page="overview">Return to overview</button></p></div></section><footer class="footer">FluentSteps © 2026 · Student Portal V2.3</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-client.js"></script><script src="../auth.js"></script><script>
-const $=id=>document.getElementById(id);let activeId=null,generation=0;const pages={lessons:['📅','My Lessons','View upcoming classroom lessons and your personal attendance history.'],homework:['📝','My Homework','Complete assigned activities and track deadlines.'],challenge:['🎮','Join Challenge','Join live classroom games using your teacher’s game code when multiplayer is available.'],rankings:['🏆','My Rankings','View your classroom competition results when challenges are connected.'],progress:['📊','My Progress','Review your existing practice results. Homework results will be separate.'],revision:['📚','Revision Library','Revisit our existing A1 practice materials and assessments.'],account:['⚙️','My Account','Your verified student profile.']};
+const $=id=>document.getElementById(id);let activeId=null,generation=0;const pages={lessons:['📅','My Lessons','View upcoming classroom lessons and your personal attendance history.'],homework:['📝','My Homework','Complete assigned activities and track deadlines.'],challenge:['🎮','Join Challenge','Join live classroom quizzes using your teacher’s game code.'],rankings:['🏆','My Rankings','View your completed classroom competition results.'],progress:['📊','My Progress','Review your existing practice results. Homework results will be separate.'],revision:['📚','Revision Library','Revisit our existing A1 practice materials and assessments.'],account:['⚙️','My Account','Your verified student profile.']};
 function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
-function openPage(page){if(!activeId||loggingOut||(page!=='overview'&&!Object.hasOwn(pages,page)))return;currentPage=page;document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('overview').hidden=page!=='overview';$('homework-page').hidden=page!=='homework';$('lessons-page').hidden=page!=='lessons';$('detail').hidden=page==='overview'||page==='homework'||page==='lessons';if(page==='lessons'){loadStudentSchedule(false);}else if(page==='homework'){loadStudentHomework(false);}else if(page!=='overview'){const [icon,title,description]=pages[page];$('detail-icon').textContent=icon;$('detail-title').textContent=title;$('detail-crumb').textContent='STUDENT PORTAL / '+title.toUpperCase();$('detail-description').textContent=description;$('planned').hidden=['progress','revision','account'].includes(page);for(const p of ['progress','revision','account'])$(p+'-content').hidden=p!==page}closeMenu();window.scrollTo(0,0)}
-function hideApp(){stopHomeworkMonitor();generation++;activeId=null;resetHomework();resetStudentSchedule();$('app').hidden=true;$('name').textContent='';$('level').textContent='';$('account-name').textContent='';$('account-level').textContent='';}
+function openPage(page){if(!activeId||loggingOut||pcActionBusy||(page!=='overview'&&!Object.hasOwn(pages,page)))return;if(page===currentPage&&(page==='challenge'||page==='rankings'))return;if(page!=='challenge'&&page!=='rankings')pcReset();currentPage=page;document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('overview').hidden=page!=='overview';$('homework-page').hidden=page!=='homework';$('lessons-page').hidden=page!=='lessons';$('challenge-page').hidden=page!=='challenge';$('rankings-page').hidden=page!=='rankings';$('detail').hidden=page==='overview'||page==='homework'||page==='lessons'||page==='challenge'||page==='rankings';if(page==='lessons'){loadStudentSchedule(false);}else if(page==='homework'){loadStudentHomework(false);}else if(page==='challenge'||page==='rankings'){pcEnter();}else if(page!=='overview'){const [icon,title,description]=pages[page];$('detail-icon').textContent=icon;$('detail-title').textContent=title;$('detail-crumb').textContent='STUDENT PORTAL / '+title.toUpperCase();$('detail-description').textContent=description;$('planned').hidden=['progress','revision','account'].includes(page);for(const p of ['progress','revision','account'])$(p+'-content').hidden=p!==page}closeMenu();window.scrollTo(0,0)}
+function hideApp(){stopHomeworkMonitor();generation++;activeId=null;resetHomework();resetStudentSchedule();pcReset();$('app').hidden=true;$('name').textContent='';$('level').textContent='';$('account-name').textContent='';$('account-level').textContent='';}
 function deny(message){hideApp();$('loading').hidden=true;$('denied-message').textContent=message;$('denied').hidden=false}
 async function initialise(){loggingOut=false;hideApp();$('logout').disabled=false;$('error').hidden=true;const run=generation;$('loading').hidden=false;$('denied').hidden=true;try{const client=window.supabaseClient;if(!client)throw Error('Authentication unavailable');const {data,error}=await client.auth.getUser();if(run!==generation)return;if(error||!data.user){location.replace('../login.html');return}const id=data.user.id;const {data:profile,error:profileError}=await client.from('profiles').select('id,username,current_level,role').eq('id',id).single();if(run!==generation)return;if(profileError||!profile||profile.id!==id)throw Error('Profile unavailable');if(profile.role!=='student'){deny('This workspace is restricted to student accounts.');return}activeId=id;$('name').textContent=profile.username;$('level').textContent=profile.current_level||'Level not assigned';$('account-name').textContent=profile.username;$('account-level').textContent=profile.current_level||'Not assigned';$('loading').hidden=true;$('app').hidden=false;openPage('overview');startHomeworkMonitor();await Promise.all([loadProgress(client,id,run),loadStudentHomework(false),loadStudentSchedule(false)])}catch(e){if(run===generation)deny('Your student account could not be verified. Please sign in again.')}}
 async function loadProgress(client,id,run){for(const key of ['completed','average','percent'])$(key).textContent='—';$('fill').style.width='0%';$('bar').removeAttribute('aria-valuenow');$('progress-note').textContent='Loading saved practice results…';$('detail-progress').textContent='Loading saved practice results…';try{const ids=Array.from({length:12},(_,i)=>['vocabulary','grammar','listening','reading','speaking','writing'].map(s=>`a1-unit${String(i+1).padStart(2,'0')}-${s}`)).flat();const {data,error}=await client.from('lesson_progress').select('lesson_id,completed,best_percentage,is_graded').eq('user_id',id).in('lesson_id',ids);if(run!==generation||activeId!==id||loggingOut)return;if(error)throw error;const done=(data||[]).filter(r=>r.completed===true);const graded=done.filter(r=>r.is_graded===true&&r.best_percentage!==null&&Number.isFinite(Number(r.best_percentage)));const pct=Math.round(done.length/72*100);$('completed').textContent=done.length+'/72';$('average').textContent=graded.length?Math.round(graded.reduce((a,r)=>a+Number(r.best_percentage),0)/graded.length)+'%':'—';$('percent').textContent=pct+'%';$('fill').style.width=pct+'%';$('bar').setAttribute('aria-valuenow',String(pct));$('progress-note').textContent=done.length+' of 72 planned A1 practice modules completed.';$('detail-progress').textContent=$('progress-note').textContent+' Average best graded score: '+$('average').textContent+'.'}catch(e){if(run===generation){$('progress-note').textContent='Saved practice results are temporarily unavailable.';$('detail-progress').textContent=$('progress-note').textContent}}}
-// Student Portal V2.2: only verified, account-scoped homework is displayed.
+// Student Portal V2.3: only verified, account-scoped homework is displayed.
 const hwCatalogue={
  'a1-unit01-vocabulary':'Vocabulary',
  'a1-unit01-grammar':'Grammar',
@@ -226,9 +368,9 @@ function stopHomeworkMonitor(){clearInterval(hwMonitor);hwMonitor=null;}
 function startHomeworkMonitor(){stopHomeworkMonitor();hwLastCheck=Date.now();hwMonitor=setInterval(checkStudentHomework,30000);}
 function checkStudentHomework(){
  if(!activeId||loggingOut||document.hidden||Date.now()-hwLastCheck<25000)return;
- hwLastCheck=Date.now();loadStudentHomework(true);if(currentPage==='overview'||currentPage==='lessons')loadStudentSchedule(true);
+ hwLastCheck=Date.now();loadStudentHomework(true);if(currentPage==='overview'||currentPage==='lessons')loadStudentSchedule(true);if(pcCurrent()&&!pcRoomId)pcLoadDashboard(true);
 }
-// Student Portal V2.2: personal schedules and finalised attendance, read only.
+// Student Portal V2.3: personal schedules and finalised attendance, read only.
 const lsStatuses={scheduled:'Scheduled',completed:'Completed',cancelled:'Cancelled'};
 const lsMarks={present:'Present',late:'Late',absent:'Absent',excused:'Excused'};
 const lsZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
@@ -305,6 +447,292 @@ $('ls-zone-note').textContent='Date filters use '+lsZone+'. Lesson times use the
 $('ls-range-form').addEventListener('submit',e=>{e.preventDefault();if(!activeId||loggingOut||(lsBusy&&lsManual))return;try{const next=lsReadRange();lsRequest++;lsBusy=false;lsManual=false;lsRange=next;lsClear(false);loadStudentSchedule(false);}catch(err){lsStatus(err.message,'bad');}});
 $('ls-refresh').addEventListener('click',()=>loadStudentSchedule(false));$('ls-search').addEventListener('input',renderStudentSchedule);for(const id of ['ls-class','ls-filter','ls-attendance-filter'])$(id).addEventListener('change',renderStudentSchedule);
 
+// Student Portal V2.3 — server-scoped Live Challenges and personal history.
+let pcDashboard=null,pcState=null,pcRoomId=null,pcPending=null,pcAck=null,pcKey='';
+let pcView=0,pcListReq=0,pcRoomReq=0,pcListBusy=false,pcRoomBusy=false,pcActionBusy=false;
+let pcPoll=null,pcClock=null,pcServerAt=0,pcClockAt=0;
+const pcCurrent=()=>!!activeId&&!loggingOut&&(currentPage==='challenge'||currentPage==='rankings');
+const pcRoomCurrent=()=>pcCurrent()&&currentPage==='challenge'&&!!pcRoomId;
+const pcText=v=>typeof v==='string'&&v.trim().length>0;
+const pcStamp=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+const pcInt=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+const pcOpen=s=>['lobby','question','review'].includes(s);
+const pcLabel=s=>({lobby:'Waiting in lobby',question:'Question open',review:'Answer review',completed:'Completed',cancelled:'Cancelled'})[s]||s;
+const pcError=e=>['22023','23505','40001','42501'].includes(e?.code)&&pcText(e.message)?e.message:'Request could not be confirmed. Refresh and try again.';
+const pcCode=()=>$('pc-code').value.trim().toUpperCase();
+function pcMessage(id,msg='',kind=''){$(id).className='hw-status '+kind;$(id).textContent=msg;}
+function pcHeader(s){
+    if(!s||!pcText(s.id)||!pcText(s.class_id)||!pcText(s.quiz_id)||!pcText(s.quiz_title)||!(/^[A-HJ-NP-Z2-9]{6}$/).test(s.join_code)
+       ||!['lobby','question','review','completed','cancelled'].includes(s.status)||!pcInt(s.question_count,1,50)
+       ||!pcInt(s.current_question,0,s.question_count)||!pcInt(s.time_limit_seconds,5,120)||!pcInt(s.revision,1)
+       ||!pcStamp(s.created_at)||!pcStamp(s.expires_at)||Date.parse(s.expires_at)<=Date.parse(s.created_at)
+       ||!['started_at','question_opened_at','question_closes_at','question_revealed_at','ended_at'].every(k=>s[k]===null||pcStamp(s[k]))
+       ||(s.status==='lobby'&&s.current_question!==0)
+       ||(['question','review','completed'].includes(s.status)&&(!s.current_question||!s.question_opened_at||!s.question_closes_at||Date.parse(s.question_closes_at)<=Date.parse(s.question_opened_at)))
+       ||(s.status==='completed'&&s.current_question!==s.question_count))throw Error('Invalid challenge metadata');
+    return s;
+}
+function pcValidateDashboard(d,uid){
+    if(!d||d.scope!=='own'||d.student_id!==uid||!pcStamp(d.server_time)||!Array.isArray(d.open_sessions)||!Array.isArray(d.history)||d.history.length>50)throw Error('Invalid personal challenge dashboard');
+    const ids=new Set();
+    for(const s of d.open_sessions){pcHeader(s);if(ids.has(s.id)||!pcOpen(s.status)||!pcText(s.class_name)||!pcStamp(s.joined_at))throw Error('Invalid joined challenge');ids.add(s.id);}
+    for(const h of d.history){
+        if(!h||!pcText(h.session_id)||ids.has(h.session_id)||!pcText(h.class_id)||!pcText(h.class_name)||!pcText(h.quiz_title)
+          ||!pcInt(h.question_count,1,50)||!pcInt(h.participant_count,1)||!pcInt(h.rank,1,h.participant_count)
+          ||!pcInt(h.answered_questions,0,h.question_count)||!pcInt(h.correct_answers,0,h.answered_questions)||h.points!==100*h.correct_answers
+          ||!pcStamp(h.started_at)||!pcStamp(h.ended_at))throw Error('Invalid personal ranking');
+        ids.add(h.session_id);
+    }
+}
+function pcValidateState(d,id,uid){
+    if(!d||d.scope!=='own'||d.student_id!==uid||d.session?.id!==id||!pcText(d.class_name)||!pcStamp(d.server_time)
+       ||typeof d.expired!=='boolean'||!pcInt(d.participant_count,1)||!pcInt(d.answered_count,0,d.participant_count)||d.participants!==null)throw Error('Invalid personal challenge state');
+    const s=pcHeader(d.session),q=d.question,a=d.own_answer,reveal=['review','completed'].includes(s.status);
+    if(!d.controls||typeof d.controls.can_submit!=='boolean'||!['can_start','can_reveal','can_next','can_finish','can_cancel'].every(k=>d.controls[k]===false))throw Error('Invalid student controls');
+    if(['question','review','completed'].includes(s.status)){
+        if(!q||q.question_number!==s.current_question||!pcText(q.prompt)||!Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>!pcText(x)))throw Error('Invalid question');
+        if(reveal){if(!pcInt(q.correct_option,1,4)||typeof q.explanation!=='string')throw Error('Invalid answer reveal');}
+        else if(Object.hasOwn(q,'correct_option')||Object.hasOwn(q,'explanation'))throw Error('Answer key exposed early');
+    }else if(q!==null||a!==null)throw Error('Unexpected quiz data');
+    if(a!==null){
+        if(!a||!pcInt(a.selected_option,1,4)||!pcStamp(a.answered_at)||d.controls.can_submit)throw Error('Invalid saved answer');
+        if(reveal){
+            if(typeof a.is_correct!=='boolean'||a.is_correct!==(a.selected_option===q.correct_option)||a.points!==(a.is_correct?100:0))throw Error('Invalid answer feedback');
+        }else if(Object.hasOwn(a,'is_correct')||Object.hasOwn(a,'points'))throw Error('Premature answer feedback');
+    }
+    if(d.controls.can_submit&&(s.status!=='question'||d.expired))throw Error('Unexpected answer access');
+    if(reveal){
+        if(!Array.isArray(d.leaderboard)||d.leaderboard.length!==d.participant_count||d.leaderboard.filter(r=>r?.is_you===true).length!==1)throw Error('Invalid leaderboard');
+        let previous=null,place=0;
+        for(const [i,r] of d.leaderboard.entries()){
+            if(!r||!pcText(r.username)||typeof r.is_you!=='boolean'||!pcInt(r.rank,1,d.participant_count)
+               ||!pcInt(r.answered_questions,0,s.current_question)||!pcInt(r.correct_answers,0,r.answered_questions)||r.points!==100*r.correct_answers)throw Error('Invalid challenge score');
+            if(previous===null||r.points<previous)place=i+1;
+            if((previous!==null&&r.points>previous)||r.rank!==place)throw Error('Invalid challenge rank');
+            previous=r.points;
+        }
+    }else if(d.leaderboard!==null)throw Error('Premature leaderboard');
+}
+async function pcRPC(name,args,current,uid,full=false){
+    let result;try{result=await window.supabaseClient.rpc(name,args);}catch(error){result={data:null,error};}
+    if(!current())return null;
+    try{
+        const {data,error}=await window.supabaseClient.auth.getSession();
+        if(!current())return null;
+        if(error||data?.session?.user?.id!==uid)throw Error('Session changed');
+        if(full){
+            const profile=await window.FluentStepsAuth.getProfile();
+            if(!current())return null;
+            if(!profile||profile.id!==uid||profile.role!=='student')throw Error('Account changed');
+            await window.FluentStepsAuth.validateAccountAccess(profile);
+        }
+    }catch{if(current())deny('Your student account could not be verified. Please sign in again.');return null;}
+    if(!current())return null;
+    if(result?.error)throw result.error;return result?.data;
+}
+function pcStop(){clearInterval(pcPoll);clearInterval(pcClock);pcPoll=null;pcClock=null;}
+function pcRemaining(){
+    if(!pcState||pcState.session.status!=='question')return 0;
+    return Math.max(0,Date.parse(pcState.session.question_closes_at)-(pcServerAt+Math.max(0,performance.now()-pcClockAt)));
+}
+function pcCanAnswer(){
+    return pcRoomCurrent()&&!!pcState?.controls?.can_submit&&pcRemaining()>0&&!pcState.own_answer&&!pcActionBusy;
+}
+function pcSyncAnswer(){
+    const can=pcCanAnswer(),pending=pcPending,ack=pcAck;
+    for(const b of $('pc-options').children)b.disabled=!can||!!pending||!!ack;
+    $('pc-retry').hidden=!(pending&&!ack&&pcState?.session.status==='question'&&!pcState?.own_answer&&pcPending.question===pcState.session.current_question);
+    $('pc-retry').disabled=!can||!pending||!!ack;
+}
+function pcControls(){
+    $('pc-join').disabled=!pcCurrent()||currentPage!=='challenge'||pcActionBusy||!(/^[A-HJ-NP-Z2-9]{6}$/).test(pcCode());
+    $('pc-code').disabled=pcActionBusy||!pcCurrent();
+    $('pc-refresh').disabled=pcListBusy||pcActionBusy||!pcCurrent();$('pc-rank-refresh').disabled=pcListBusy||pcActionBusy||!pcCurrent();
+    $('pc-room-refresh').disabled=pcRoomBusy||pcActionBusy||!pcRoomId;$('pc-room-close').disabled=pcActionBusy;
+    pcSyncAnswer();
+}
+function pcClearRoom(){
+    pcState=null;pcKey='';$('pc-room-content').hidden=true;$('pc-room-title').textContent='';$('pc-room-badge').textContent='';$('pc-room-meta').textContent='';
+    for(const id of ['pc-question-number','pc-timer','pc-prompt','pc-answer-notice','pc-explanation','pc-participants'])$(id).textContent='';
+    $('pc-options').replaceChildren();$('pc-board-body').replaceChildren();
+    $('pc-my-rank').textContent='—';$('pc-my-points').textContent='—';$('pc-my-correct').textContent='—';$('pc-timer-fill').style.width='0%';
+}
+function pcCloseRoom(refresh=false){
+    pcRoomReq++;pcRoomBusy=false;pcRoomId=null;pcPending=null;pcAck=null;pcStop();pcClearRoom();$('pc-room').hidden=true;
+    pcMessage('pc-room-status');pcMessage('pc-action-status');pcControls();if(refresh&&pcCurrent())pcLoadDashboard();
+}
+function pcClearDashboard(){
+    pcDashboard=null;$('pc-open').replaceChildren();$('pc-history-body').replaceChildren();$('pc-ranking-content').hidden=true;
+    for(const id of ['pc-h-count','pc-h-points','pc-h-best','pc-h-first'])$(id).textContent='—';
+}
+function pcReset(){
+    pcView++;pcListReq++;pcListBusy=false;pcActionBusy=false;pcCloseRoom();pcClearDashboard();$('pc-code').value='';
+    pcMessage('pc-status');pcMessage('pc-rank-status');pcMessage('pc-join-status');pcControls();
+}
+function pcRankLabel(n){return '#'+n;}
+function pcRenderDashboard(){
+    const d=pcDashboard,grid=$('pc-open');grid.replaceChildren();
+    for(const s of d.open_sessions){
+        const card=hwNode('article','card pc-open-card'),top=hwNode('div','hw-card-top');
+        top.append(hwNode('span','hw-class',s.class_name),hwNode('span','ls-badge scheduled',pcLabel(s.status)));
+        const b=hwNode('button','secondary','Resume challenge');b.type='button';b.addEventListener('click',()=>pcOpenRoom(s.id));
+        card.append(top,hwNode('h3','',s.quiz_title),hwNode('p','muted',s.question_count+' questions · '+s.time_limit_seconds+' seconds per question'),b);grid.append(card);
+    }
+    if(!d.open_sessions.length)grid.append(hwNode('p','muted','No open challenges. Enter a joining code from your teacher.'));
+    const h=d.history;$('pc-h-count').textContent=hwNum(h.length);$('pc-h-points').textContent=hwNum(h.reduce((sum,r)=>sum+r.points,0));$('pc-h-best').textContent=h.length?pcRankLabel(Math.min(...h.map(r=>r.rank))):'—';$('pc-h-first').textContent=hwNum(h.filter(r=>r.rank===1).length);
+    const body=$('pc-history-body');body.replaceChildren();
+    for(const r of h){
+        const tr=hwNode('tr'),name=hwNode('td');name.append(hwNode('strong','',r.quiz_title),hwNode('small','',r.class_name));tr.append(name);
+        for(const value of [hwDate(r.ended_at),pcRankLabel(r.rank)+' of '+r.participant_count,r.correct_answers+' / '+r.question_count,r.answered_questions+' / '+r.question_count,hwNum(r.points)])tr.append(hwNode('td','',value));
+        body.append(tr);
+    }
+    $('pc-history-empty').hidden=!!h.length;$('pc-history-table').hidden=!h.length;$('pc-ranking-content').hidden=false;pcControls();
+}
+async function pcLoadDashboard(quiet=false){
+    if(!pcCurrent()||pcActionBusy||pcListBusy)return;
+    const n=++pcListReq,v=pcView,g=generation,uid=activeId;
+    const current=()=>n===pcListReq&&v===pcView&&g===generation&&uid===activeId&&pcCurrent();
+    pcListBusy=true;pcControls();if(!quiet){pcMessage('pc-status','Loading challenges…');pcMessage('pc-rank-status','Loading rankings…');}
+    try{
+        const d=await pcRPC('get_student_challenge_dashboard',{p_limit:50},current,uid,true);
+        if(!current())return;pcValidateDashboard(d,uid);
+        const changed=!pcDashboard||JSON.stringify({...d,server_time:null})!==JSON.stringify({...pcDashboard,server_time:null});
+        pcDashboard=d;if(changed||!quiet)pcRenderDashboard();
+        pcMessage('pc-status','✓ Challenges updated from database','good');pcMessage('pc-rank-status','✓ Rankings updated from database','good');
+    }catch(error){
+        if(!current())return;
+        if(error?.code==='42501'){deny('Active student access required. Please sign in again.');return;}
+        pcClearDashboard();pcMessage('pc-status',pcError(error),'bad');pcMessage('pc-rank-status',pcError(error),'bad');
+    }finally{if(current()){pcListBusy=false;pcControls();}}
+}
+function pcEnter(){pcReset();pcLoadDashboard();}
+function pcNotice(text,kind=''){$('pc-answer-notice').className='pc-answer-notice '+kind;$('pc-answer-notice').textContent=text;}
+function pcAnswerNotice(){
+    const d=pcState;if(!d?.question)return;
+    const s=d.session,a=d.own_answer;
+    if(['review','completed'].includes(s.status)){
+        if(!a)pcNotice('No answer submitted for this question.','bad');
+        else pcNotice(a.is_correct?'Correct! +100 points':'Not quite. +0 points.',a.is_correct?'good':'bad');
+    }else if(a)pcNotice('✓ Answer saved. Wait for your teacher to reveal the answer.','good');
+    else if(pcAck)pcNotice('✓ Answer accepted. Waiting for the room to synchronise.','good');
+    else if(pcActionBusy)pcNotice('Submitting your answer…');
+    else if(pcPending&&pcRemaining()>0&&d.controls.can_submit)pcNotice('Answer not confirmed. Retry the same selected answer before the timer ends.','bad');
+    else if(d.expired||pcRemaining()<=0||!d.controls.can_submit)pcNotice('Time is up. Wait for the teacher to reveal the answer.','bad');
+    else pcNotice('Choose one answer. Your first submitted answer is final.');
+}
+function pcTick(){
+    if(!pcRoomCurrent()||!pcState||pcState.session.status!=='question')return;
+    const remaining=pcRemaining(),seconds=Math.ceil(remaining/1000);
+    $('pc-timer').textContent=seconds?seconds+'s':'Time up';$('pc-timer').className='pc-timer'+(seconds<=5?' danger':'');
+    $('pc-timer-fill').style.width=Math.min(100,Math.max(0,remaining/(pcState.session.time_limit_seconds*1000)*100))+'%';
+    pcSyncAnswer();pcAnswerNotice();
+}
+function pcRenderRanks(d){
+    const body=$('pc-board-body');body.replaceChildren();
+    const me=d.leaderboard.find(r=>r.is_you);
+    $('pc-my-rank').textContent=pcRankLabel(me.rank);$('pc-my-points').textContent=hwNum(me.points);$('pc-my-correct').textContent=me.correct_answers+' / '+d.session.current_question;
+    for(const r of d.leaderboard){const tr=hwNode('tr',r.is_you?'pc-you':'');for(const v of [pcRankLabel(r.rank),r.username+(r.is_you?' (You)':''),r.correct_answers,hwNum(r.points)])tr.append(hwNode('td','',v));body.append(tr);}
+    $('pc-board-title').textContent=d.session.status==='completed'?'Final leaderboard':'Leaderboard';
+    $('pc-board-note').textContent=d.session.status==='completed'?'✓ Your final result has been saved. Equal scores share the same rank.':'Equal scores share the same rank.';
+    $('pc-finish-actions').hidden=d.session.status!=='completed';
+}
+function pcRenderState(){
+    if(!pcState)return;const d=pcState,s=d.session,q=d.question,a=d.own_answer;
+    $('pc-room-title').textContent=s.quiz_title;$('pc-room-meta').textContent=d.class_name+' · '+s.question_count+' questions · '+s.time_limit_seconds+'s each';
+    $('pc-room-badge').textContent=d.expired?'EXPIRED':pcLabel(s.status);$('pc-room-content').hidden=false;
+    $('pc-lobby').hidden=s.status!=='lobby';$('pc-question').hidden=!q;$('pc-leaderboard').hidden=d.leaderboard===null;
+    $('pc-lobby-text').textContent=d.expired?'This room has expired. Ask your teacher for a new challenge.':'Waiting for your teacher to start the challenge.';
+    $('pc-participants').textContent=hwNum(d.participant_count);
+    $('pc-timer-bar').hidden=s.status!=='question';$('pc-timer').className='pc-timer';$('pc-timer').textContent=s.status==='question'?'':s.status==='completed'?'Final question':'Answer revealed';
+    $('pc-question-number').textContent=q?'QUESTION '+q.question_number+' OF '+s.question_count:'';
+    $('pc-question-help').textContent=s.status==='question'?'Choose one answer. Your first submitted answer is final.':s.status==='completed'?'Final answer review':'Answer review';
+    $('pc-prompt').textContent=q?.prompt||'';const grid=$('pc-options');grid.replaceChildren();
+    const selected=a?.selected_option??pcAck?.option??pcPending?.option??null;
+    for(const [i,opt] of (q?.options||[]).entries()){
+        const num=i+1,revealed=Object.hasOwn(q,'correct_option'),chosen=selected===num,correct=revealed&&num===q.correct_option,wrong=revealed&&chosen&&!correct;
+        const b=hwNode('button','pc-option'+(correct?' right':wrong?' wrong':chosen?(a||pcAck?' chosen':' waiting'):''));
+        b.type='button';b.dataset.option=String(num);b.setAttribute('aria-label',String.fromCharCode(65+i)+': '+opt+(correct?' (Correct answer)':chosen?' (Your selection)':''));
+        b.append(hwNode('span','pc-letter',String.fromCharCode(65+i)),hwNode('span','pc-option-text',opt+(correct?' · Correct':chosen&&wrong?' · Your answer':chosen?' · Your choice':'')));
+        b.addEventListener('click',()=>pcSubmit(num));grid.append(b);
+    }
+    $('pc-explanation').hidden=!q||!Object.hasOwn(q,'correct_option');$('pc-explanation').textContent=q?.explanation||'';
+    $('pc-board-body').replaceChildren();if(d.leaderboard!==null)pcRenderRanks(d);
+    if(s.status==='cancelled')pcMessage('pc-room-status','Your teacher cancelled this challenge.','bad');
+    else if(d.expired)pcMessage('pc-room-status','Challenge expired. Ask your teacher for a new code.','bad');
+    else pcMessage('pc-room-status',s.status==='completed'?'✓ Challenge complete':'✓ Connected to live challenge','good');
+    pcAnswerNotice();pcTick();pcControls();
+}
+async function pcLoadState(quiet=false){
+    if(!pcRoomCurrent()||pcRoomBusy||pcActionBusy||(quiet&&document.hidden))return;
+    const id=pcRoomId,n=++pcRoomReq,v=pcView,g=generation,uid=activeId;
+    const current=()=>id===pcRoomId&&n===pcRoomReq&&v===pcView&&g===generation&&uid===activeId&&pcRoomCurrent();
+    pcRoomBusy=true;if(!quiet)pcMessage('pc-room-status','Connecting to challenge…');
+    try{
+        const d=await pcRPC('get_live_challenge_state',{p_session_id:id},current,uid,false);
+        if(!current())return;pcValidateState(d,id,uid);
+        const old=pcState?.session;
+        if(d.session.status!=='question'||d.own_answer||
+           (pcPending&&pcPending.question!==d.session.current_question)||
+           (pcAck&&pcAck.question!==d.session.current_question)){
+            pcPending=null;pcAck=null;
+        }
+        if(old&&(old.current_question!==d.session.current_question||old.status!==d.session.status))pcMessage('pc-action-status');
+        pcServerAt=Date.parse(d.server_time);pcClockAt=performance.now();pcState=d;
+        const key=JSON.stringify({...d,server_time:null});
+        if(key!==pcKey){pcKey=key;pcRenderState();}else{pcTick();pcControls();}
+        if(!pcOpen(d.session.status)){pcStop();if(pcDashboard?.open_sessions.some(s=>s.id===id)||d.session.status==='completed'&&!pcDashboard?.history.some(h=>h.session_id===id))pcLoadDashboard();}
+    }catch(error){
+        if(!current())return;
+        if(error?.code==='42501'){pcCloseRoom();pcMessage('pc-status','Challenge unavailable or access denied.','bad');pcLoadDashboard();return;}
+        pcClearRoom();pcMessage('pc-room-status',pcError(error),'bad');
+    }finally{if(current()){pcRoomBusy=false;pcControls();}}
+}
+function pcOpenRoom(id,joined=false){
+    if(!pcCurrent()||currentPage!=='challenge'||pcActionBusy||(!joined&&!pcDashboard?.open_sessions.some(s=>s.id===id)))return;
+    pcCloseRoom();pcRoomId=id;$('pc-room').hidden=false;pcMessage('pc-room-status','Connecting to challenge…');
+    $('pc-room').scrollIntoView?.({block:'start'});pcPoll=setInterval(()=>pcLoadState(true),2000);pcClock=setInterval(pcTick,250);
+    pcLoadState();pcControls();
+}
+async function pcJoin(e){
+    e.preventDefault();if(!pcCurrent()||currentPage!=='challenge'||pcActionBusy||$('pc-join').disabled)return;
+    const code=pcCode(),v=pcView,g=generation,uid=activeId;
+    const current=()=>v===pcView&&g===generation&&uid===activeId&&pcCurrent()&&currentPage==='challenge';
+    pcActionBusy=true;pcControls();pcMessage('pc-join-status','Joining challenge…');
+    let joined=null,notice='',kind='bad';
+    try{
+        const d=await pcRPC('join_live_challenge',{p_join_code:code},current,uid,true);
+        if(!current())return;
+        if(!d||d.scope!=='own'||d.student_id!==uid||d.session?.join_code!==code||typeof d.rejoined!=='boolean'||!pcStamp(d.joined_at))throw Error('Unconfirmed joining response');
+        pcHeader(d.session);joined=d.session.id;notice=d.rejoined?'✓ Challenge rejoined':'✓ Challenge joined';kind='good';
+    }catch(error){if(current())notice=pcError(error);}
+    finally{if(current()){pcActionBusy=false;pcControls();pcMessage('pc-join-status',notice,kind);if(joined){$('pc-code').value='';pcOpenRoom(joined,true);pcLoadDashboard();}}}
+}
+async function pcSubmit(option){
+    if(!pcCanAnswer()||!pcInt(option,1,4)||(pcPending&&pcPending.option!==option)||pcAck)return;
+    const id=pcRoomId,q=pcState.session.current_question,v=pcView,g=generation,uid=activeId;
+    const current=()=>id===pcRoomId&&v===pcView&&g===generation&&uid===activeId&&pcRoomCurrent();
+    pcPending={question:q,option};pcRoomReq++;pcRoomBusy=false;pcActionBusy=true;pcRenderState();pcMessage('pc-action-status','Submitting your answer…');
+    let notice='',kind='bad';
+    try{
+        const d=await pcRPC('submit_live_challenge_answer',{p_session_id:id,p_question_number:q,p_selected_option:option},current,uid,false);
+        if(!current())return;
+        if(!d||d.scope!=='own'||d.student_id!==uid||d.session_id!==id||d.question_number!==q||d.selected_option!==option||!pcStamp(d.answered_at)||typeof d.duplicate_submission!=='boolean'||Object.hasOwn(d,'points')||Object.hasOwn(d,'is_correct'))throw Error('Unconfirmed answer');
+        pcAck={question:q,option};notice='✓ Answer saved';kind='good';
+    }catch(error){if(current())notice=pcError(error);}
+    finally{if(current()){
+        pcActionBusy=false;pcKey='';pcControls();await pcLoadState(false);
+        if(current())pcMessage('pc-action-status',notice,kind);
+    }}
+}
+$('pc-code').addEventListener('input',()=>{$('pc-code').value=$('pc-code').value.toUpperCase();pcControls();});
+$('pc-join-form').addEventListener('submit',pcJoin);
+$('pc-refresh').addEventListener('click',()=>{pcLoadDashboard();if(pcRoomId)pcLoadState();});
+$('pc-rank-refresh').addEventListener('click',()=>pcLoadDashboard());
+$('pc-room-refresh').addEventListener('click',()=>pcLoadState());
+$('pc-room-close').addEventListener('click',()=>{if(!pcActionBusy)pcCloseRoom(true);});
+$('pc-retry').addEventListener('click',()=>{if(pcPending)pcSubmit(pcPending.option);});
+document.addEventListener('visibilitychange',()=>{if(pcRoomCurrent()&&!document.hidden)pcLoadState(true);});
+
 $('hw-timezone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||'local time';
 $('hw-refresh').addEventListener('click',()=>loadStudentHomework(false));
 $('hw-search').addEventListener('input',renderStudentHomework);
@@ -313,5 +741,5 @@ $('hw-filter').addEventListener('change',renderStudentHomework);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkStudentHomework();});
 window.addEventListener('focus',checkStudentHomework);
 
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open))});$('overlay').addEventListener('click',closeMenu);$('logout').addEventListener('click',async()=>{if(loggingOut)return;loggingOut=true;stopHomeworkMonitor();resetHomework();resetStudentSchedule();$('logout').disabled=true;try{const {error}=await window.supabaseClient.auth.signOut({scope:'local'});if(error)throw error;hideApp();location.replace('../login.html')}catch(e){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;$('logout').disabled=false;loggingOut=false;if(activeId){startHomeworkMonitor();loadStudentHomework(false);loadStudentSchedule(false);}}});if(window.supabaseClient)window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(activeId&&session?.user?.id!==activeId)){hideApp();location.replace('../login.html')}});window.addEventListener('pagehide',hideApp);window.addEventListener('pageshow',e=>{if(e.persisted)initialise()});initialise();
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open))});$('overlay').addEventListener('click',closeMenu);$('logout').addEventListener('click',async()=>{if(loggingOut||pcActionBusy)return;loggingOut=true;stopHomeworkMonitor();resetHomework();resetStudentSchedule();pcReset();$('logout').disabled=true;try{const {error}=await window.supabaseClient.auth.signOut({scope:'local'});if(error)throw error;hideApp();location.replace('../login.html')}catch(e){$('error').textContent='Unable to log out. Please try again.';$('error').hidden=false;$('logout').disabled=false;loggingOut=false;if(activeId){startHomeworkMonitor();loadStudentHomework(false);loadStudentSchedule(false);if(pcCurrent())pcEnter();}}});if(window.supabaseClient)window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(activeId&&session?.user?.id!==activeId)){hideApp();location.replace('../login.html')}});window.addEventListener('pagehide',hideApp);window.addEventListener('pageshow',e=>{if(e.persisted)initialise()});initialise();
 </script></body></html>
