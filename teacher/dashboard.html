@@ -31,7 +31,7 @@
 <section id="denied" class="status" hidden><article><img src="../assets/logo.svg" alt="FluentSteps"><h2>Teacher access unavailable</h2><p>This workspace requires a verified teacher or administrator account.</p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></article></section>
 <div id="app" hidden>
 <div id="overlay" class="overlay"></div>
-<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.6<br>Small steps. Big progress.</footer></aside>
+<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.6.1<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><div><button id="menu" class="outline menu" aria-label="Toggle navigation" aria-expanded="false">☰</button> <strong>Teaching Workspace</strong></div><div class="actions"><span id="role" class="role"></span><a id="admin-link" class="outline" href="../admin/dashboard.html" hidden>Admin Portal</a><button id="logout" class="outline">Log out</button></div></header>
 <div class="content"><p id="error" class="error" role="alert" hidden></p>
 <section id="overview"><div class="crumb">TEACHER STUDIO / OVERVIEW</div><div class="hero"><h1>Ready to teach, <span id="name"></span>?</h1><p>Make every lesson an opportunity to speak. Launch your classroom, guide practice and help students build confidence.</p></div>
@@ -214,7 +214,7 @@
   </div>
 </section>
 <section id="module" hidden><div class="crumb" id="module-crumb"></div><div class="card"><div class="icon" id="module-icon"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned">Not yet implemented</span><p>This section will be connected in a future development phase. No live data or management operations are available here yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section>
-<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.6</footer></div></main></div>
+<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.6.1</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-client.js"></script>
 <script src="../auth.js"></script>
@@ -223,14 +223,15 @@
 const $=id=>document.getElementById(id);
 const modules={overview:['▦','Overview',''],classroom:['🖥️','Live Classroom','Launch interactive presentations.'],classes:['👥','My Classes','View assigned classes and active enrolments.'],schedule:['📅','Schedule','Plan upcoming classroom lessons.'],library:['📚','Lesson Library','Explore teaching materials by level.'],homework:['📝','Homework','Publish learning activities, review completion and track deadlines.'],challenges:['🏆','Live Challenges','Launch multiplayer games and view student rankings.'],audio:['🎧','Audio Library','Access original listening and pronunciation resources.'],results:['📊','Student Results','Review lesson progress, assessment performance and practice needs.']};
 let activeUser=null, activeRole=null, generation=0, loggingOut=false;
-let monitoring=false, monitorTimer=null;
+let monitoring=false, monitorTimer=null, lastAccessCheckAt=0;
 const MONITOR_INTERVAL=30000;
+const ACCESS_MIN_GAP=25000;
 function stopMonitoring(){clearInterval(monitorTimer);monitorTimer=null;}
-function startMonitoring(){stopMonitoring();monitorTimer=setInterval(checkAccess,MONITOR_INTERVAL);}
+function startMonitoring(){stopMonitoring();lastAccessCheckAt=Date.now();monitorTimer=setInterval(checkAccess,MONITOR_INTERVAL);}
 async function checkAccess(){
- if(!activeUser||monitoring||loggingOut||document.hidden)return;
+ if(!activeUser||monitoring||loggingOut||document.hidden||Date.now()-lastAccessCheckAt<ACCESS_MIN_GAP)return;
  const ticket=generation, expectedUser=activeUser, expectedRole=activeRole;
- monitoring=true;
+ lastAccessCheckAt=Date.now();monitoring=true;
  try{
   const auth=window.FluentStepsAuth;
   const profile=await auth.getProfile();
@@ -238,12 +239,10 @@ async function checkAccess(){
   if(!profile||profile.id!==expectedUser||profile.role!==expectedRole)throw new Error('Account changed');
   await auth.validateAccountAccess(profile);
   if(ticket!==generation||loggingOut)return;
-  if(currentPage==='overview'||currentPage==='classes'||currentPage==='results'||currentPage==='homework')await loadClassOverview();
+  await quietlyVerifyDashboard(ticket,expectedUser,expectedRole);
  }catch(error){
   if(ticket!==generation||loggingOut)return;
-  hideApp();
-  $('loading').hidden=false;
-  await window.FluentStepsAuth.denySession();
+  await denyRosterSession();
  }finally{monitoring=false;}
 }
 function build(){
@@ -1303,6 +1302,88 @@ $('homework-report-refresh').addEventListener('click',loadHomeworkReport);
 $('homework-report-close').addEventListener('click',()=>resetHomeworkReport(true));
 $('homework-report-search').addEventListener('input',renderHomeworkReport);
 $('homework-report-filter').addEventListener('change',renderHomeworkReport);
+
+// V1.6.1: verify account/class access in the background without rebuilding
+// unchanged screens, disabling inputs, or reloading the document.
+function sameDashboardData(a,b){
+ const encode=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+ return encode(a)===encode(b);
+}
+async function quietDashboardRead(name,args,current,uid,role,previous,validate,apply,fail){
+ if(!current())return false;
+ try{
+  const data=await homeworkRPC(name,args,current,uid,role);
+  if(!current())return false;
+  const next=validate(data);
+  if(!sameDashboardData(previous,next))apply(next);
+  return true;
+ }catch(error){if(current())await fail(error);return false;}
+}
+async function quietlyVerifyDashboard(ticket,uid,role){
+ const page=currentPage,request=classRequest,snapshot=classData;
+ if(!['overview','classes','results','homework'].includes(page)||!snapshot||classLoading)return;
+ const current=()=>ticket===generation&&uid===activeUser&&role===activeRole&&!loggingOut&&!document.hidden&&page===currentPage&&request===classRequest&&!classLoading;
+ let changed=false;
+ const ok=await quietDashboardRead('get_teacher_class_overview',{},()=>current()&&classData===snapshot,uid,role,snapshot,
+  data=>validateClassData(data,role,uid),
+  next=>{
+   changed=true;classData=next;showClassStats();classMessage('✓ Live database statistics','success-text');renderClasses();
+   // Only real changes to class availability/capacity trigger reconciliation.
+   reconcileRoster();reconcileResults();reconcileHomework();
+  },
+  async error=>{
+   if(error?.code==='42501'){await denyRosterSession();return;}
+   clearClassData();classMessage('Unable to verify class access. Please refresh.','error-text');
+   if(page==='results')resultStatus('Unable to verify active classes. Please refresh.','error-text');
+   if(page==='homework')homeworkStatus('Unable to verify active classes. Please refresh.','error-text');
+  });
+ if(!ok||changed||!current())return;
+ // Verify open sensitive panels even when the class totals have not changed:
+ // a student may be removed/replaced without changing the enrolment count.
+ if(page==='classes'&&rosterData&&!rosterLoading&&rosterEligible(selectedRosterClass)){
+  const id=selectedRosterClass,req=rosterRequest,old=rosterData;
+  const valid=()=>current()&&req===rosterRequest&&id===selectedRosterClass&&rosterData===old&&!rosterLoading&&rosterEligible(id);
+  await quietDashboardRead('get_teacher_class_roster',{p_class_id:id},valid,uid,role,old,
+   data=>validateRosterData(data,role,id),next=>{rosterData=next;rosterClassMeta(next.class);renderRoster();},
+   ()=>resetRoster('Student roster access could not be verified. Open the roster again to refresh.'));
+  return;
+ }
+ if(page==='results'&&resultsData&&!resultsLoading&&resultsEligible(selectedResultsClass)){
+  const id=selectedResultsClass,req=resultsRequest,old=resultsData;
+  const valid=()=>current()&&req===resultsRequest&&id===selectedResultsClass&&resultsData===old&&!resultsLoading&&resultsEligible(id);
+  const loaded=await quietDashboardRead('get_teacher_class_results',{p_class_id:id},valid,uid,role,old,
+   data=>validateResultsData(data,role,id),next=>{resultsData=next;renderResults();},
+   ()=>{resetResults();resultNotice('Class results access could not be verified. Refresh results and select the class again.');});
+  if(!loaded||!current()||req!==resultsRequest||id!==selectedResultsClass)return;
+  if(selectedReportStudent&&!individualEligible(selectedReportStudent)){resetIndividual('The selected student is no longer actively enrolled or available to your account.');return;}
+  if(individualData&&!individualLoading&&individualEligible(selectedReportStudent)){
+   const studentId=selectedReportStudent,detailRequest=individualRequest,previous=individualData;
+   const detailCurrent=()=>current()&&req===resultsRequest&&id===selectedResultsClass&&detailRequest===individualRequest&&studentId===selectedReportStudent&&individualData===previous&&!individualLoading&&individualEligible(studentId);
+   await quietDashboardRead('get_teacher_student_results',{p_class_id:id,p_student_id:studentId},detailCurrent,uid,role,previous,
+    data=>validateIndividualData(data,role,id,studentId),
+    next=>{individualData=next;individualMeta(next.student,next.class);fillIndividualUnits(reportActivities(next.lessons,'lesson_id'),reportActivities(next.assessments,'assessment_id'));renderIndividual();},
+    ()=>resetIndividual('Individual report access could not be verified. Open the report again to refresh.'));
+  }
+  return;
+ }
+ if(page==='homework'&&homeworkData&&!homeworkLoading&&!homeworkBusy()&&homeworkEligible(selectedHomeworkClass)){
+  const id=selectedHomeworkClass,req=homeworkRequest,view=homeworkView,old=homeworkData;
+  const valid=()=>current()&&req===homeworkRequest&&view===homeworkView&&id===selectedHomeworkClass&&homeworkData===old&&!homeworkLoading&&!homeworkBusy()&&homeworkEligible(id);
+  const loaded=await quietDashboardRead('get_teacher_homework_overview',{p_class_id:id},valid,uid,role,old,
+   data=>validateHomeworkOverview(data,role,id),next=>{homeworkData=next;renderHomework();},
+   ()=>{resetHomework();homeworkNotice('Homework access could not be verified. Refresh homework and select the class again.','error-text');});
+  if(!loaded||!current()||req!==homeworkRequest||view!==homeworkView||id!==selectedHomeworkClass||homeworkBusy())return;
+  if(homeworkReportId&&!homeworkData?.assignments.some(h=>h.id===homeworkReportId)){resetHomeworkReport();return;}
+  if(homeworkReportData&&!homeworkReportLoading&&homeworkReportId){
+   const assignmentId=homeworkReportId,detailRequest=homeworkReportRequest,previous=homeworkReportData;
+   const detailCurrent=()=>current()&&req===homeworkRequest&&view===homeworkView&&id===selectedHomeworkClass&&detailRequest===homeworkReportRequest&&assignmentId===homeworkReportId&&homeworkReportData===previous&&!homeworkReportLoading&&!homeworkBusy()&&homeworkEligible(id);
+   await quietDashboardRead('get_teacher_homework_report',{p_class_id:id,p_assignment_id:assignmentId},detailCurrent,uid,role,previous,
+    data=>validateHomeworkReport(data,role,id,assignmentId),
+    next=>{homeworkReportData=next;renderHomeworkReport();},
+    ()=>{resetHomeworkReport();homeworkNotice('Homework report access could not be verified. Open the report again to refresh.','error-text');});
+  }
+ }
+}
 
 $('refresh-overview').addEventListener('click',loadClassOverview);
 $('refresh-classes').addEventListener('click',loadClassOverview);
