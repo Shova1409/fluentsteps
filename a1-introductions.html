@@ -677,7 +677,7 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
 
     <div id="dashboard" hidden>
 
-        <div class="pilot-note" role="note"><strong>New unit preview</strong>All six skill modules are ready to practise. The final assessment, Live Challenge and two Live Classrooms will be added next. Your existing Home &amp; Furniture progress stays separate.</div>
+        <div class="pilot-note" role="note"><strong>New unit preview</strong>All six skill modules and the final assessment are ready. Complete all six skills to unlock the assessment. The Live Challenge and two Live Classrooms will be added next. Your existing Home &amp; Furniture progress stays separate.</div>
         <!-- UNIT PROGRESS -->
 
         <section class="unit-progress">
@@ -784,8 +784,8 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
             <div class="trophy" aria-hidden="true">🏆</div>
             <div class="assessment-content">
                 <h3>07 · Final assessment</h3>
-                <p>Planned unit assessment · knowledge checks and speaking practice</p>
-                <p>The assessment is under development. Complete all six skill modules to prepare.</p>
+                <p>50 tasks · 40 scored questions + 10 required speaking and writing tasks · 45–60 minutes</p>
+                <p>Passing target: 32/40 (80%). Complete all six skill modules before starting.</p>
                 <div id="assessment-details" aria-live="polite"></div>
                 <div id="assessment-action"></div>
             </div>
@@ -886,6 +886,7 @@ const skills = [
 ];
 
 let progressByLesson = new Map();
+const assessmentId = "a1-intro-assessment";
 
 /* =====================================
    UTILITIES
@@ -1016,6 +1017,14 @@ async function loadDashboard() {
 
         if (progressError) throw progressError;
 
+        // Only query this learner's new Introductions assessment. Keep legacy
+        // Home & Furniture assessment progress separate and never overwrite it.
+        const { data: assessment, error: assessmentError } = await client
+            .from("assessment_progress")
+            .select("score,total_questions,practice_tasks,percentage,best_percentage,passed,attempts")
+            .eq("user_id", user.id)
+            .eq("assessment_id", assessmentId)
+            .maybeSingle();
 
         // Verify the account has not changed during loading.
 
@@ -1044,7 +1053,7 @@ async function loadDashboard() {
         renderUnitProgress();
 
         renderSkills();
-        renderAssessment();
+        renderAssessment(assessment, assessmentError);
 
         $("loading").hidden = true;
 
@@ -1329,12 +1338,91 @@ function renderSkills() {
 
 }
 
-function renderAssessment() {
-    $("assessment-details").textContent = "";
-    const locked = document.createElement("span");
-    locked.className = "coming-soon";
-    locked.textContent = "🔒 Coming soon";
-    $("assessment-action").replaceChildren(locked);
+function renderAssessment(record, error) {
+    const card = $("assessment-card");
+    const details = $("assessment-details");
+    const action = $("assessment-action");
+    card.classList.remove("passed");
+    details.replaceChildren();
+    action.replaceChildren();
+
+    const completed = skills.filter(skill =>
+        progressByLesson.get(skill.id)?.completed === true
+    ).length;
+    const eligible = completed === skills.length;
+    const passed = record?.passed === true;
+    const percent = value => value === null || value === undefined
+        ? "—"
+        : `${safePercentage(value).toFixed(2).replace(/\.?0+$/, "")}%`;
+
+    let status, statusClass, label;
+    if (error) {
+        status = "Assessment progress unavailable. Refresh to try again.";
+        statusClass = "status-locked";
+    } else if (passed) {
+        status = "✓ Assessment passed";
+        statusClass = "status-completed";
+        card.classList.add("passed");
+        if (eligible) label = "Retake assessment →";
+    } else if (!eligible) {
+        status = `🔒 Assessment locked · ${completed}/6 modules completed`;
+        statusClass = "status-locked";
+    } else if (record) {
+        status = "Assessment not yet passed";
+        statusClass = "status-not-started";
+        label = "Try again →";
+    } else {
+        status = "Ready to start";
+        statusClass = "status-not-started";
+        label = "Start assessment →";
+    }
+
+    const badge = document.createElement("span");
+    badge.className = `skill-status ${statusClass}`;
+    badge.textContent = status;
+    details.appendChild(badge);
+
+    if (record && !error) {
+        const stats = document.createElement("div");
+        stats.className = "statistics";
+        const values = [
+            ["Best score", percent(record.best_percentage), passed ? "positive" : "negative"],
+            ["Latest score", percent(record.percentage), Number(record.percentage) >= 80 ? "positive" : "negative"],
+            ["Attempts", String(Math.max(0, Math.floor(Number(record.attempts) || 0))), ""]
+        ];
+        for (const [name, value, color] of values) {
+            const item = document.createElement("div");
+            item.className = "statistic";
+            const number = document.createElement("div");
+            number.className = `statistic-value ${color}`;
+            number.textContent = value;
+            const caption = document.createElement("div");
+            caption.className = "statistic-label";
+            caption.textContent = name;
+            item.append(number, caption);
+            stats.appendChild(item);
+        }
+        details.appendChild(stats);
+        if (passed && Number(record.percentage) < 80) {
+            const note = document.createElement("p");
+            note.className = "positive";
+            note.textContent = "✓ Your previously earned passing status is preserved.";
+            details.appendChild(note);
+        }
+    }
+
+    if (label && eligible && !error) {
+        const link = document.createElement("a");
+        link.className = "button";
+        link.href = `lesson.html?id=${encodeURIComponent(assessmentId)}`;
+        link.textContent = label;
+        action.appendChild(link);
+    } else if (!error) {
+        const locked = document.createElement("span");
+        locked.className = "coming-soon";
+        locked.textContent = "Complete all six skill modules to start";
+        action.appendChild(locked);
+    }
 }
 
 /* =====================================
