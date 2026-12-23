@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.8.1 — A1 speaker-aware audio (legacy behaviour retained)
+   Version 2.8.2 — Contextual listening tasks (legacy behaviour retained)
    ========================================= */
 
 "use strict";
@@ -377,13 +377,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (question.passage) {
 
-            $("question-content").appendChild(
-                createElement(
-                    "div",
-                    "reading-passage",
-                    question.passage
-                )
+            const passage = createElement(
+                "div",
+                "reading-passage",
+                question.passage
             );
+            if (question.passageFormat === "lines") passage.style.whiteSpace = "pre-line";
+            $("question-content").appendChild(passage);
 
         }
 
@@ -392,8 +392,12 @@ document.addEventListener("DOMContentLoaded", () => {
             case "multiple-choice":
             case "picture":
             case "true-false":
-            case "listening":
                 renderMultipleChoice(question);
+                break;
+
+            case "listening":
+                if (question.inputMode === "text") renderTextInput(question);
+                else renderMultipleChoice(question);
                 break;
 
             case "fill-blank":
@@ -427,6 +431,15 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =====================================
        IMAGES AND AUDIO
        ===================================== */
+
+    function transcriptFor(question) {
+        if (Array.isArray(question.voiceTurns) &&
+            question.voiceTurns.length > 0 &&
+            question.voiceTurns.every(turn => turn.speaker && turn.text)) {
+            return question.voiceTurns.map(turn => turn.speaker + ": " + turn.text).join("\n");
+        }
+        return question.dialogue?.join("\n") || question.audioText || "";
+    }
 
     function renderMedia(question) {
 
@@ -1044,7 +1057,7 @@ document.addEventListener("DOMContentLoaded", () => {
             correct,
             openEnded,
             explanation: question.explanation || "",
-            transcript: question.type === "listening" ? (question.dialogue?.join("\n") || question.audioText || "") : ""
+            transcript: question.type === "listening" && question.transcriptAfterAnswer !== false ? transcriptFor(question) : ""
 
         });
 
@@ -1116,10 +1129,10 @@ document.addEventListener("DOMContentLoaded", () => {
             .querySelectorAll("input, textarea")
             .forEach(input => input.disabled = true);
 
-        if (!isAssessment() && question.type === "listening" && (question.audioText || question.dialogue)) {
+        if (!isAssessment() && question.type === "listening" && question.transcriptAfterAnswer !== false && (question.audioText || question.dialogue)) {
             const transcript = createElement("div", "reading-passage");
             transcript.append(createElement("strong", "", "Audio transcript"),
-                createElement("p", "", question.dialogue ? question.dialogue.join("\n") : question.audioText));
+                createElement("p", "", transcriptFor(question)));
             transcript.style.whiteSpace = "pre-line";
             $("question-content").appendChild(transcript);
         }

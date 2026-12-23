@@ -2048,3 +2048,2028 @@ const patches={
 };
 for(const [id,p] of Object.entries(patches)){const l=window.FluentStepsLessons?.[id];if(!l)continue;l.material=p.material;for(const [i,turns] of Object.entries(p.questions)){if(l.questions[i])l.questions[i].voiceTurns=turns;}}
 })();
+
+/* Phase 20.2.2 — original, contextual communicative Unit 01 content. */
+(function(){
+"use strict";
+const revision={
+  "a1-intro-vocabulary": {
+    "material": "<style>.intro-scope{color:#172033}.intro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}.intro-word{border:1px solid #e6e3f1;border-radius:14px;background:#faf9ff;padding:14px;min-width:0}.intro-word strong{display:block;color:#3730a3;font-size:17px}.intro-word small{display:block;margin:4px 0;color:#475569}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:8px 11px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-callout{background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;padding:14px 18px;margin:16px 0}.intro-dialogue{display:grid;gap:8px;margin:12px 0 20px}.intro-turn{padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.intro-turn strong{color:#4338ca}.intro-tom{width:min(190px,42%);height:auto;object-fit:contain;float:right;margin:0 0 12px 18px;border-radius:14px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-rule{overflow:hidden}.intro-scope h3{margin:22px 0 10px}.intro-scope ul{padding-left:22px}.intro-scope p{margin:8px 0}@media(max-width:700px){.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.intro-grid{grid-template-columns:1fr}.intro-tom{float:none;width:130px;margin:8px 0}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Learn a few phrases, listen to each one, and say it aloud. The goal is to greet someone and introduce yourself, not simply recognise words.</p><div class=\"intro-callout\"><strong>Listen → repeat → use it.</strong><p>After each group, close your eyes or look away and say three words or phrases from memory.</p><p>Character voices are matched to the speaker when available. Choose and preview different English voices in Voice options. Final recorded FluentSteps audio will be added later.</p><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div><h3>Greetings and polite replies</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>Hello</strong><small>A greeting at any time.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Hello\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Hi</strong><small>An informal greeting.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Hi\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good morning</strong><small>A greeting in the morning.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good morning\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good afternoon</strong><small>A greeting in the afternoon.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good afternoon\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good evening</strong><small>A greeting in the evening.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good evening\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Nice to meet you</strong><small>Say this when you meet someone for the first time.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Nice to meet you\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Thank you</strong><small>Say this after someone helps you.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Thank you\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Please</strong><small>Use this to make a request polite.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Please\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Goodbye</strong><small>Say this when you leave.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Goodbye\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good night</strong><small>Say this when leaving in the late evening or going to bed.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good night\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Numbers 0–10</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>Zero</strong><small>0</small><button type=\"button\" class=\"intro-audio\" data-text=\"Zero\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>One</strong><small>1</small><button type=\"button\" class=\"intro-audio\" data-text=\"One\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Two</strong><small>2</small><button type=\"button\" class=\"intro-audio\" data-text=\"Two\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Three</strong><small>3</small><button type=\"button\" class=\"intro-audio\" data-text=\"Three\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Four</strong><small>4</small><button type=\"button\" class=\"intro-audio\" data-text=\"Four\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Five</strong><small>5</small><button type=\"button\" class=\"intro-audio\" data-text=\"Five\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Six</strong><small>6</small><button type=\"button\" class=\"intro-audio\" data-text=\"Six\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Seven</strong><small>7</small><button type=\"button\" class=\"intro-audio\" data-text=\"Seven\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Eight</strong><small>8</small><button type=\"button\" class=\"intro-audio\" data-text=\"Eight\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Nine</strong><small>9</small><button type=\"button\" class=\"intro-audio\" data-text=\"Nine\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Ten</strong><small>10</small><button type=\"button\" class=\"intro-audio\" data-text=\"Ten\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Alphabet: spell your name</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>A</strong><button type=\"button\" class=\"intro-audio\" data-text=\"A\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>B</strong><button type=\"button\" class=\"intro-audio\" data-text=\"B\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>C</strong><button type=\"button\" class=\"intro-audio\" data-text=\"C\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>D</strong><button type=\"button\" class=\"intro-audio\" data-text=\"D\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>E</strong><button type=\"button\" class=\"intro-audio\" data-text=\"E\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>F</strong><button type=\"button\" class=\"intro-audio\" data-text=\"F\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>G</strong><button type=\"button\" class=\"intro-audio\" data-text=\"G\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>H</strong><button type=\"button\" class=\"intro-audio\" data-text=\"H\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>I</strong><button type=\"button\" class=\"intro-audio\" data-text=\"I\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>J</strong><button type=\"button\" class=\"intro-audio\" data-text=\"J\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>K</strong><button type=\"button\" class=\"intro-audio\" data-text=\"K\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>L</strong><button type=\"button\" class=\"intro-audio\" data-text=\"L\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>M</strong><button type=\"button\" class=\"intro-audio\" data-text=\"M\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>N</strong><button type=\"button\" class=\"intro-audio\" data-text=\"N\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>O</strong><button type=\"button\" class=\"intro-audio\" data-text=\"O\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>P</strong><button type=\"button\" class=\"intro-audio\" data-text=\"P\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Q</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Q\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>R</strong><button type=\"button\" class=\"intro-audio\" data-text=\"R\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>S</strong><button type=\"button\" class=\"intro-audio\" data-text=\"S\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>T</strong><button type=\"button\" class=\"intro-audio\" data-text=\"T\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>U</strong><button type=\"button\" class=\"intro-audio\" data-text=\"U\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>V</strong><button type=\"button\" class=\"intro-audio\" data-text=\"V\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>W</strong><button type=\"button\" class=\"intro-audio\" data-text=\"W\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>X</strong><button type=\"button\" class=\"intro-audio\" data-text=\"X\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Y</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Y\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Z</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Z\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Days of the week</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>Monday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Monday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Tuesday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Tuesday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Wednesday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Wednesday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Thursday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Thursday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Friday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Friday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Saturday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Saturday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Sunday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Sunday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Countries</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>England</strong><small>Tom is from England.</small><button type=\"button\" class=\"intro-audio\" data-text=\"England\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Uzbekistan</strong><small>I am from Uzbekistan.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Uzbekistan\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Czechia</strong><small>I am from Czechia.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Czechia\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Spain</strong><small>She is from Spain.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Spain\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Poland</strong><small>He is from Poland.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Poland\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Japan</strong><small>She is from Japan.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Japan\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Useful classroom phrases</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>What&#39;s your name?</strong><small>Ask for a name.</small><button type=\"button\" class=\"intro-audio\" data-text=\"What&#39;s your name?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>I&#39;m Tom.</strong><small>Say your name.</small><button type=\"button\" class=\"intro-audio\" data-text=\"I&#39;m Tom.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Where are you from?</strong><small>Ask about a country.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Where are you from?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Can you repeat that, please?</strong><small>Ask someone to say it again.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Can you repeat that, please?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>How do you spell it?</strong><small>Ask for the letters in a name.</small><button type=\"button\" class=\"intro-audio\" data-text=\"How do you spell it?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>I don&#39;t understand.</strong><small>Say that you need help.</small><button type=\"button\" class=\"intro-audio\" data-text=\"I don&#39;t understand.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Listen, please.</strong><small>A classroom instruction.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Listen, please.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><div class=\"intro-callout\"><strong>Pronunciation and spelling</strong><p>Listen to your name or say it slowly. Practise with Tom: T – O – M. Emphasise the stressed part of familiar words: GOOD morning, THANK you. Clear communication is the goal, not imitation of a particular accent.</p><button type=\"button\" class=\"intro-audio\" data-text=\"T. O. M.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Hear the letters</button></div><h3>Meet a classmate</h3><p>Tom and Mina are waiting outside their English classroom. Listen to the whole exchange first, then practise each line.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Hi! Are you in this class?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Yes, I am.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Great! I’m Tom.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Hi, Tom. I’m Mina.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Nice to meet you.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;You too.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Where are you from?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Uzbekistan. And you?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;England.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to conversation</button><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Tom:</strong> Hi! Are you in this class? <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Hi! Are you in this class?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> Yes, I am. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Yes, I am.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Great! I’m Tom. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Great! I’m Tom.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> Hi, Tom. I’m Mina. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Hi, Tom. I’m Mina.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Nice to meet you. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Nice to meet you.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> You too. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;You too.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Where are you from? <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Where are you from?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> Uzbekistan. And you? <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Uzbekistan. And you?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> England. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;England.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><div class=\"intro-callout\"><strong>Useful expressions</strong><p>“You too” is a natural short reply to “Nice to meet you.” “And you?” asks the same question back.</p></div><div class=\"intro-callout\"><strong>Your turn</strong><p>Play both roles. Now replace the names and countries with your own or invented details. Say the same conversation without reading.</p></div><h3>A message to the class</h3><div class=\"intro-profile\"><strong>Tom</strong><p>Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. I’m new to the class. Nice to meet you all!</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. I’m new to the class. Nice to meet you all!&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to Tom</button></div><div class=\"intro-callout\"><strong>Read, understand, then retell</strong><p>Where is Tom from? Where is he now? Tell someone two facts about Tom. Then introduce yourself.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>"
+  },
+  "a1-intro-grammar": {
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Use the verb be to introduce yourself, talk about another person and ask simple questions. Practise each example aloud.</p><h3>1. Say who you are</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Subject</th><th scope=\"col\">Full form</th><th scope=\"col\">Short form</th></tr></thead><tbody><tr><th scope=\"row\">I</th><td>I am</td><td>I’m</td></tr><tr><th scope=\"row\">you</th><td>you are</td><td>you’re</td></tr><tr><th scope=\"row\">he</th><td>he is</td><td>he’s</td></tr><tr><th scope=\"row\">she</th><td>she is</td><td>she’s</td></tr><tr><th scope=\"row\">it</th><td>it is</td><td>it’s</td></tr></tbody></table></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Introduce yourself</h4><p>I am Tom. I’m from England.</p><button type=\"button\" class=\"intro-audio\" data-text=\"I am Tom. I’m from England.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>Introduce someone else</h4><p>She is Mina. She’s from Uzbekistan.</p><button type=\"button\" class=\"intro-audio\" data-text=\"She is Mina. She’s from Uzbekistan.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article></div><div class=\"intro-callout\"><strong>Speak</strong><p>Say your name and country using I am. Say the same sentences again with I’m.</p></div><h3>2. Say no politely</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Full form</th><th scope=\"col\">Short form</th></tr></thead><tbody><tr><th scope=\"row\">I am not Tom.</th><td>I’m not Tom.</td></tr><tr><th scope=\"row\">You are not Tom.</th><td>You aren’t Tom.</td></tr><tr><th scope=\"row\">He is not Tom.</th><td>He isn’t Tom.</td></tr><tr><th scope=\"row\">She is not from England.</th><td>She isn’t from England.</td></tr></tbody></table></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Correct a name</h4><p>I’m not Tom. I’m Mina.</p><button type=\"button\" class=\"intro-audio\" data-text=\"I’m not Tom. I’m Mina.\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>Correct a country</h4><p>She isn’t from England. She’s from Uzbekistan.</p><button type=\"button\" class=\"intro-audio\" data-text=\"She isn’t from England. She’s from Uzbekistan.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article></div><h3>3. Ask and answer</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Statement</th><th scope=\"col\">Question</th><th scope=\"col\">Short answer</th></tr></thead><tbody><tr><th scope=\"row\">You are Tom.</th><td>Are you Tom?</td><td>Yes, I am. / No, I’m not.</td></tr><tr><th scope=\"row\">He is from England.</th><td>Is he from England?</td><td>Yes, he is. / No, he isn’t.</td></tr><tr><th scope=\"row\">She is Mina.</th><td>Is she Mina?</td><td>Yes, she is. / No, she isn’t.</td></tr></tbody></table></div><div class=\"intro-callout\"><strong>Question word order</strong><p>Put am, is or are before the person in yes/no questions. With what and where, say the question word first: What is your name? Where are you from?</p></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Ask for a name</h4><p>What is your name? My name is Tom.</p><button type=\"button\" class=\"intro-audio\" data-text=\"What is your name? My name is Tom.\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;text&quot;:&quot;What is your name?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;text&quot;:&quot;My name is Tom.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>Ask for a country</h4><p>Where are you from? I’m from England.</p><button type=\"button\" class=\"intro-audio\" data-text=\"Where are you from? I’m from England.\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;text&quot;:&quot;Where are you from?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;text&quot;:&quot;I’m from England.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article></div><h3>4. Real conversation</h3><p>Tom meets his teacher before class. Listen and notice the short answers and questions.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Excuse me. Are you Tom?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Yes, I am. Are you the teacher?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Yes, I am. I’m Anna. Where are you from?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;I’m from England.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Great. Nice to meet you.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Nice to meet you, too.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to conversation</button><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Anna:</strong> Excuse me. Are you Tom? <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Excuse me. Are you Tom?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Yes, I am. Are you the teacher? <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Yes, I am. Are you the teacher?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Anna:</strong> Yes, I am. I’m Anna. Where are you from? <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Yes, I am. I’m Anna. Where are you from?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> I’m from England. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;I’m from England.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Anna:</strong> Great. Nice to meet you. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Great. Nice to meet you.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Nice to meet you, too. <button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Nice to meet you, too.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><div class=\"intro-callout\"><strong>Notice and practise</strong><p>Find “Are you …?” and “Where are you from?” in the conversation. Practise with a partner. Change the name and country, and use a negative short answer in one exchange.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>"
+  },
+  "a1-intro-writing": {
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Write simple words, clear sentences and a short introduction. Use written English to prepare for a conversation, then speak without your notes.</p><h3>1. Listen and spell</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Hello</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Hello\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>Monday</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Monday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>England</h4><button type=\"button\" class=\"intro-audio\" data-text=\"England\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>Student</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Student\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article></div><h3>2. Capital letters and punctuation</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><th scope=\"row\">Capital I</th><td>I am Tom.</td></tr><tr><th scope=\"row\">Name</th><td>My name is Mina.</td></tr><tr><th scope=\"row\">Country</th><td>I am from Uzbekistan.</td></tr><tr><th scope=\"row\">Day</th><td>Today is Monday.</td></tr><tr><th scope=\"row\">Full stop</th><td>I am a student.</td></tr><tr><th scope=\"row\">Question mark</th><td>Where are you from?</td></tr></tbody></table></div><div class=\"intro-callout\"><strong>Writing check</strong><p>The engine checks spelling and word order in the graded tasks; it does not score capitalisation or final punctuation. Check these yourself.</p></div><h3>3. From notes to sentences</h3><div class=\"intro-profile\"><dl><dt>Name</dt><dd>Tom</dd><dt>Country</dt><dd>England</dd><dt>Role</dt><dd>Student</dd></dl><p><strong>Model:</strong> Hi, everyone! I’m Tom. I’m from England. This is my first English class. Nice to meet you!</p><button type=\"button\" class=\"intro-audio\" data-text=\"Hi, everyone! I’m Tom. I’m from England. This is my first English class. Nice to meet you!\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to model</button></div><div class=\"intro-callout\"><strong>Write → read aloud → speak</strong><p>Write your own introduction using real or invented details. Read it aloud once. Look away and introduce yourself again without reading.</p></div><h3>4. Self-check</h3><div class=\"intro-card\"><label><input type=\"checkbox\"> I used a greeting and a name.</label><label><input type=\"checkbox\"> I used am, is or are correctly.</label><label><input type=\"checkbox\"> I checked spelling, capital letters and punctuation.</label><label><input type=\"checkbox\"> I read my writing aloud and spoke without reading.</label><p>This checklist is for practice and is not saved.</p></div><div class=\"intro-callout\"><strong>How the lesson is scored</strong><p>Complete 20 tasks: 15 scored spelling, grammar and word-order exercises, followed by 5 independent writing tasks. Compare your last five responses with model answers. Those tasks are not automatically graded. Your account saves the scored result once all tasks are complete, not your personal written texts.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>"
+  },
+  "a1-intro-listening": {
+    "description": "Follow four first-day conversations. Listen for the main idea, replay for details, complete a registration card and retell what happened.",
+    "materialTitle": "Listen for meaning",
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:28px 0 12px}.intro-scope h4{margin:0 0 8px;color:#4338ca}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-dialogue{display:grid;gap:8px;margin:12px 0 20px}.intro-turn{padding:10px 14px;background:#f7f8ff;border:1px solid #e2e8f0;border-radius:10px}.intro-turn strong{color:#4338ca}.intro-chat{margin:8px 0;border-radius:13px;background:#f2effe;padding:12px 15px;border:1px solid #e8e4fa}.intro-chat strong{display:block;color:#4338ca;font-size:13px;margin-bottom:4px}.intro-steps{display:grid;gap:8px}.intro-steps li{padding-left:3px}.intro-scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.intro-scene{border:1px solid #e4e1f1;border-radius:12px;padding:12px}.intro-scene strong{color:#4338ca;display:block;margin-bottom:5px}@media(max-width:600px){.intro-grid,.intro-scene-grid{grid-template-columns:1fr}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Follow a first day at English class, from registration to saying goodbye. Listen for useful information, not every word.</p><h3>The four situations</h3><div class=\"intro-scene-grid\"><div class=\"intro-scene\"><strong>At reception</strong>Give your name and spell it.</div><div class=\"intro-scene\"><strong>Meeting a classmate</strong>Say hello and exchange names and countries.</div><div class=\"intro-scene\"><strong>In the classroom</strong>Ask for a repeat when you do not understand.</div><div class=\"intro-scene\"><strong>After class</strong>Check the next class and say goodbye.</div></div><div class=\"intro-callout\"><strong>How to listen</strong><ol class=\"intro-steps\"><li>Listen once. What is happening?</li><li>Listen again. Find the name, country, day, number or other detail.</li><li>Answer the questions. Use slow replay if needed.</li><li>After each group, read the transcript and retell what happened.</li></ol></div><h3>Try a short conversation</h3><p>Listen first. Are the speakers meeting for the first time, or saying goodbye?</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Ben&quot;,&quot;text&quot;:&quot;Hello. Are you in this class?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Sara&quot;,&quot;text&quot;:&quot;Yes, I am. I’m Sara.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Ben&quot;,&quot;text&quot;:&quot;I’m Ben. Nice to meet you.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Sara&quot;,&quot;text&quot;:&quot;You too.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Play warm-up</button><details><summary>Check the meaning and transcript</summary><p>They are meeting for the first time.</p><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Ben:</strong> Hello. Are you in this class?</div><div class=\"intro-turn\"><strong>Sara:</strong> Yes, I am. I’m Sara.</div><div class=\"intro-turn\"><strong>Ben:</strong> I’m Ben. Nice to meet you.</div><div class=\"intro-turn\"><strong>Sara:</strong> You too.</div></div><p>Say both names aloud. Then play the roles using your own names.</p></details><h3>Useful classroom expressions</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Are you here for the English class?</h4><p>A welcome question at reception.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Alex (reception)&quot;,&quot;text&quot;:&quot;Are you here for the English class?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>How do you spell it?</h4><p>Use this when you need the letters in a name.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;How do you spell it?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>Can you repeat that, please?</h4><p>Use this to ask someone to say something again.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Can you repeat that, please?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>See you then.</h4><p>A natural goodbye when you know when you will meet again.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;See you then.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article></div><div class=\"intro-callout\"><strong>Get ready</strong><p>Complete five questions for each conversation. You can listen again for each detail. The full transcript appears only after the fifth question of each group. The browser uses its available English voices; you can preview the character voices in Voice options.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>",
+    "questions": [
+      {
+        "type": "listening",
+        "question": "Where is Mina?",
+        "instructions": "Part 1 of 4 · At reception — Listen once for the main idea.",
+        "dialogue": [
+          "Good morning. Are you here for the English class?",
+          "Yes, I am.",
+          "What’s your name?",
+          "Mina.",
+          "Sorry, how do you spell it?",
+          "M. I. N. A.",
+          "Thank you. Where are you from?",
+          "Uzbekistan.",
+          "Your class is on Monday, in room four.",
+          "Thanks!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning. Are you here for the English class?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Yes, I am.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Mina.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Sorry, how do you spell it?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "M. I. N. A.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Thank you. Where are you from?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Uzbekistan.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Your class is on Monday, in room four.",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Thanks!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-1",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "At a language school",
+          "At home",
+          "At a café",
+          "At a shop"
+        ],
+        "answer": "At a language school",
+        "explanation": "She is joining an English class."
+      },
+      {
+        "type": "listening",
+        "question": "Complete the registration card: What is the student’s name?",
+        "instructions": "Part 1 of 4 · At reception — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Good morning. Are you here for the English class?",
+          "Yes, I am.",
+          "What’s your name?",
+          "Mina.",
+          "Sorry, how do you spell it?",
+          "M. I. N. A.",
+          "Thank you. Where are you from?",
+          "Uzbekistan.",
+          "Your class is on Monday, in room four.",
+          "Thanks!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning. Are you here for the English class?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Yes, I am.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Mina.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Sorry, how do you spell it?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "M. I. N. A.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Thank you. Where are you from?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Uzbekistan.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Your class is on Monday, in room four.",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Thanks!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-1",
+        "transcriptAfterAnswer": false,
+        "inputMode": "text",
+        "answer": [
+          "Mina",
+          "M-I-N-A",
+          "M I N A"
+        ],
+        "explanation": "The student says her name and spells it. Check the letters.",
+        "passage": "English class registration\nName: ______\nCountry: ______\nDay: ______\nRoom: ______",
+        "passageFormat": "lines"
+      },
+      {
+        "type": "listening",
+        "question": "Which country is on Mina’s registration card?",
+        "instructions": "Part 1 of 4 · At reception — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Good morning. Are you here for the English class?",
+          "Yes, I am.",
+          "What’s your name?",
+          "Mina.",
+          "Sorry, how do you spell it?",
+          "M. I. N. A.",
+          "Thank you. Where are you from?",
+          "Uzbekistan.",
+          "Your class is on Monday, in room four.",
+          "Thanks!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning. Are you here for the English class?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Yes, I am.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Mina.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Sorry, how do you spell it?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "M. I. N. A.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Thank you. Where are you from?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Uzbekistan.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Your class is on Monday, in room four.",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Thanks!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-1",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "England",
+          "Uzbekistan",
+          "Poland",
+          "Spain"
+        ],
+        "answer": "Uzbekistan",
+        "explanation": "Listen for the country after “Where are you from?”",
+        "passage": "English class registration\nName: ______\nCountry: ______\nDay: ______\nRoom: ______",
+        "passageFormat": "lines"
+      },
+      {
+        "type": "listening",
+        "question": "Complete the card: Which day is her class?",
+        "instructions": "Part 1 of 4 · At reception — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Good morning. Are you here for the English class?",
+          "Yes, I am.",
+          "What’s your name?",
+          "Mina.",
+          "Sorry, how do you spell it?",
+          "M. I. N. A.",
+          "Thank you. Where are you from?",
+          "Uzbekistan.",
+          "Your class is on Monday, in room four.",
+          "Thanks!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning. Are you here for the English class?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Yes, I am.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Mina.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Sorry, how do you spell it?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "M. I. N. A.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Thank you. Where are you from?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Uzbekistan.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Your class is on Monday, in room four.",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Thanks!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-1",
+        "transcriptAfterAnswer": false,
+        "inputMode": "text",
+        "answer": "Monday",
+        "explanation": "Days of the week begin with a capital letter.",
+        "passage": "English class registration\nName: ______\nCountry: ______\nDay: ______\nRoom: ______",
+        "passageFormat": "lines"
+      },
+      {
+        "type": "listening",
+        "question": "Complete the card: What is the room number?",
+        "instructions": "Part 1 of 4 · At reception — Listen again for the last detail. Then retell the key facts aloud.",
+        "dialogue": [
+          "Good morning. Are you here for the English class?",
+          "Yes, I am.",
+          "What’s your name?",
+          "Mina.",
+          "Sorry, how do you spell it?",
+          "M. I. N. A.",
+          "Thank you. Where are you from?",
+          "Uzbekistan.",
+          "Your class is on Monday, in room four.",
+          "Thanks!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning. Are you here for the English class?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Yes, I am.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Mina.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Sorry, how do you spell it?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "M. I. N. A.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Thank you. Where are you from?",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Uzbekistan.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Your class is on Monday, in room four.",
+            "role": "male",
+            "speaker": "Alex (reception)"
+          },
+          {
+            "text": "Thanks!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-1",
+        "transcriptAfterAnswer": true,
+        "inputMode": "text",
+        "answer": [
+          "4",
+          "four"
+        ],
+        "explanation": "Retell Mina’s name, country, day and room number without looking at your answers.",
+        "passage": "English class registration\nName: ______\nCountry: ______\nDay: ______\nRoom: ______",
+        "passageFormat": "lines"
+      },
+      {
+        "type": "listening",
+        "question": "What are the two people doing?",
+        "instructions": "Part 2 of 4 · Meeting a classmate — Listen once for the main idea.",
+        "dialogue": [
+          "Hi. Is this your first class?",
+          "Yes, it is.",
+          "Me too. I’m Tom.",
+          "I’m Mina. Nice to meet you.",
+          "Nice to meet you, too. Where are you from?",
+          "Uzbekistan. And you?",
+          "I’m from England.",
+          "Oh, nice. Let’s go in."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Hi. Is this your first class?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, it is.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Me too. I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "I’m Mina. Nice to meet you.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Nice to meet you, too. Where are you from?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Uzbekistan. And you?",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "I’m from England.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Oh, nice. Let’s go in.",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-2",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "Meeting for the first time",
+          "Saying goodbye after class",
+          "Talking to their teacher",
+          "Spelling a name at reception"
+        ],
+        "answer": "Meeting for the first time",
+        "explanation": "Listen for introductions and the reply to a greeting."
+      },
+      {
+        "type": "listening",
+        "question": "What is the male student’s name?",
+        "instructions": "Part 2 of 4 · Meeting a classmate — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Hi. Is this your first class?",
+          "Yes, it is.",
+          "Me too. I’m Tom.",
+          "I’m Mina. Nice to meet you.",
+          "Nice to meet you, too. Where are you from?",
+          "Uzbekistan. And you?",
+          "I’m from England.",
+          "Oh, nice. Let’s go in."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Hi. Is this your first class?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, it is.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Me too. I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "I’m Mina. Nice to meet you.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Nice to meet you, too. Where are you from?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Uzbekistan. And you?",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "I’m from England.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Oh, nice. Let’s go in.",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-2",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "Ben",
+          "Sam",
+          "Tom",
+          "Leo"
+        ],
+        "answer": "Tom",
+        "explanation": "He introduces himself after “Me too.”"
+      },
+      {
+        "type": "listening",
+        "question": "Where is the male student from?",
+        "instructions": "Part 2 of 4 · Meeting a classmate — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Hi. Is this your first class?",
+          "Yes, it is.",
+          "Me too. I’m Tom.",
+          "I’m Mina. Nice to meet you.",
+          "Nice to meet you, too. Where are you from?",
+          "Uzbekistan. And you?",
+          "I’m from England.",
+          "Oh, nice. Let’s go in."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Hi. Is this your first class?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, it is.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Me too. I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "I’m Mina. Nice to meet you.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Nice to meet you, too. Where are you from?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Uzbekistan. And you?",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "I’m from England.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Oh, nice. Let’s go in.",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-2",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "England",
+          "Japan",
+          "Spain",
+          "Czechia"
+        ],
+        "answer": "England",
+        "explanation": "Listen at the end of the introduction."
+      },
+      {
+        "type": "listening",
+        "question": "What does “And you?” ask in this conversation?",
+        "instructions": "Part 2 of 4 · Meeting a classmate — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Hi. Is this your first class?",
+          "Yes, it is.",
+          "Me too. I’m Tom.",
+          "I’m Mina. Nice to meet you.",
+          "Nice to meet you, too. Where are you from?",
+          "Uzbekistan. And you?",
+          "I’m from England.",
+          "Oh, nice. Let’s go in."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Hi. Is this your first class?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, it is.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Me too. I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "I’m Mina. Nice to meet you.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Nice to meet you, too. Where are you from?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Uzbekistan. And you?",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "I’m from England.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Oh, nice. Let’s go in.",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-2",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "What’s your name?",
+          "Where are you from?",
+          "What day is it?",
+          "How do you spell it?"
+        ],
+        "answer": "Where are you from?",
+        "explanation": "The speaker asks the previous question back."
+      },
+      {
+        "type": "listening",
+        "question": "What do they decide to do at the end?",
+        "instructions": "Part 2 of 4 · Meeting a classmate — Listen again for the last detail. Then retell the key facts aloud.",
+        "dialogue": [
+          "Hi. Is this your first class?",
+          "Yes, it is.",
+          "Me too. I’m Tom.",
+          "I’m Mina. Nice to meet you.",
+          "Nice to meet you, too. Where are you from?",
+          "Uzbekistan. And you?",
+          "I’m from England.",
+          "Oh, nice. Let’s go in."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Hi. Is this your first class?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, it is.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Me too. I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "I’m Mina. Nice to meet you.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Nice to meet you, too. Where are you from?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Uzbekistan. And you?",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "I’m from England.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Oh, nice. Let’s go in.",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-2",
+        "transcriptAfterAnswer": true,
+        "options": [
+          "Go into the classroom",
+          "Go home",
+          "Go to a café",
+          "Leave the school"
+        ],
+        "answer": "Go into the classroom",
+        "explanation": "Retell the meeting, then have the same kind of conversation using your own details."
+      },
+      {
+        "type": "listening",
+        "question": "Who is speaking to the students?",
+        "instructions": "Part 3 of 4 · In the classroom — Listen once for the main idea.",
+        "dialogue": [
+          "Good morning, everyone. I’m Anna, your teacher.",
+          "Open your books at page six, please.",
+          "Sorry, can you repeat that, please?",
+          "Page six.",
+          "Six, not seven?",
+          "Yes, that’s right.",
+          "OK. Thank you.",
+          "What’s your name?",
+          "I’m Tom.",
+          "Nice to meet you, Tom."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning, everyone. I’m Anna, your teacher.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Open your books at page six, please.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Sorry, can you repeat that, please?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Page six.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Six, not seven?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, that’s right.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "OK. Thank you.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Nice to meet you, Tom.",
+            "role": "female",
+            "speaker": "Anna"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-3",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "The receptionist",
+          "The teacher",
+          "A new student",
+          "A friend outside class"
+        ],
+        "answer": "The teacher",
+        "explanation": "The speaker introduces herself to the whole class."
+      },
+      {
+        "type": "listening",
+        "question": "What is the teacher’s name?",
+        "instructions": "Part 3 of 4 · In the classroom — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Good morning, everyone. I’m Anna, your teacher.",
+          "Open your books at page six, please.",
+          "Sorry, can you repeat that, please?",
+          "Page six.",
+          "Six, not seven?",
+          "Yes, that’s right.",
+          "OK. Thank you.",
+          "What’s your name?",
+          "I’m Tom.",
+          "Nice to meet you, Tom."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning, everyone. I’m Anna, your teacher.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Open your books at page six, please.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Sorry, can you repeat that, please?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Page six.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Six, not seven?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, that’s right.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "OK. Thank you.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Nice to meet you, Tom.",
+            "role": "female",
+            "speaker": "Anna"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-3",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "Anna",
+          "Mina",
+          "Eva",
+          "Sara"
+        ],
+        "answer": "Anna",
+        "explanation": "Listen for the teacher’s introduction."
+      },
+      {
+        "type": "listening",
+        "question": "Why does the student say “Can you repeat that, please?”",
+        "instructions": "Part 3 of 4 · In the classroom — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Good morning, everyone. I’m Anna, your teacher.",
+          "Open your books at page six, please.",
+          "Sorry, can you repeat that, please?",
+          "Page six.",
+          "Six, not seven?",
+          "Yes, that’s right.",
+          "OK. Thank you.",
+          "What’s your name?",
+          "I’m Tom.",
+          "Nice to meet you, Tom."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning, everyone. I’m Anna, your teacher.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Open your books at page six, please.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Sorry, can you repeat that, please?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Page six.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Six, not seven?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, that’s right.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "OK. Thank you.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Nice to meet you, Tom.",
+            "role": "female",
+            "speaker": "Anna"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-3",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "He wants to hear the instruction again.",
+          "He wants to leave.",
+          "He wants to say his country.",
+          "He wants to spell his name."
+        ],
+        "answer": "He wants to hear the instruction again.",
+        "explanation": "This phrase helps when you need to hear something again."
+      },
+      {
+        "type": "listening",
+        "question": "Which page should the students open?",
+        "instructions": "Part 3 of 4 · In the classroom — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Good morning, everyone. I’m Anna, your teacher.",
+          "Open your books at page six, please.",
+          "Sorry, can you repeat that, please?",
+          "Page six.",
+          "Six, not seven?",
+          "Yes, that’s right.",
+          "OK. Thank you.",
+          "What’s your name?",
+          "I’m Tom.",
+          "Nice to meet you, Tom."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning, everyone. I’m Anna, your teacher.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Open your books at page six, please.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Sorry, can you repeat that, please?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Page six.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Six, not seven?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, that’s right.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "OK. Thank you.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Nice to meet you, Tom.",
+            "role": "female",
+            "speaker": "Anna"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-3",
+        "transcriptAfterAnswer": false,
+        "inputMode": "text",
+        "answer": [
+          "6",
+          "six"
+        ],
+        "explanation": "The teacher corrects the student’s guess."
+      },
+      {
+        "type": "listening",
+        "question": "What is the student’s name?",
+        "instructions": "Part 3 of 4 · In the classroom — Listen again for the last detail. Then retell the key facts aloud.",
+        "dialogue": [
+          "Good morning, everyone. I’m Anna, your teacher.",
+          "Open your books at page six, please.",
+          "Sorry, can you repeat that, please?",
+          "Page six.",
+          "Six, not seven?",
+          "Yes, that’s right.",
+          "OK. Thank you.",
+          "What’s your name?",
+          "I’m Tom.",
+          "Nice to meet you, Tom."
+        ],
+        "voiceTurns": [
+          {
+            "text": "Good morning, everyone. I’m Anna, your teacher.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Open your books at page six, please.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Sorry, can you repeat that, please?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Page six.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "Six, not seven?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Yes, that’s right.",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "OK. Thank you.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "What’s your name?",
+            "role": "female",
+            "speaker": "Anna"
+          },
+          {
+            "text": "I’m Tom.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Nice to meet you, Tom.",
+            "role": "female",
+            "speaker": "Anna"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-3",
+        "transcriptAfterAnswer": true,
+        "options": [
+          "Ben",
+          "Tom",
+          "Sam",
+          "Leo"
+        ],
+        "answer": "Tom",
+        "explanation": "Practice asking for clarification: “Sorry, can you repeat that, please?” Then say “OK, thank you.”"
+      },
+      {
+        "type": "listening",
+        "question": "When does this conversation happen?",
+        "instructions": "Part 4 of 4 · After class — Listen once for the main idea.",
+        "dialogue": [
+          "Bye, Mina. See you on Friday?",
+          "Friday? No, our next class is Wednesday.",
+          "Oh, Wednesday. What time?",
+          "At six.",
+          "Great. See you then.",
+          "Bye, Tom!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Bye, Mina. See you on Friday?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Friday? No, our next class is Wednesday.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Oh, Wednesday. What time?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "At six.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Great. See you then.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Bye, Tom!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-4",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "Before the first class",
+          "After class",
+          "At reception",
+          "During the lesson"
+        ],
+        "answer": "After class",
+        "explanation": "The two students are saying goodbye."
+      },
+      {
+        "type": "listening",
+        "question": "Which day does Tom first suggest?",
+        "instructions": "Part 4 of 4 · After class — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Bye, Mina. See you on Friday?",
+          "Friday? No, our next class is Wednesday.",
+          "Oh, Wednesday. What time?",
+          "At six.",
+          "Great. See you then.",
+          "Bye, Tom!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Bye, Mina. See you on Friday?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Friday? No, our next class is Wednesday.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Oh, Wednesday. What time?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "At six.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Great. See you then.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Bye, Tom!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-4",
+        "transcriptAfterAnswer": false,
+        "options": [
+          "Tuesday",
+          "Wednesday",
+          "Friday",
+          "Sunday"
+        ],
+        "answer": "Friday",
+        "explanation": "Listen to the day Tom mentions first."
+      },
+      {
+        "type": "listening",
+        "question": "Which day is the next class?",
+        "instructions": "Part 4 of 4 · After class — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Bye, Mina. See you on Friday?",
+          "Friday? No, our next class is Wednesday.",
+          "Oh, Wednesday. What time?",
+          "At six.",
+          "Great. See you then.",
+          "Bye, Tom!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Bye, Mina. See you on Friday?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Friday? No, our next class is Wednesday.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Oh, Wednesday. What time?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "At six.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Great. See you then.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Bye, Tom!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-4",
+        "transcriptAfterAnswer": false,
+        "inputMode": "text",
+        "answer": "Wednesday",
+        "explanation": "Listen for Mina’s correction."
+      },
+      {
+        "type": "listening",
+        "question": "What time is the next class?",
+        "instructions": "Part 4 of 4 · After class — Replay the same conversation and listen for the detail.",
+        "dialogue": [
+          "Bye, Mina. See you on Friday?",
+          "Friday? No, our next class is Wednesday.",
+          "Oh, Wednesday. What time?",
+          "At six.",
+          "Great. See you then.",
+          "Bye, Tom!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Bye, Mina. See you on Friday?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Friday? No, our next class is Wednesday.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Oh, Wednesday. What time?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "At six.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Great. See you then.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Bye, Tom!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-4",
+        "transcriptAfterAnswer": false,
+        "inputMode": "text",
+        "answer": [
+          "6",
+          "six",
+          "6:00",
+          "at six"
+        ],
+        "explanation": "Use “at” with a time."
+      },
+      {
+        "type": "listening",
+        "question": "Which phrase means “Goodbye until the next class”?",
+        "instructions": "Part 4 of 4 · After class — Listen again for the last detail. Then retell the key facts aloud.",
+        "dialogue": [
+          "Bye, Mina. See you on Friday?",
+          "Friday? No, our next class is Wednesday.",
+          "Oh, Wednesday. What time?",
+          "At six.",
+          "Great. See you then.",
+          "Bye, Tom!"
+        ],
+        "voiceTurns": [
+          {
+            "text": "Bye, Mina. See you on Friday?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Friday? No, our next class is Wednesday.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Oh, Wednesday. What time?",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "At six.",
+            "role": "female",
+            "speaker": "Mina"
+          },
+          {
+            "text": "Great. See you then.",
+            "role": "male",
+            "speaker": "Tom"
+          },
+          {
+            "text": "Bye, Tom!",
+            "role": "female",
+            "speaker": "Mina"
+          }
+        ],
+        "audioGroup": "a1-intro-listening-part-4",
+        "transcriptAfterAnswer": true,
+        "options": [
+          "What’s your name?",
+          "Can you repeat that?",
+          "See you then.",
+          "I’m from England."
+        ],
+        "answer": "See you then.",
+        "explanation": "Retell when the next class is. Then arrange a different day and time with a partner."
+      }
+    ]
+  },
+  "a1-intro-reading": {
+    "description": "Read an email, class group chat, student card and reminder. Find key information, understand corrections and retell the messages aloud.",
+    "materialTitle": "Read, understand and retell",
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:28px 0 12px}.intro-scope h4{margin:0 0 8px;color:#4338ca}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-dialogue{display:grid;gap:8px;margin:12px 0 20px}.intro-turn{padding:10px 14px;background:#f7f8ff;border:1px solid #e2e8f0;border-radius:10px}.intro-turn strong{color:#4338ca}.intro-chat{margin:8px 0;border-radius:13px;background:#f2effe;padding:12px 15px;border:1px solid #e8e4fa}.intro-chat strong{display:block;color:#4338ca;font-size:13px;margin-bottom:4px}.intro-steps{display:grid;gap:8px}.intro-steps li{padding-left:3px}.intro-scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.intro-scene{border:1px solid #e4e1f1;border-radius:12px;padding:12px}.intro-scene strong{color:#4338ca;display:block;margin-bottom:5px}@media(max-width:600px){.intro-grid,.intro-scene-grid{grid-template-columns:1fr}}</style><div class=\"intro-scope\"><p>Read information you might see in a real English course: a welcome email, a group chat, a student card and a class reminder.</p><div class=\"intro-callout\"><strong>Three steps</strong><ol class=\"intro-steps\"><li>Read quickly. What kind of message is it? Why is it written?</li><li>Read again. Find the names, places, days and numbers.</li><li>Look away. Tell someone the important information in your own words.</li></ol></div><h3>Try it: meet your classmates</h3><div class=\"intro-chat\"><strong>Tom</strong>Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. I’m new to the class. Nice to meet you all!</div><div class=\"intro-chat\"><strong>Mina</strong>Hello! My name is Mina. I’m from Uzbekistan. My English class is on Monday. See you there!</div><p>Find the answers: Who is from England? Where is Tom now? When is Mina’s English class?</p><details><summary>Check your answers</summary><p>Tom is from England. He is in Prague now. Mina’s English class is on Monday.</p></details><div class=\"intro-callout\"><strong>Make it personal</strong><p>Write one or two short sentences about yourself, using real or invented details. Read them aloud once. Then put the text away and introduce yourself to a classmate.</p></div><h3>What you will read</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Email</h4><p>Read the subject, greeting and key class details.</p></article><article class=\"intro-card\"><h4>Group chat</h4><p>Notice who is speaking and who answers.</p></article><article class=\"intro-card\"><h4>Student card</h4><p>Use the labels to find information quickly.</p></article><article class=\"intro-card\"><h4>Class reminder</h4><p>Look for a changed day or time, not just the first one mentioned.</p></article></div><p>There are four short texts with five scored questions for each. The retelling and personal responses are speaking practice, not automatically scored.</p><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>",
+    "questions": [
+      {
+        "type": "multiple-choice",
+        "question": "Why does Anna write this email?",
+        "instructions": "Part 1 of 4 · A welcome email — Read quickly for the main idea.",
+        "passage": "From: Anna\nSubject: Welcome to the English class\n\nHi, everyone!\nI’m Anna, your English teacher. Our first class is on Monday at six. We are in room four. Bring a pen, please.\nSee you on Monday!\nAnna",
+        "passageFormat": "lines",
+        "options": [
+          "To welcome the class",
+          "To order food",
+          "To say the class is finished",
+          "To ask for someone’s country"
+        ],
+        "answer": "To welcome the class",
+        "explanation": "The subject and first sentence tell you the purpose."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Who is Anna?",
+        "instructions": "Part 1 of 4 · A welcome email — Read again for specific information.",
+        "passage": "From: Anna\nSubject: Welcome to the English class\n\nHi, everyone!\nI’m Anna, your English teacher. Our first class is on Monday at six. We are in room four. Bring a pen, please.\nSee you on Monday!\nAnna",
+        "passageFormat": "lines",
+        "options": [
+          "A student",
+          "An English teacher",
+          "A friend from England",
+          "A receptionist"
+        ],
+        "answer": "An English teacher",
+        "explanation": "Find the sentence about Anna’s role."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "On which day is the first class?",
+        "instructions": "Part 1 of 4 · A welcome email — Read again for specific information.",
+        "passage": "From: Anna\nSubject: Welcome to the English class\n\nHi, everyone!\nI’m Anna, your English teacher. Our first class is on Monday at six. We are in room four. Bring a pen, please.\nSee you on Monday!\nAnna",
+        "passageFormat": "lines",
+        "options": [
+          "Monday",
+          "Wednesday",
+          "Friday",
+          "Saturday"
+        ],
+        "answer": "Monday",
+        "explanation": "Look for the day after “on”."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What time is the class?",
+        "instructions": "Part 1 of 4 · A welcome email — Read again for specific information.",
+        "passage": "From: Anna\nSubject: Welcome to the English class\n\nHi, everyone!\nI’m Anna, your English teacher. Our first class is on Monday at six. We are in room four. Bring a pen, please.\nSee you on Monday!\nAnna",
+        "passageFormat": "lines",
+        "options": [
+          "Five",
+          "Six",
+          "Seven",
+          "Nine"
+        ],
+        "answer": "Six",
+        "explanation": "Look for the time after “at”."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which room should the students go to?",
+        "instructions": "Part 1 of 4 · A welcome email — Read the final details, then retell the message aloud.",
+        "passage": "From: Anna\nSubject: Welcome to the English class\n\nHi, everyone!\nI’m Anna, your English teacher. Our first class is on Monday at six. We are in room four. Bring a pen, please.\nSee you on Monday!\nAnna",
+        "passageFormat": "lines",
+        "options": [
+          "Room 2",
+          "Room 4",
+          "Room 6",
+          "Room 7"
+        ],
+        "answer": "Room 4",
+        "explanation": "Tell a friend the day, time and room number in one or two short sentences."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What are the students doing in this group chat?",
+        "instructions": "Part 2 of 4 · A class group chat — Read quickly for the main idea.",
+        "passage": "English class — Group chat\n\nTom: Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. This is my first English class.\nMina: Hello, Tom! I’m Mina, from Uzbekistan. It’s my first class, too.\nTom: Nice to meet you, Mina. See you in class!\nMina: You too!",
+        "passageFormat": "lines",
+        "options": [
+          "Introducing themselves",
+          "Changing the class time",
+          "Asking for directions",
+          "Saying the course is finished"
+        ],
+        "answer": "Introducing themselves",
+        "explanation": "Read the first messages for the topic."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Who is from England?",
+        "instructions": "Part 2 of 4 · A class group chat — Read again for specific information.",
+        "passage": "English class — Group chat\n\nTom: Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. This is my first English class.\nMina: Hello, Tom! I’m Mina, from Uzbekistan. It’s my first class, too.\nTom: Nice to meet you, Mina. See you in class!\nMina: You too!",
+        "passageFormat": "lines",
+        "options": [
+          "Tom",
+          "Mina",
+          "Anna",
+          "Leo"
+        ],
+        "answer": "Tom",
+        "explanation": "Find the name next to the first introduction."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Where is Tom now?",
+        "instructions": "Part 2 of 4 · A class group chat — Read again for specific information.",
+        "passage": "English class — Group chat\n\nTom: Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. This is my first English class.\nMina: Hello, Tom! I’m Mina, from Uzbekistan. It’s my first class, too.\nTom: Nice to meet you, Mina. See you in class!\nMina: You too!",
+        "passageFormat": "lines",
+        "options": [
+          "Prague",
+          "England",
+          "Spain",
+          "Uzbekistan"
+        ],
+        "answer": "Prague",
+        "explanation": "The word “but” contrasts where he is from and where he is now."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Who is from Uzbekistan?",
+        "instructions": "Part 2 of 4 · A class group chat — Read again for specific information.",
+        "passage": "English class — Group chat\n\nTom: Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. This is my first English class.\nMina: Hello, Tom! I’m Mina, from Uzbekistan. It’s my first class, too.\nTom: Nice to meet you, Mina. See you in class!\nMina: You too!",
+        "passageFormat": "lines",
+        "options": [
+          "Tom",
+          "Mina",
+          "Anna",
+          "Leo"
+        ],
+        "answer": "Mina",
+        "explanation": "Read Mina’s first message."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Is this the first class for both Tom and Mina?",
+        "instructions": "Part 2 of 4 · A class group chat — Read the final details, then retell the message aloud.",
+        "passage": "English class — Group chat\n\nTom: Hi, everyone! I’m Tom. I’m from England, but I’m in Prague now. This is my first English class.\nMina: Hello, Tom! I’m Mina, from Uzbekistan. It’s my first class, too.\nTom: Nice to meet you, Mina. See you in class!\nMina: You too!",
+        "passageFormat": "lines",
+        "options": [
+          "Yes, it is.",
+          "No, only Tom is new.",
+          "No, only Mina is new.",
+          "The chat does not say."
+        ],
+        "answer": "Yes, it is.",
+        "explanation": "Tell someone two things about Tom and two things about Mina. Then say your own introduction."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What kind of information can you find on the student card?",
+        "instructions": "Part 3 of 4 · A student card and a message — Read quickly for the main idea.",
+        "passage": "FLUENTSTEPS STUDENT CARD\nName: Leo\nCountry: Spain\nClass: A1\nDay: Wednesday\nRoom: 7\n\nMessage from Anna: Hi, Leo! Your class is in room seven on Wednesday. See you at six!",
+        "passageFormat": "lines",
+        "options": [
+          "Class and student details",
+          "A restaurant menu",
+          "A shopping list",
+          "A holiday story"
+        ],
+        "answer": "Class and student details",
+        "explanation": "Use the labels on the card."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What is the student’s name?",
+        "instructions": "Part 3 of 4 · A student card and a message — Read again for specific information.",
+        "passage": "FLUENTSTEPS STUDENT CARD\nName: Leo\nCountry: Spain\nClass: A1\nDay: Wednesday\nRoom: 7\n\nMessage from Anna: Hi, Leo! Your class is in room seven on Wednesday. See you at six!",
+        "passageFormat": "lines",
+        "options": [
+          "Tom",
+          "Leo",
+          "Ben",
+          "Sam"
+        ],
+        "answer": "Leo",
+        "explanation": "Find Name on the card."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which country is Leo from?",
+        "instructions": "Part 3 of 4 · A student card and a message — Read again for specific information.",
+        "passage": "FLUENTSTEPS STUDENT CARD\nName: Leo\nCountry: Spain\nClass: A1\nDay: Wednesday\nRoom: 7\n\nMessage from Anna: Hi, Leo! Your class is in room seven on Wednesday. See you at six!",
+        "passageFormat": "lines",
+        "options": [
+          "Spain",
+          "England",
+          "Poland",
+          "Japan"
+        ],
+        "answer": "Spain",
+        "explanation": "Find Country."
+      },
+      {
+        "type": "text-input",
+        "question": "On which day is his class?",
+        "instructions": "Part 3 of 4 · A student card and a message — Read again for specific information.",
+        "passage": "FLUENTSTEPS STUDENT CARD\nName: Leo\nCountry: Spain\nClass: A1\nDay: Wednesday\nRoom: 7\n\nMessage from Anna: Hi, Leo! Your class is in room seven on Wednesday. See you at six!",
+        "passageFormat": "lines",
+        "answer": "Wednesday",
+        "explanation": "Use the Day field or Anna’s message."
+      },
+      {
+        "type": "text-input",
+        "question": "Which room is correct?",
+        "instructions": "Part 3 of 4 · A student card and a message — Read the final details, then retell the message aloud.",
+        "passage": "FLUENTSTEPS STUDENT CARD\nName: Leo\nCountry: Spain\nClass: A1\nDay: Wednesday\nRoom: 7\n\nMessage from Anna: Hi, Leo! Your class is in room seven on Wednesday. See you at six!",
+        "passageFormat": "lines",
+        "answer": [
+          "7",
+          "seven",
+          "room 7",
+          "room seven"
+        ],
+        "explanation": "Say the student’s name, country, class day and room number aloud."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What is Tom checking in this conversation?",
+        "instructions": "Part 4 of 4 · A message after class — Read quickly for the main idea.",
+        "passage": "Tom: Hi, Mina. Is our next class on Friday?\nMina: Hi! No, it’s on Wednesday, at six.\nTom: Thanks! Is it in room four?\nMina: Yes, room four. See you then!\nTom: Great. Bye!",
+        "passageFormat": "lines",
+        "options": [
+          "The next English class",
+          "Mina’s name",
+          "His country",
+          "The teacher’s name"
+        ],
+        "answer": "The next English class",
+        "explanation": "Read the first message for the purpose."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which day does Tom first ask about?",
+        "instructions": "Part 4 of 4 · A message after class — Read again for specific information.",
+        "passage": "Tom: Hi, Mina. Is our next class on Friday?\nMina: Hi! No, it’s on Wednesday, at six.\nTom: Thanks! Is it in room four?\nMina: Yes, room four. See you then!\nTom: Great. Bye!",
+        "passageFormat": "lines",
+        "options": [
+          "Monday",
+          "Wednesday",
+          "Friday",
+          "Saturday"
+        ],
+        "answer": "Friday",
+        "explanation": "This is his question, not the correct class day."
+      },
+      {
+        "type": "text-input",
+        "question": "Which day is actually correct?",
+        "instructions": "Part 4 of 4 · A message after class — Read again for specific information.",
+        "passage": "Tom: Hi, Mina. Is our next class on Friday?\nMina: Hi! No, it’s on Wednesday, at six.\nTom: Thanks! Is it in room four?\nMina: Yes, room four. See you then!\nTom: Great. Bye!",
+        "passageFormat": "lines",
+        "answer": "Wednesday",
+        "explanation": "Mina corrects the day."
+      },
+      {
+        "type": "text-input",
+        "question": "What time is the next class?",
+        "instructions": "Part 4 of 4 · A message after class — Read again for specific information.",
+        "passage": "Tom: Hi, Mina. Is our next class on Friday?\nMina: Hi! No, it’s on Wednesday, at six.\nTom: Thanks! Is it in room four?\nMina: Yes, room four. See you then!\nTom: Great. Bye!",
+        "passageFormat": "lines",
+        "answer": [
+          "six",
+          "6",
+          "6:00",
+          "at six"
+        ],
+        "explanation": "Read Mina’s first reply."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What does Mina say to finish her message?",
+        "instructions": "Part 4 of 4 · A message after class — Read the final details, then retell the message aloud.",
+        "passage": "Tom: Hi, Mina. Is our next class on Friday?\nMina: Hi! No, it’s on Wednesday, at six.\nTom: Thanks! Is it in room four?\nMina: Yes, room four. See you then!\nTom: Great. Bye!",
+        "passageFormat": "lines",
+        "options": [
+          "See you then!",
+          "What is your name?",
+          "Good morning!",
+          "Can you repeat that?"
+        ],
+        "answer": "See you then!",
+        "explanation": "Retell the correct day, time and room. Send or say a short reminder to a classmate."
+      }
+    ]
+  },
+  "a1-intro-speaking": {
+    "description": "Practise realistic first-day conversations: give your name, meet a classmate, ask for clarification and arrange the next class.",
+    "materialTitle": "Speak in real situations",
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:28px 0 12px}.intro-scope h4{margin:0 0 8px;color:#4338ca}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-dialogue{display:grid;gap:8px;margin:12px 0 20px}.intro-turn{padding:10px 14px;background:#f7f8ff;border:1px solid #e2e8f0;border-radius:10px}.intro-turn strong{color:#4338ca}.intro-chat{margin:8px 0;border-radius:13px;background:#f2effe;padding:12px 15px;border:1px solid #e8e4fa}.intro-chat strong{display:block;color:#4338ca;font-size:13px;margin-bottom:4px}.intro-steps{display:grid;gap:8px}.intro-steps li{padding-left:3px}.intro-scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.intro-scene{border:1px solid #e4e1f1;border-radius:12px;padding:12px}.intro-scene strong{color:#4338ca;display:block;margin-bottom:5px}@media(max-width:600px){.intro-grid,.intro-scene-grid{grid-template-columns:1fr}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Practise four conversations you can have on the first day of an English course. The aim is to communicate, not to repeat a script perfectly.</p><h3>Your four situations</h3><div class=\"intro-scene-grid\"><div class=\"intro-scene\"><strong>At reception</strong>Give your name and spell it.</div><div class=\"intro-scene\"><strong>Meeting a classmate</strong>Say hello and exchange names and countries.</div><div class=\"intro-scene\"><strong>In the classroom</strong>Ask for a repeat when you do not understand.</div><div class=\"intro-scene\"><strong>After class</strong>Check the next class and say goodbye.</div></div><h3>Listen and practise: first meeting</h3><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Hi! Are you in this class?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Yes, I am.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Great! I’m Tom.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Hi, Tom. I’m Mina.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Nice to meet you.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;You too.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Where are you from?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Uzbekistan. And you?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;England.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Play the whole conversation</button><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Tom:</strong> Hi! Are you in this class?</div><div class=\"intro-turn\"><strong>Mina:</strong> Yes, I am.</div><div class=\"intro-turn\"><strong>Tom:</strong> Great! I’m Tom.</div><div class=\"intro-turn\"><strong>Mina:</strong> Hi, Tom. I’m Mina.</div><div class=\"intro-turn\"><strong>Tom:</strong> Nice to meet you.</div><div class=\"intro-turn\"><strong>Mina:</strong> You too.</div><div class=\"intro-turn\"><strong>Tom:</strong> Where are you from?</div><div class=\"intro-turn\"><strong>Mina:</strong> Uzbekistan. And you?</div><div class=\"intro-turn\"><strong>Tom:</strong> England.</div></div><div class=\"intro-callout\"><strong>Change the conversation</strong><p>Choose a different name and country. Say the exchange again, using “And you?” to ask a question back. You can play both roles or speak with a partner.</p></div><h3>Useful phrases</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Starting a conversation</h4><p>Hi! / Hello!</p><p>Are you in this class?</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Hi! Are you in this class?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Hear the phrase</button></article><article class=\"intro-card\"><h4>Meeting somebody new</h4><p>Nice to meet you. — You too.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Nice to meet you.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;You too.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Hear the exchange</button></article><article class=\"intro-card\"><h4>Keeping a conversation going</h4><p>Where are you from? — Uzbekistan. And you?</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Where are you from?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Uzbekistan. And you?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Hear the exchange</button></article><article class=\"intro-card\"><h4>Checking understanding</h4><p>Sorry, can you repeat that, please?</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Sorry, can you repeat that, please?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Hear the phrase</button></article></div><h3>At reception</h3><p>Listen to Ben spelling his name. Practise spelling your own or an invented name.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Sara (reception)&quot;,&quot;text&quot;:&quot;Good morning. What’s your name?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Ben&quot;,&quot;text&quot;:&quot;I’m Ben.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Sara (reception)&quot;,&quot;text&quot;:&quot;Sorry, how do you spell it?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Ben&quot;,&quot;text&quot;:&quot;B. E. N.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Sara (reception)&quot;,&quot;text&quot;:&quot;Thanks, Ben. Are you here for the English class?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Ben&quot;,&quot;text&quot;:&quot;Yes, I am.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to conversation</button><details><summary>Show conversation</summary><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Sara (reception):</strong> Good morning. What’s your name?</div><div class=\"intro-turn\"><strong>Ben:</strong> I’m Ben.</div><div class=\"intro-turn\"><strong>Sara (reception):</strong> Sorry, how do you spell it?</div><div class=\"intro-turn\"><strong>Ben:</strong> B. E. N.</div><div class=\"intro-turn\"><strong>Sara (reception):</strong> Thanks, Ben. Are you here for the English class?</div><div class=\"intro-turn\"><strong>Ben:</strong> Yes, I am.</div></div></details><h3>In class</h3><p>Listen for the page number. Practise a polite question when you miss the information.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Good morning, everyone. I’m your teacher, Anna.&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Open your books at page six, please.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Sorry, can you repeat that, please?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Anna&quot;,&quot;text&quot;:&quot;Page six.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;OK, thank you.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to conversation</button><details><summary>Show conversation</summary><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Anna:</strong> Good morning, everyone. I’m your teacher, Anna.</div><div class=\"intro-turn\"><strong>Anna:</strong> Open your books at page six, please.</div><div class=\"intro-turn\"><strong>Tom:</strong> Sorry, can you repeat that, please?</div><div class=\"intro-turn\"><strong>Anna:</strong> Page six.</div><div class=\"intro-turn\"><strong>Tom:</strong> OK, thank you.</div></div></details><h3>After class</h3><p>Confirm the next class and close the conversation naturally.</p><button type=\"button\" class=\"intro-audio\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Bye, Tom. See you on Wednesday.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Wednesday. At six?&quot;},{&quot;role&quot;:&quot;female&quot;,&quot;speaker&quot;:&quot;Mina&quot;,&quot;text&quot;:&quot;Yes, that’s right.&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;speaker&quot;:&quot;Tom&quot;,&quot;text&quot;:&quot;Great. See you then!&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to conversation</button><details><summary>Show conversation</summary><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Mina:</strong> Bye, Tom. See you on Wednesday.</div><div class=\"intro-turn\"><strong>Tom:</strong> Wednesday. At six?</div><div class=\"intro-turn\"><strong>Mina:</strong> Yes, that’s right.</div><div class=\"intro-turn\"><strong>Tom:</strong> Great. See you then!</div></div></details><div class=\"intro-callout\"><strong>Your speaking goal</strong><p>Listen to the other person. Reply in your own words. Record yourself if you want to, compare with the model, and try again. All 20 speaking tasks record completion, not an automatic pronunciation score.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>",
+    "questions": [
+      {
+        "type": "speaking",
+        "question": "You arrive at reception. Greet the receptionist.",
+        "modelAnswer": "Good morning!",
+        "instructions": "Part 1 of 4 — Listen and reply naturally as yourself.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Alex (reception)",
+            "text": "Good morning!"
+          }
+        ],
+        "dialogue": [
+          "Good morning!"
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Give your name.",
+        "modelAnswer": "I’m Mina.",
+        "instructions": "Part 1 of 4 — Listen to the receptionist, then answer with your own or an invented name.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Alex (reception)",
+            "text": "What’s your name?"
+          }
+        ],
+        "dialogue": [
+          "What’s your name?"
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Spell your name.",
+        "modelAnswer": "M-I-N-A.",
+        "instructions": "Part 1 of 4 — Listen, then spell your own or invented name clearly.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Alex (reception)",
+            "text": "Sorry, how do you spell it?"
+          }
+        ],
+        "dialogue": [
+          "Sorry, how do you spell it?"
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Say where you are from.",
+        "modelAnswer": "I’m from Uzbekistan.",
+        "instructions": "Part 1 of 4 — Answer the receptionist with a country. You can use invented details.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Alex (reception)",
+            "text": "Where are you from?"
+          }
+        ],
+        "dialogue": [
+          "Where are you from?"
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Complete the registration conversation.",
+        "modelAnswer": "Good morning! I’m Mina. M-I-N-A. I’m from Uzbekistan. Thank you!",
+        "instructions": "Part 1 of 4 — Use the questions from this scene and play the student’s part. Speak for about 20–30 seconds, with pauses.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "passage": "Reception desk\nGreet → name → spelling → country → thank you",
+        "passageFormat": "lines"
+      },
+      {
+        "type": "speaking",
+        "question": "A classmate asks if you are in the English class. Reply and introduce yourself.",
+        "modelAnswer": "Yes, I am. I’m Mina.",
+        "instructions": "Part 2 of 4 — Listen, then reply naturally.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Tom",
+            "text": "Hi! Are you in this class?"
+          }
+        ],
+        "dialogue": [
+          "Hi! Are you in this class?"
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Your classmate introduces himself. Reply and greet him.",
+        "modelAnswer": "Hi, Tom. I’m Mina. Nice to meet you.",
+        "instructions": "Part 2 of 4 — Answer as yourself or as Mina.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Tom",
+            "text": "Great! I’m Tom."
+          }
+        ],
+        "dialogue": [
+          "Great! I’m Tom."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Reply to “Nice to meet you.”",
+        "modelAnswer": "You too.",
+        "instructions": "Part 2 of 4 — Give a short natural reply.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Tom",
+            "text": "Nice to meet you."
+          }
+        ],
+        "dialogue": [
+          "Nice to meet you."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Tell your country and ask the same question back.",
+        "modelAnswer": "Uzbekistan. And you?",
+        "instructions": "Part 2 of 4 — Answer, then use “And you?” to keep the conversation going.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Tom",
+            "text": "Where are you from?"
+          }
+        ],
+        "dialogue": [
+          "Where are you from?"
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Have a first-meeting conversation.",
+        "modelAnswer": "Hi! Are you in this class? Yes, I am. I’m Tom. Nice to meet you. Where are you from? England. And you?",
+        "instructions": "Part 2 of 4 — Play both roles, or work with a partner. Use new names and countries; do not memorise the example.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "passage": "First meeting\nSay hello → exchange names → ask countries → nice to meet you",
+        "passageFormat": "lines"
+      },
+      {
+        "type": "speaking",
+        "question": "Greet Anna, your teacher.",
+        "modelAnswer": "Good morning!",
+        "instructions": "Part 3 of 4 — Listen and answer politely.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "female",
+            "speaker": "Anna",
+            "text": "Good morning, everyone. I’m Anna, your teacher."
+          }
+        ],
+        "dialogue": [
+          "Good morning, everyone. I’m Anna, your teacher."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "You did not hear the instruction. Ask for a repeat.",
+        "modelAnswer": "Sorry, can you repeat that, please?",
+        "instructions": "Part 3 of 4 — Listen, imagine you did not hear the page number, and ask again.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "female",
+            "speaker": "Anna",
+            "text": "Open your books at page six, please."
+          }
+        ],
+        "dialogue": [
+          "Open your books at page six, please."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Confirm what you heard.",
+        "modelAnswer": "Page six?",
+        "instructions": "Part 3 of 4 — Say the page number as a short checking question.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "female",
+            "speaker": "Anna",
+            "text": "Page six."
+          }
+        ],
+        "dialogue": [
+          "Page six."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "You understand now. Respond politely.",
+        "modelAnswer": "OK. Thank you.",
+        "instructions": "Part 3 of 4 — Listen, then reply.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "female",
+            "speaker": "Anna",
+            "text": "Yes, that’s right."
+          }
+        ],
+        "dialogue": [
+          "Yes, that’s right."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Read the new student’s card. Introduce the person to the teacher.",
+        "modelAnswer": "This is Leo. He’s from Spain. He’s in the A1 class.",
+        "instructions": "Part 3 of 4 — Read the card silently, look away and say two or three facts.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "passage": "Student card\nName: Leo\nCountry: Spain\nClass: A1",
+        "passageFormat": "lines"
+      },
+      {
+        "type": "speaking",
+        "question": "Ask when the next class is.",
+        "modelAnswer": "When is our next class?",
+        "instructions": "Part 4 of 4 — Imagine class has finished and you want to check the day.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Tom",
+            "text": "Our class is finished."
+          }
+        ],
+        "dialogue": [
+          "Our class is finished."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Your classmate says the next class is on the wrong day. Correct it politely.",
+        "modelAnswer": "No, it’s on Wednesday.",
+        "instructions": "Part 4 of 4 — The next class is Wednesday, not Friday. Listen and gently correct Tom.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "male",
+            "speaker": "Tom",
+            "text": "See you on Friday?"
+          }
+        ],
+        "dialogue": [
+          "See you on Friday?"
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Ask about the time.",
+        "modelAnswer": "What time?",
+        "instructions": "Part 4 of 4 — Listen and ask a short question about the time.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "female",
+            "speaker": "Mina",
+            "text": "Our next class is on Wednesday."
+          }
+        ],
+        "dialogue": [
+          "Our next class is on Wednesday."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Say goodbye after checking when you will meet again.",
+        "modelAnswer": "Great. See you then!",
+        "instructions": "Part 4 of 4 — Listen to Mina, then close the conversation naturally.",
+        "explanation": "Compare with the model, then try the exchange again without reading.",
+        "voiceTurns": [
+          {
+            "role": "female",
+            "speaker": "Mina",
+            "text": "At six."
+          }
+        ],
+        "dialogue": [
+          "At six."
+        ]
+      },
+      {
+        "type": "speaking",
+        "question": "Introduce yourself and arrange to meet a classmate.",
+        "modelAnswer": "Hi! I’m Tom. I’m from England. Nice to meet you. Is our next class on Wednesday? At six? Great. See you then!",
+        "instructions": "Part 4 of 4 — Talk with a partner or play both roles. Use real or invented details, ask a question and finish politely. Aim for 30 seconds; pause when you need to.",
+        "explanation": "Self-check: Did you introduce yourself clearly? Ask and answer a question? End the conversation politely? Try again with fewer notes.",
+        "passage": "Say hello → introduce yourself → ask one question → confirm a day/time → say goodbye",
+        "passageFormat": "lines"
+      }
+    ]
+  }
+};
+for(const [id,patch] of Object.entries(revision)){const lesson=window.FluentStepsLessons?.[id];if(lesson)Object.assign(lesson,patch);}
+})();
