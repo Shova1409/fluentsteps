@@ -1531,3 +1531,520 @@ const newLessons={
 };
 for(const [id,lesson] of Object.entries(newLessons)){if(Object.hasOwn(window.FluentStepsLessons,id)){console.error("Refusing to overwrite lesson ID:",id);continue;}window.FluentStepsLessons[id]=lesson;}
 })();
+
+/* FluentSteps A1 speaker-aware browser audio (opt-in; no change to legacy lessons).
+   The Web Speech API has no standard gender property. Use explicit labels / known
+   catalogue names, and let the learner audition a voice if automatic matching fails. */
+(function(){
+"use strict";
+if (!window.FluentStepsLessons) return;
+const roles = ["male","female","narrator"];
+const maleNames = /\b(ryan|george|thomas|oliver|alfie|elliot|ethan|liam|arthur|noah|daniel|david|mark|guy|davis|jason|tony|alex|aaron|fred|ralph|tom|reed|andrew|brian|eric|roger|gregory|charlie)\b/i;
+const femaleNames = /\b(sonia|libby|hazel|susan|kate|serena|martha|maisie|abbi|bella|hollie|olivia|emily|rachel|samantha|karen|moira|tessa|zira|aria|jenny|jane|sara|nancy|michelle|ana|emma|ava|allison|salli|joanna|ivy|kendra|amy)\b/i;
+let run = 0;
+const storageKey = "fluentsteps-intro-voice-preferences-v1";
+let preferences={};
+try {preferences=JSON.parse(window.localStorage.getItem(storageKey)||"{}")||{};} catch (_) {}
+function voiceKey(v){return (v.voiceURI||v.name)+"|"+v.lang;}
+function language(v){return String(v.lang||"").replaceAll("_","-").toLowerCase();}
+function englishVoices() {
+  if(!window.speechSynthesis) return [];
+  try{return window.speechSynthesis.getVoices().filter(v=>/^en(?:-|$)/.test(language(v)));}catch(_){return [];}
+}
+function voiceRole(v){
+  const n=String(v.name||"")+" "+String(v.voiceURI||"");
+  if(/\bfemale\b/i.test(n))return "female";
+  if(/\bmale\b/i.test(n))return "male";
+  if(maleNames.test(n))return "male";
+  if(femaleNames.test(n))return "female";
+  return null;
+}
+function rank(v){return (language(v)==="en-gb"?100:language(v).startsWith("en-gb")?90:20)+(/\b(natural|neural|premium|enhanced)\b/i.test(v.name)?10:0)+(v.default?1:0);}
+function choose(voices, role){
+  const manual=preferences[role]&&voices.find(v=>voiceKey(v)===preferences[role]);
+  if(manual)return manual;
+  const pool=role==="narrator"?voices:voices.filter(v=>voiceRole(v)===role);
+  return [...pool].sort((a,b)=>rank(b)-rank(a))[0]||null;
+}
+function setPreference(role,key){
+  if(!roles.includes(role))return;
+  if(key) preferences[role]=key; else delete preferences[role];
+  try {window.localStorage.setItem(storageKey,JSON.stringify(preferences));}catch(_){}
+}
+function stop(){
+  run++;
+  if(window.speechSynthesis)try {window.speechSynthesis.cancel();}catch(_){}
+}
+function play(turns,rate=0.85,notify=()=>{}){
+  stop();
+  if(!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=="function"){
+    notify("Audio is not supported on this device.");return;
+  }
+  if(!Array.isArray(turns)||!turns.length) return;
+  const valid=turns.filter(t=>t&&typeof t.text==="string"&&t.text.trim()).map(t=>({text:t.text,role:roles.includes(t.role)?t.role:"narrator"}));
+  if(!valid.length)return;
+  const voices=englishVoices();
+  const required=[...new Set(valid.map(t=>t.role))];
+  const chosen=Object.fromEntries(required.map(role=>[role,choose(voices,role)]));
+  const hasBoth=required.includes("male")&&required.includes("female");
+  const duplicate=hasBoth&&chosen.male&&chosen.female&&voiceKey(chosen.male)===voiceKey(chosen.female);
+  // No random assignment: if one character voice cannot be matched, read the
+  // whole item as a clearly labelled single-narrator recording instead.
+  const narratorMode=duplicate||required.some(role=>role!=="narrator"&&!chosen[role]);
+  const narrator=choose(voices,"narrator");
+  notify(narratorMode?"Single narrator mode: matching character voices were not found. Open Voice options to select or audit voices.":"");
+  const token=run;
+  function next(index){
+    if(token!==run||index>=valid.length)return;
+    const turn=valid[index];
+    const v=narratorMode?narrator:chosen[turn.role];
+    try{
+      const u=new window.SpeechSynthesisUtterance(turn.text);
+      u.lang=v?.lang||"en-GB";
+      u.rate=rate;
+      if(v)u.voice=v;
+      u.onend=()=>next(index+1);
+      u.onerror=e=>{if(token===run&&!["canceled","interrupted"].includes(e.error))notify("Playback failed. Try another English voice in Voice options.");};
+      window.speechSynthesis.speak(u);
+    }catch(_){if(token===run)notify("Playback unavailable. Try another English voice in Voice options.");}
+  }
+  next(0);
+}
+function make(tag,text){
+  const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;
+}
+function mountSettings(details){
+  if(!details||details.dataset.loaded==="yes")return;
+  details.dataset.loaded="yes";
+  const pane=make("div");
+  pane.style.cssText="margin:10px 0;padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#172033;display:grid;gap:12px;text-align:left";
+  const instructions=make("p","Choose and preview English voices for the fictional characters. Automatic matching is used unless you select a voice. Settings stay on this device.");
+  instructions.style.cssText="margin:0;font-size:13px;";
+  pane.append(instructions);
+  const rows=[];
+  const message=make("p");message.setAttribute("role","status");message.style.cssText="font-size:13px;margin:0;color:#475569";
+  function refresh(){
+    const voices=englishVoices();
+    for(const {role,select} of rows){
+      const current=preferences[role]||"";
+      select.replaceChildren();
+      const matched=choose(voices,role);
+      const automatic=make("option",current?"Automatic matching":matched?"Automatic — "+matched.name:"Automatic — no matching voice");
+      automatic.value="";select.append(automatic);
+      for(const voice of voices){
+        const option=make("option",voice.name+" ("+voice.lang+")");option.value=voiceKey(voice);select.append(option);
+      }
+      select.value=voices.some(v=>voiceKey(v)===current)?current:"";
+    }
+    message.textContent=voices.length?"":"No English voices detected yet. Reopen this panel or try another browser.";
+  }
+  for(const [role,label,sample] of [["male","Male character (e.g. Tom)","Hello! I'm Tom. Nice to meet you."],["female","Female character (e.g. Mina)","Hello! I'm Mina. Nice to meet you."],["narrator","Narrator","Listen and repeat, please."]]){
+    const row=make("div");row.style.cssText="display:grid;gap:6px;min-width:0";
+    const labelEl=make("label",label);labelEl.style.cssText="font-weight:600;font-size:13px;display:grid;gap:6px";
+    const select=make("select");select.setAttribute("aria-label",label);select.style.cssText="max-width:100%;width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px";
+    select.addEventListener("change",()=>{setPreference(role,select.value);message.textContent="Voice preference saved on this device.";});
+    labelEl.append(select);
+    const preview=make("button","Preview voice");preview.type="button";preview.style.cssText="font:inherit;font-size:13px;color:#4338ca;border:1px solid #ddd6fe;border-radius:8px;background:#eef2ff;padding:8px;cursor:pointer;justify-self:start";
+    preview.addEventListener("click",()=>play([{role,text:sample}],0.85,text=>{message.textContent=text;}));
+    row.append(labelEl,preview);pane.append(row);rows.push({role,select});
+  }
+  const reload=make("button","Refresh available voices");reload.type="button";reload.style.cssText="font:inherit;font-size:13px;color:#4338ca;border:1px solid #ddd6fe;border-radius:8px;background:#f8fafc;padding:8px;cursor:pointer;justify-self:start";
+  reload.addEventListener("click",refresh);
+  pane.append(reload,message);
+  details.append(pane);refresh();
+}
+function createSettings(){
+  const details=make("details");details.style.cssText="width:100%;text-align:left;font-size:13px;color:#475569;margin-top:8px";
+  const summary=make("summary","Voice options");summary.style.cssText="cursor:pointer;font-weight:600;color:#4338ca";details.append(summary);
+  details.addEventListener("toggle",()=>{if(details.open)mountSettings(details);});
+  return details;
+}
+function playMaterial(button){
+  if(!button)return;
+  let turns;
+  try {turns=button.dataset.turns?JSON.parse(button.dataset.turns):[{text:button.dataset.text,role:button.dataset.role||"narrator"}];}
+  catch(_){turns=[{text:button.dataset.text,role:"narrator"}];}
+  const sibling=button.nextElementSibling;
+  const old=sibling?.classList?.contains("intro-voice-message")?sibling:null;
+  if(old)old.remove();
+  play(turns,0.82,message=>{
+    if(!message)return;
+    const note=make("span",message);
+    note.className="intro-voice-message";
+    note.setAttribute("role","status");
+    note.style.cssText="display:block;font-size:12px;color:#475569;margin:6px 0";
+    if(button.isConnected)button.after(note);
+  });
+}
+window.FluentStepsIntroAudio={play,stop,mountSettings,createSettings,playMaterial};
+window.FluentStepsIntroSpeak=function(text,role="narrator"){
+  const note=document.querySelector("#material-content .intro-status");
+  play([{text,role}],0.82,msg=>{if(note)note.textContent=msg;});
+};
+})();
+
+/* Explicit speaker metadata for Phase 20.2 listening/learning audio. */
+(function(){
+"use strict";
+const patches={
+  "a1-intro-vocabulary": {
+    "questions": {
+      "5": [
+        {
+          "text": "Three",
+          "role": "narrator"
+        }
+      ],
+      "6": [
+        {
+          "text": "Zero",
+          "role": "narrator"
+        }
+      ],
+      "7": [
+        {
+          "text": "Eight",
+          "role": "narrator"
+        }
+      ],
+      "10": [
+        {
+          "text": "Monday",
+          "role": "narrator"
+        }
+      ],
+      "11": [
+        {
+          "text": "Thursday",
+          "role": "narrator"
+        }
+      ],
+      "13": [
+        {
+          "text": "I am Tom. I am from England.",
+          "role": "male"
+        }
+      ],
+      "14": [
+        {
+          "text": "I am from Uzbekistan.",
+          "role": "female"
+        }
+      ]
+    },
+    "material": "<style>.intro-scope{color:#172033}.intro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}.intro-word{border:1px solid #e6e3f1;border-radius:14px;background:#faf9ff;padding:14px;min-width:0}.intro-word strong{display:block;color:#3730a3;font-size:17px}.intro-word small{display:block;margin:4px 0;color:#475569}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:8px 11px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-callout{background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;padding:14px 18px;margin:16px 0}.intro-dialogue{display:grid;gap:8px;margin:12px 0 20px}.intro-turn{padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.intro-turn strong{color:#4338ca}.intro-tom{width:min(190px,42%);height:auto;object-fit:contain;float:right;margin:0 0 12px 18px;border-radius:14px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-rule{overflow:hidden}.intro-scope h3{margin:22px 0 10px}.intro-scope ul{padding-left:22px}.intro-scope p{margin:8px 0}@media(max-width:700px){.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.intro-grid{grid-template-columns:1fr}.intro-tom{float:none;width:130px;margin:8px 0}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Learn a few phrases, listen to each one, and say it aloud. The goal is to greet someone and introduce yourself, not simply recognise words.</p><div class=\"intro-callout\"><strong>Listen → repeat → use it.</strong><p>After each group, close your eyes or look away and say three words or phrases from memory.</p><p>Character voices are matched to the speaker when available. Choose and preview different English voices in Voice options. Final recorded FluentSteps audio will be added later.</p><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div><h3>Greetings and polite replies</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>Hello</strong><small>A greeting at any time.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Hello\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Hi</strong><small>An informal greeting.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Hi\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good morning</strong><small>A greeting in the morning.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good morning\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good afternoon</strong><small>A greeting in the afternoon.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good afternoon\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good evening</strong><small>A greeting in the evening.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good evening\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Nice to meet you</strong><small>Say this when you meet someone for the first time.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Nice to meet you\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Thank you</strong><small>Say this after someone helps you.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Thank you\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Please</strong><small>Use this to make a request polite.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Please\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Goodbye</strong><small>Say this when you leave.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Goodbye\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Good night</strong><small>Say this when leaving in the late evening or going to bed.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Good night\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Numbers 0–10</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>Zero</strong><small>0</small><button type=\"button\" class=\"intro-audio\" data-text=\"Zero\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>One</strong><small>1</small><button type=\"button\" class=\"intro-audio\" data-text=\"One\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Two</strong><small>2</small><button type=\"button\" class=\"intro-audio\" data-text=\"Two\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Three</strong><small>3</small><button type=\"button\" class=\"intro-audio\" data-text=\"Three\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Four</strong><small>4</small><button type=\"button\" class=\"intro-audio\" data-text=\"Four\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Five</strong><small>5</small><button type=\"button\" class=\"intro-audio\" data-text=\"Five\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Six</strong><small>6</small><button type=\"button\" class=\"intro-audio\" data-text=\"Six\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Seven</strong><small>7</small><button type=\"button\" class=\"intro-audio\" data-text=\"Seven\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Eight</strong><small>8</small><button type=\"button\" class=\"intro-audio\" data-text=\"Eight\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Nine</strong><small>9</small><button type=\"button\" class=\"intro-audio\" data-text=\"Nine\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Ten</strong><small>10</small><button type=\"button\" class=\"intro-audio\" data-text=\"Ten\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Alphabet: spell your name</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>A</strong><button type=\"button\" class=\"intro-audio\" data-text=\"A\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>B</strong><button type=\"button\" class=\"intro-audio\" data-text=\"B\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>C</strong><button type=\"button\" class=\"intro-audio\" data-text=\"C\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>D</strong><button type=\"button\" class=\"intro-audio\" data-text=\"D\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>E</strong><button type=\"button\" class=\"intro-audio\" data-text=\"E\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>F</strong><button type=\"button\" class=\"intro-audio\" data-text=\"F\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>G</strong><button type=\"button\" class=\"intro-audio\" data-text=\"G\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>H</strong><button type=\"button\" class=\"intro-audio\" data-text=\"H\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>I</strong><button type=\"button\" class=\"intro-audio\" data-text=\"I\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>J</strong><button type=\"button\" class=\"intro-audio\" data-text=\"J\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>K</strong><button type=\"button\" class=\"intro-audio\" data-text=\"K\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>L</strong><button type=\"button\" class=\"intro-audio\" data-text=\"L\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>M</strong><button type=\"button\" class=\"intro-audio\" data-text=\"M\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>N</strong><button type=\"button\" class=\"intro-audio\" data-text=\"N\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>O</strong><button type=\"button\" class=\"intro-audio\" data-text=\"O\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>P</strong><button type=\"button\" class=\"intro-audio\" data-text=\"P\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Q</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Q\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>R</strong><button type=\"button\" class=\"intro-audio\" data-text=\"R\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>S</strong><button type=\"button\" class=\"intro-audio\" data-text=\"S\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>T</strong><button type=\"button\" class=\"intro-audio\" data-text=\"T\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>U</strong><button type=\"button\" class=\"intro-audio\" data-text=\"U\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>V</strong><button type=\"button\" class=\"intro-audio\" data-text=\"V\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>W</strong><button type=\"button\" class=\"intro-audio\" data-text=\"W\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>X</strong><button type=\"button\" class=\"intro-audio\" data-text=\"X\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Y</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Y\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Z</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Z\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Days of the week</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>Monday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Monday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Tuesday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Tuesday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Wednesday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Wednesday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Thursday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Thursday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Friday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Friday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Saturday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Saturday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Sunday</strong><button type=\"button\" class=\"intro-audio\" data-text=\"Sunday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Countries</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>England</strong><small>Tom is from England.</small><button type=\"button\" class=\"intro-audio\" data-text=\"England\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Uzbekistan</strong><small>I am from Uzbekistan.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Uzbekistan\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Czechia</strong><small>I am from Czechia.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Czechia\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Spain</strong><small>She is from Spain.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Spain\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Poland</strong><small>He is from Poland.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Poland\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Japan</strong><small>She is from Japan.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Japan\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Useful classroom phrases</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>What&#39;s your name?</strong><small>Ask for a name.</small><button type=\"button\" class=\"intro-audio\" data-text=\"What&#39;s your name?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>I&#39;m Tom.</strong><small>Say your name.</small><button type=\"button\" class=\"intro-audio\" data-text=\"I&#39;m Tom.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Where are you from?</strong><small>Ask about a country.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Where are you from?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Can you repeat that, please?</strong><small>Ask someone to say it again.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Can you repeat that, please?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>How do you spell it?</strong><small>Ask for the letters in a name.</small><button type=\"button\" class=\"intro-audio\" data-text=\"How do you spell it?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>I don&#39;t understand.</strong><small>Say that you need help.</small><button type=\"button\" class=\"intro-audio\" data-text=\"I don&#39;t understand.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Listen, please.</strong><small>A classroom instruction.</small><button type=\"button\" class=\"intro-audio\" data-text=\"Listen, please.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><div class=\"intro-callout\"><strong>Pronunciation and spelling</strong><p>Listen to your name or say it slowly. Practise with Tom: T – O – M. Emphasise the stressed part of familiar words: GOOD morning, THANK you. Clear communication is the goal, not imitation of a particular accent.</p><button type=\"button\" class=\"intro-audio\" data-text=\"T. O. M.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Hear the letters</button></div><h3>Listen and speak with Tom</h3><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Tom:</strong> Hello! I am Tom. <button type=\"button\" class=\"intro-audio\" data-text=\"Hello! I am Tom.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> Hi, Tom. I am Mina. <button type=\"button\" class=\"intro-audio\" data-text=\"Hi, Tom. I am Mina.\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Nice to meet you, Mina. <button type=\"button\" class=\"intro-audio\" data-text=\"Nice to meet you, Mina.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> Nice to meet you, too. <button type=\"button\" class=\"intro-audio\" data-text=\"Nice to meet you, too.\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Where are you from? <button type=\"button\" class=\"intro-audio\" data-text=\"Where are you from?\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> I am from Uzbekistan. Where are you from? <button type=\"button\" class=\"intro-audio\" data-text=\"I am from Uzbekistan. Where are you from?\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> I am from England. <button type=\"button\" class=\"intro-audio\" data-text=\"I am from England.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><div class=\"intro-callout\"><strong>Now you speak.</strong><p>Read both roles aloud. Say the same conversation again without reading, using your own name and country. If you have a partner, take turns.</p></div><h3>Read, understand, then retell</h3><div class=\"intro-rule\"><img class=\"intro-tom\" src=\"assets/homepage/level-a1.webp\" alt=\"FluentSteps A1 learner illustration\" loading=\"lazy\" onerror=\"this.hidden=true\"><p>Hello! I am Tom. I am from England. I am a student. Today is Monday.</p><button type=\"button\" class=\"intro-audio\" data-text=\"Hello! I am Tom. I am from England. I am a student. Today is Monday.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Answer aloud: What is his name? Where is he from? What day is it?</p><p>Now retell: <strong>He is Tom. He is from England. He is a student.</strong></p><p>Finally, introduce yourself without reading. You may invent your details.</p></div></div>"
+  },
+  "a1-intro-speaking": {
+    "questions": {
+      "0": [
+        {
+          "text": "Hello! Nice to meet you.",
+          "role": "narrator"
+        }
+      ],
+      "1": [
+        {
+          "text": "Hello. I am Tom.",
+          "role": "male"
+        }
+      ],
+      "2": [
+        {
+          "text": "Hi! I'm Tom.",
+          "role": "male"
+        }
+      ],
+      "3": [
+        {
+          "text": "What's your name?",
+          "role": "narrator"
+        }
+      ],
+      "4": [
+        {
+          "text": "What's your name?",
+          "role": "narrator"
+        }
+      ],
+      "5": [
+        {
+          "text": "Where are you from?",
+          "role": "narrator"
+        }
+      ],
+      "6": [
+        {
+          "text": "Where are you from?",
+          "role": "narrator"
+        }
+      ],
+      "8": [
+        {
+          "text": "You're a student.",
+          "role": "narrator"
+        }
+      ],
+      "11": [
+        {
+          "text": "Are you Tom?",
+          "role": "narrator"
+        }
+      ],
+      "12": [
+        {
+          "text": "Are you Tom?",
+          "role": "narrator"
+        }
+      ],
+      "14": [
+        {
+          "text": "How do you spell it?",
+          "role": "narrator"
+        }
+      ],
+      "16": [
+        {
+          "text": "Can you repeat that, please?",
+          "role": "narrator"
+        }
+      ],
+      "17": [
+        {
+          "text": "I am Tom. I am from England. I am a student.",
+          "role": "male"
+        }
+      ]
+    },
+    "material": "<style>.intro-scope{color:#172033}.intro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}.intro-word{border:1px solid #e6e3f1;border-radius:14px;background:#faf9ff;padding:14px;min-width:0}.intro-word strong{display:block;color:#3730a3;font-size:17px}.intro-word small{display:block;margin:4px 0;color:#475569}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:8px 11px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-callout{background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;padding:14px 18px;margin:16px 0}.intro-dialogue{display:grid;gap:8px;margin:12px 0 20px}.intro-turn{padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.intro-turn strong{color:#4338ca}.intro-tom{width:min(190px,42%);height:auto;object-fit:contain;float:right;margin:0 0 12px 18px;border-radius:14px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-rule{overflow:hidden}.intro-scope h3{margin:22px 0 10px}.intro-scope ul{padding-left:22px}.intro-scope p{margin:8px 0}@media(max-width:700px){.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.intro-grid{grid-template-columns:1fr}.intro-tom{float:none;width:130px;margin:8px 0}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Use short, clear sentences to meet someone, exchange simple information and introduce another person. Work through the tasks aloud. Recording is optional; the lesson records practice completion, not a pronunciation score.</p><div class=\"intro-callout\"><strong>Speaking routine</strong><p>Listen → repeat → change one detail → speak without looking. At the end, record a 30–60 second introduction or practise with a partner.</p><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div><h3>Useful sentence patterns</h3><div class=\"intro-grid\"><div class=\"intro-word\"><strong>I am / I&#39;m</strong><small>I&#39;m Tom.</small><button type=\"button\" class=\"intro-audio\" data-text=\"I&#39;m Tom.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>You are / You&#39;re</strong><small>You&#39;re a student.</small><button type=\"button\" class=\"intro-audio\" data-text=\"You&#39;re a student.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>He is / He&#39;s</strong><small>He&#39;s from England.</small><button type=\"button\" class=\"intro-audio\" data-text=\"He&#39;s from England.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>She is / She&#39;s</strong><small>She&#39;s from Uzbekistan.</small><button type=\"button\" class=\"intro-audio\" data-text=\"She&#39;s from Uzbekistan.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>It is / It&#39;s</strong><small>It&#39;s Monday.</small><button type=\"button\" class=\"intro-audio\" data-text=\"It&#39;s Monday.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Is he …?</strong><small>Is he Tom?</small><button type=\"button\" class=\"intro-audio\" data-text=\"Is he Tom?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-word\"><strong>Are you …?</strong><small>Are you a student?</small><button type=\"button\" class=\"intro-audio\" data-text=\"Are you a student?\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><h3>Listen and speak with Tom</h3><div class=\"intro-dialogue\"><div class=\"intro-turn\"><strong>Tom:</strong> Hello! I am Tom. <button type=\"button\" class=\"intro-audio\" data-text=\"Hello! I am Tom.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> Hi, Tom. I am Mina. <button type=\"button\" class=\"intro-audio\" data-text=\"Hi, Tom. I am Mina.\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Nice to meet you, Mina. <button type=\"button\" class=\"intro-audio\" data-text=\"Nice to meet you, Mina.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> Nice to meet you, too. <button type=\"button\" class=\"intro-audio\" data-text=\"Nice to meet you, too.\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> Where are you from? <button type=\"button\" class=\"intro-audio\" data-text=\"Where are you from?\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Mina:</strong> I am from Uzbekistan. Where are you from? <button type=\"button\" class=\"intro-audio\" data-text=\"I am from Uzbekistan. Where are you from?\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-turn\"><strong>Tom:</strong> I am from England. <button type=\"button\" class=\"intro-audio\" data-text=\"I am from England.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div></div><div class=\"intro-callout\"><strong>Now you speak.</strong><p>Read both roles aloud. Say the same conversation again without reading, using your own name and country. If you have a partner, take turns.</p></div><h3>Read, understand, then retell</h3><div class=\"intro-rule\"><img class=\"intro-tom\" src=\"assets/homepage/level-a1.webp\" alt=\"FluentSteps A1 learner illustration\" loading=\"lazy\" onerror=\"this.hidden=true\"><p>Hello! I am Tom. I am from England. I am a student. Today is Monday.</p><button type=\"button\" class=\"intro-audio\" data-text=\"Hello! I am Tom. I am from England. I am a student. Today is Monday.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Answer aloud: What is his name? Where is he from? What day is it?</p><p>Now retell: <strong>He is Tom. He is from England. He is a student.</strong></p><p>Finally, introduce yourself without reading. You may invent your details.</p></div><div class=\"intro-callout\"><strong>Self-check</strong><ul><li>Did I greet the listener?</li><li>Did I say a name and a country clearly?</li><li>Did I ask and answer a simple question?</li><li>Could another person understand me?</li></ul></div></div>"
+  },
+  "a1-intro-grammar": {
+    "questions": {},
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Use the verb be to introduce yourself, talk about another person and ask simple questions. Practise each example aloud.</p><h3>1. Say who you are</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Subject</th><th scope=\"col\">Full form</th><th scope=\"col\">Short form</th></tr></thead><tbody><tr><th scope=\"row\">I</th><td>I am</td><td>I’m</td></tr><tr><th scope=\"row\">you</th><td>you are</td><td>you’re</td></tr><tr><th scope=\"row\">he</th><td>he is</td><td>he’s</td></tr><tr><th scope=\"row\">she</th><td>she is</td><td>she’s</td></tr><tr><th scope=\"row\">it</th><td>it is</td><td>it’s</td></tr></tbody></table></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Introduce yourself</h4><p>I am Tom. I’m from England.</p><button type=\"button\" class=\"intro-audio\" data-text=\"I am Tom. I’m from England.\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>Introduce someone else</h4><p>She is Mina. She’s from Uzbekistan.</p><button type=\"button\" class=\"intro-audio\" data-text=\"She is Mina. She’s from Uzbekistan.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article></div><div class=\"intro-callout\"><strong>Speak</strong><p>Say your name and country using I am. Say the same sentences again with I’m.</p></div><h3>2. Say no politely</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Full form</th><th scope=\"col\">Short form</th></tr></thead><tbody><tr><th scope=\"row\">I am not Tom.</th><td>I’m not Tom.</td></tr><tr><th scope=\"row\">You are not Tom.</th><td>You aren’t Tom.</td></tr><tr><th scope=\"row\">He is not Tom.</th><td>He isn’t Tom.</td></tr><tr><th scope=\"row\">She is not from England.</th><td>She isn’t from England.</td></tr></tbody></table></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Correct a name</h4><p>I’m not Tom. I’m Mina.</p><button type=\"button\" class=\"intro-audio\" data-text=\"I’m not Tom. I’m Mina.\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>Correct a country</h4><p>She isn’t from England. She’s from Uzbekistan.</p><button type=\"button\" class=\"intro-audio\" data-text=\"She isn’t from England. She’s from Uzbekistan.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article></div><h3>3. Ask and answer</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Statement</th><th scope=\"col\">Question</th><th scope=\"col\">Short answer</th></tr></thead><tbody><tr><th scope=\"row\">You are Tom.</th><td>Are you Tom?</td><td>Yes, I am. / No, I’m not.</td></tr><tr><th scope=\"row\">He is from England.</th><td>Is he from England?</td><td>Yes, he is. / No, he isn’t.</td></tr><tr><th scope=\"row\">She is Mina.</th><td>Is she Mina?</td><td>Yes, she is. / No, she isn’t.</td></tr></tbody></table></div><div class=\"intro-callout\"><strong>Question word order</strong><p>Put am, is or are before the person in yes/no questions. With what and where, say the question word first: What is your name? Where are you from?</p></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Ask for a name</h4><p>What is your name? My name is Tom.</p><button type=\"button\" class=\"intro-audio\" data-text=\"What is your name? My name is Tom.\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;text&quot;:&quot;What is your name?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;text&quot;:&quot;My name is Tom.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article><article class=\"intro-card\"><h4>Ask for a country</h4><p>Where are you from? I’m from England.</p><button type=\"button\" class=\"intro-audio\" data-text=\"Where are you from? I’m from England.\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;text&quot;:&quot;Where are you from?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;text&quot;:&quot;I’m from England.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></article></div><h3>4. Real conversation</h3><div class=\"intro-profile\"><p>Tom: Hello! Are you Mina?</p><button type=\"button\" class=\"intro-audio\" data-text=\"Tom: Hello! Are you Mina?\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;text&quot;:&quot;Hello! Are you Mina?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Mina: Yes, I am. Are you Tom?</p><button type=\"button\" class=\"intro-audio\" data-text=\"Mina: Yes, I am. Are you Tom?\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;text&quot;:&quot;Yes, I am. Are you Tom?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Tom: Yes, I am. Where are you from?</p><button type=\"button\" class=\"intro-audio\" data-text=\"Tom: Yes, I am. Where are you from?\" data-turns=\"[{&quot;role&quot;:&quot;male&quot;,&quot;text&quot;:&quot;Yes, I am. Where are you from?&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Mina: I’m from Uzbekistan. Nice to meet you!</p><button type=\"button\" class=\"intro-audio\" data-text=\"Mina: I’m from Uzbekistan. Nice to meet you!\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;text&quot;:&quot;I’m from Uzbekistan. Nice to meet you!&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button></div><div class=\"intro-callout\"><strong>Speak without reading</strong><p>Play both roles. Change the names and countries. Ask one question and answer it with a partner or on your own.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>"
+  },
+  "a1-intro-listening": {
+    "questions": {
+      "0": [
+        {
+          "text": "Good afternoon!",
+          "role": "narrator"
+        }
+      ],
+      "1": [
+        {
+          "text": "Hi. I’m Leo.",
+          "role": "male"
+        }
+      ],
+      "2": [
+        {
+          "text": "My name is Aisha. I’m from Spain.",
+          "role": "female"
+        }
+      ],
+      "3": [
+        {
+          "text": "Hello, class. Today is Wednesday.",
+          "role": "narrator"
+        }
+      ],
+      "4": [
+        {
+          "text": "Number seven, please.",
+          "role": "narrator"
+        }
+      ],
+      "5": [
+        {
+          "text": "Can you repeat that, please?",
+          "role": "narrator"
+        }
+      ],
+      "6": [
+        {
+          "text": "B. E. N.",
+          "role": "male"
+        }
+      ],
+      "7": [
+        {
+          "text": "Nice to meet you.",
+          "role": "narrator"
+        }
+      ],
+      "8": [
+        {
+          "text": "Are you Tom?",
+          "role": "female"
+        },
+        {
+          "text": "No, I’m not. I’m Leo.",
+          "role": "male"
+        }
+      ],
+      "9": [
+        {
+          "text": "Hello, I’m Mina.",
+          "role": "female"
+        },
+        {
+          "text": "Where are you from?",
+          "role": "male"
+        },
+        {
+          "text": "I’m from Uzbekistan.",
+          "role": "female"
+        }
+      ],
+      "10": [
+        {
+          "text": "What is your name?",
+          "role": "male"
+        },
+        {
+          "text": "I’m Eva.",
+          "role": "female"
+        },
+        {
+          "text": "How do you spell it?",
+          "role": "male"
+        },
+        {
+          "text": "E. V. A.",
+          "role": "female"
+        }
+      ],
+      "11": [
+        {
+          "text": "Good morning. Is it Monday?",
+          "role": "male"
+        },
+        {
+          "text": "No, it’s Tuesday.",
+          "role": "female"
+        }
+      ],
+      "12": [
+        {
+          "text": "Number nine?",
+          "role": "female"
+        },
+        {
+          "text": "No, number five.",
+          "role": "male"
+        }
+      ],
+      "13": [
+        {
+          "text": "Hi! My name is Ali. I’m from Czechia.",
+          "role": "male"
+        },
+        {
+          "text": "Nice to meet you, Ali.",
+          "role": "female"
+        }
+      ],
+      "14": [
+        {
+          "text": "I don’t understand. Can you repeat that, please?",
+          "role": "male"
+        },
+        {
+          "text": "Yes, of course.",
+          "role": "female"
+        }
+      ],
+      "15": [
+        {
+          "text": "Good morning! Are you Sara?",
+          "role": "male"
+        },
+        {
+          "text": "No, I’m Emma. I’m from Poland.",
+          "role": "female"
+        }
+      ],
+      "16": [
+        {
+          "text": "Good morning! Are you Sara?",
+          "role": "male"
+        },
+        {
+          "text": "No, I’m Emma. I’m from Poland.",
+          "role": "female"
+        }
+      ],
+      "17": [
+        {
+          "text": "Hello, everyone. Today is Thursday. Number six, please.",
+          "role": "narrator"
+        }
+      ],
+      "18": [
+        {
+          "text": "Hi. I’m Tom. I’m from England.",
+          "role": "male"
+        },
+        {
+          "text": "Hello, Tom. I’m Mina. I’m from Uzbekistan.",
+          "role": "female"
+        }
+      ],
+      "19": [
+        {
+          "text": "Hello! My name is Sam. Where are you from?",
+          "role": "male"
+        },
+        {
+          "text": "I’m from Japan. Nice to meet you.",
+          "role": "female"
+        },
+        {
+          "text": "Nice to meet you, too. Goodbye!",
+          "role": "male"
+        }
+      ]
+    },
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Listen for the key information: a name, country, day or number. You do not need to understand every word.</p><div class=\"intro-callout\"><strong>Listen → find → say</strong><p>First, listen without reading. Say the key word you hear. Listen again, then check the transcript. Repeat one complete sentence aloud.</p></div><h3>Warm-up: three short messages</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>A first meeting</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Hello! My name is Sara. I’m from Poland.\" data-role=\"female\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Play message</button><details><summary>Show transcript</summary><p>Hello! My name is Sara. I’m from Poland.</p></details></article><article class=\"intro-card\"><h4>A name check</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Are you Tom? No, I’m not. I’m Ben.\" data-turns=\"[{&quot;role&quot;:&quot;female&quot;,&quot;text&quot;:&quot;Are you Tom?&quot;},{&quot;role&quot;:&quot;male&quot;,&quot;text&quot;:&quot;No, I’m not. I’m Ben.&quot;}]\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Play message</button><details><summary>Show transcript</summary><p>Are you Tom? No, I’m not. I’m Ben.</p></details></article><article class=\"intro-card\"><h4>A classroom message</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Good morning! It’s Tuesday. Listen, please.\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Play message</button><details><summary>Show transcript</summary><p>Good morning! It’s Tuesday. Listen, please.</p></details></article></div><h3>What to listen for</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>A person</h4><p>My name is … / I’m …</p><p>Listen for the name. Say: Her name is … or His name is …</p></article><article class=\"intro-card\"><h4>A place</h4><p>I’m from …</p><p>Listen for the country. Say: He’s from … or She’s from …</p></article><article class=\"intro-card\"><h4>A day or number</h4><p>Today is … / Number …</p><p>Listen for the day or number and repeat it.</p></article><article class=\"intro-card\"><h4>A polite reply</h4><p>Nice to meet you. / Can you repeat that, please?</p><p>Repeat the reply, then use it in your own conversation.</p></article></div><div class=\"intro-callout\"><strong>Audio practice</strong><p>The practice exercises match male and female characters to English voices available on your device. Normal speed and slow replay are available. Voice options lets you choose and preview voices. The transcript appears after answering. If audio is unavailable, check your device or try a supported browser before starting.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>"
+  },
+  "a1-intro-reading": {
+    "questions": {},
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><p>Read short personal profiles, classroom messages and dialogues. Find key information, understand meaning and retell what you read.</p><div class=\"intro-callout\"><strong>Read → understand → retell</strong><p>Read the text quietly first. Find a name, place, day or other detail. Read it again if you need to. Then close the text and tell someone the key information.</p></div><h3>1. Read a profile</h3><div class=\"intro-profile\"><strong>Tom’s class profile</strong><p>Hi! I’m Tom. I’m from England. I’m a student. Today is Monday. Nice to meet you!</p><details><summary>Check key information</summary><dl><dt>Name</dt><dd>Tom</dd><dt>Country</dt><dd>England</dd><dt>Day</dt><dd>Monday</dd></dl></details></div><div class=\"intro-callout\"><strong>Say it in your own words</strong><p>What is his name? Where is he from? What day is it? Retell: His name is Tom. He’s from England. It’s Monday.</p></div><h3>2. Read a second profile</h3><div class=\"intro-profile\"><strong>A new classmate</strong><p>Hello! My name is Mina. I’m from Uzbekistan. I’m a student. My name is M-I-N-A. Nice to meet you!</p><details><summary>Check key information</summary><dl><dt>Name</dt><dd>Mina</dd><dt>Country</dt><dd>Uzbekistan</dd><dt>Role</dt><dd>Student</dd></dl></details></div><div class=\"intro-callout\"><strong>Compare</strong><p>Who is from England? Who is from Uzbekistan? Say two sentences about the students.</p></div><h3>3. Read a dialogue</h3><div class=\"intro-profile\"><p>Sara: Good morning! Are you Tom?</p><p>Ben: No, I’m not. I’m Ben.</p><p>Sara: Nice to meet you, Ben. Where are you from?</p><p>Ben: I’m from Spain. Nice to meet you, too!</p></div><div class=\"intro-callout\"><strong>From reading to speaking</strong><p>Who says Good morning? Who is from Spain? Once you understand the dialogue, read both roles aloud. Say the conversation again without the text, using a different name and country.</p></div><h3>4. Useful reading habits</h3><ul><li>Look for names and capital letters.</li><li>Look for from before a country.</li><li>Use the question to find the right part of the text.</li><li>Retell one or two key facts in simple English.</li></ul><p>The 20 reading questions are scored. Your retell and personal answers are oral practice, not automatically scored.</p><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>"
+  },
+  "a1-intro-writing": {
+    "questions": {
+      "0": [
+        {
+          "text": "Hello",
+          "role": "narrator"
+        }
+      ],
+      "1": [
+        {
+          "text": "Monday",
+          "role": "narrator"
+        }
+      ],
+      "2": [
+        {
+          "text": "Japan",
+          "role": "narrator"
+        }
+      ],
+      "3": [
+        {
+          "text": "Student",
+          "role": "narrator"
+        }
+      ],
+      "4": [
+        {
+          "text": "Seven",
+          "role": "narrator"
+        }
+      ]
+    },
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details><p>Write simple words, clear sentences and a short introduction. Use written English to prepare for a conversation, then speak without your notes.</p><h3>1. Listen and spell</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Hello</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Hello\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>Monday</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Monday\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>England</h4><button type=\"button\" class=\"intro-audio\" data-text=\"England\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>Student</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Student\" data-role=\"narrator\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen</button><p>Say it, look away, and write it from memory.</p></article></div><h3>2. Capital letters and punctuation</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><th scope=\"row\">Capital I</th><td>I am Tom.</td></tr><tr><th scope=\"row\">Name</th><td>My name is Mina.</td></tr><tr><th scope=\"row\">Country</th><td>I am from Uzbekistan.</td></tr><tr><th scope=\"row\">Day</th><td>Today is Monday.</td></tr><tr><th scope=\"row\">Full stop</th><td>I am a student.</td></tr><tr><th scope=\"row\">Question mark</th><td>Where are you from?</td></tr></tbody></table></div><div class=\"intro-callout\"><strong>Writing check</strong><p>The engine checks spelling and word order in the graded tasks; it does not score capitalisation or final punctuation. Check these yourself.</p></div><h3>3. From notes to sentences</h3><div class=\"intro-profile\"><dl><dt>Name</dt><dd>Tom</dd><dt>Country</dt><dd>England</dd><dt>Role</dt><dd>Student</dd></dl><p><strong>Model:</strong> Hello! I’m Tom. I’m from England. I’m a student. Nice to meet you!</p><button type=\"button\" class=\"intro-audio\" data-text=\"Hello! I’m Tom. I’m from England. I’m a student. Nice to meet you!\" data-role=\"male\" onclick=\"window.FluentStepsIntroAudio.playMaterial(this)\">Listen to model</button></div><div class=\"intro-callout\"><strong>Write → read aloud → speak</strong><p>Write your own introduction using real or invented details. Read it aloud once. Look away and introduce yourself again without reading.</p></div><h3>4. Self-check</h3><div class=\"intro-card\"><label><input type=\"checkbox\"> I used a greeting and a name.</label><label><input type=\"checkbox\"> I used am, is or are correctly.</label><label><input type=\"checkbox\"> I checked spelling, capital letters and punctuation.</label><label><input type=\"checkbox\"> I read my writing aloud and spoke without reading.</label><p>This checklist is for practice and is not saved.</p></div><div class=\"intro-callout\"><strong>How the lesson is scored</strong><p>Complete 20 tasks: 15 scored spelling, grammar and word-order exercises, followed by 5 independent writing tasks. Compare your last five responses with model answers. Those tasks are not automatically graded. Your account saves the scored result once all tasks are complete, not your personal written texts.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>"
+  }
+};
+for(const [id,p] of Object.entries(patches)){const l=window.FluentStepsLessons?.[id];if(!l)continue;l.material=p.material;for(const [i,turns] of Object.entries(p.questions)){if(l.questions[i])l.questions[i].voiceTurns=turns;}}
+})();

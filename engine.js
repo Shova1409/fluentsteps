@@ -1,6 +1,6 @@
 /* =========================================
    FluentSteps — Interactive Lesson Engine
-   Version 2.8 — Retry-safe Assessment Submission
+   Version 2.8.1 — A1 speaker-aware audio (legacy behaviour retained)
    ========================================= */
 
 "use strict";
@@ -463,8 +463,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 : [question.audioText]);
             const controls = createElement("div", "listening-controls");
             controls.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;justify-content:center";
-            controls.appendChild(createButton(enhanced ? "🔊 Listen / replay" : "🔊 Listen", "audio-button", () => speak(lines, enhanced ? 1 : 0.85)));
-            if (enhanced) controls.appendChild(createButton("🐢 Slow / replay", "audio-button", () => speak(lines, 0.7)));
+            const speakerAware = Array.isArray(question.voiceTurns) &&
+                question.voiceTurns.length > 0 && window.FluentStepsIntroAudio;
+            const voiceNote = speakerAware ? createElement("p", "") : null;
+            if (voiceNote) {
+                voiceNote.setAttribute("role", "status");
+                voiceNote.style.cssText = "width:100%;margin:4px 0;color:#475569;font-size:13px;";
+            }
+            const playAudio = rate => {
+                if (speakerAware) {
+                    window.FluentStepsIntroAudio.play(question.voiceTurns, rate, message => { voiceNote.textContent = message; });
+                } else {
+                    speak(lines, rate);
+                }
+            };
+            controls.appendChild(createButton(enhanced ? "🔊 Listen / replay" : "🔊 Listen", "audio-button", () => playAudio(enhanced ? 1 : 0.85)));
+            if (enhanced) controls.appendChild(createButton("🐢 Slow / replay", "audio-button", () => playAudio(0.7)));
+            if (speakerAware) {
+                controls.appendChild(voiceNote);
+                controls.appendChild(window.FluentStepsIntroAudio.createSettings());
+            }
             media.appendChild(controls);
         }
 
@@ -947,7 +965,9 @@ document.addEventListener("DOMContentLoaded", () => {
         recordingStream = null;
 
         speechRun++;
-        if ("speechSynthesis" in window) {
+        if (lessonId.startsWith("a1-intro-") && window.FluentStepsIntroAudio) {
+            window.FluentStepsIntroAudio.stop();
+        } else if ("speechSynthesis" in window) {
             window.speechSynthesis.cancel();
         }
 
