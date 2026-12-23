@@ -4083,3 +4083,1009 @@ lesson.material="<style>.intro-scope{color:#172033}.intro-scope h3{margin:28px 0
 const scenes=[{"index":0,"image":"assets/a1-intro-listening-reception.webp","imageAlt":"A learner speaks with a member of staff at a reception desk."},{"index":5,"image":"assets/a1-intro-listening-meeting.webp","imageAlt":"Two learners talk in the corridor outside a classroom."},{"index":10,"image":"assets/a1-intro-listening-classroom.webp","imageAlt":"A learner raises a hand while speaking with a teacher."},{"index":15,"image":"assets/a1-intro-listening-goodbye.webp","imageAlt":"Two learners talk outside the school entrance."}];
 for(const {index,image,imageAlt} of scenes){const q=lesson.questions[index];if(q){q.image=image;q.imageAlt=imageAlt;}}
 })();
+
+/* Phase 20.3 — original final assessment with private server answer key. */
+(function(){
+"use strict";
+if (!window.FluentStepsLessons) return;
+const id="a1-intro-assessment";
+if(Object.hasOwn(window.FluentStepsLessons,id)){console.error("Refusing to overwrite assessment ID:",id);return;}
+window.FluentStepsLessons[id]={
+  "level": "A1",
+  "unit": "UNIT 01",
+  "skill": "FINAL ASSESSMENT",
+  "title": "Unit Assessment — Introductions & Greetings",
+  "description": "Show that you can understand and use basic English in everyday first-meeting situations.",
+  "backLink": "a1-introductions.html",
+  "materialTitle": "Before you begin",
+  "shuffleQuestions": false,
+  "assessmentMode": true,
+  "passingPercentage": 80,
+  "material": "<h3>Unit 01 assessment</h3><p>50 tasks · about 45–60 minutes. Complete all six learning modules before starting.</p><div class=\"tip-box\"><strong>Passing target: 32 out of 40 scored questions (80%).</strong><p>Complete all five speaking and five writing tasks as well. They are required practice tasks, not automatically graded for pronunciation or writing quality. Your teacher can assess spoken communication during live classroom practice.</p></div><h3>Assessment sections</h3><ol><li>Vocabulary — 10 scored questions</li><li>Grammar — 10 scored questions</li><li>Listening — 10 scored questions in two conversations</li><li>Reading — 10 scored questions in two everyday texts</li><li>Speaking — 5 guided conversation tasks</li><li>Writing — 5 independent tasks</li></ol><p>Work independently. Listen and replay if necessary. Answers and model responses are displayed after a verified submission. For speaking, say each response aloud; recording is optional. Do not refresh or leave during your assessment.</p><details style=\"margin:12px 0;color:#4338ca\" ontoggle=\"if(this.open)window.FluentStepsIntroAudio.mountSettings(this)\"><summary style=\"cursor:pointer;font-weight:600\">Voice options</summary></details>",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "You arrive at class at nine in the morning. What do you say?",
+      "options": [
+        "Good morning!",
+        "Good night!",
+        "Goodbye!",
+        "Good evening!"
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "A new classmate says “Nice to meet you.” Choose a natural reply.",
+      "options": [
+        "You too!",
+        "Good night!",
+        "Number seven.",
+        "I don’t understand."
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "You want to know a classmate’s name. What do you ask?",
+      "options": [
+        "What’s your name?",
+        "Where are you from?",
+        "What day is it?",
+        "Is it Monday?"
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "You heard a name but need to know the letters. What do you say?",
+      "options": [
+        "How do you spell it?",
+        "Nice to meet you.",
+        "Where are you from?",
+        "See you then."
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "You did not hear the teacher clearly. Choose a polite request.",
+      "options": [
+        "Can you repeat that, please?",
+        "I’m from Spain.",
+        "I’m a student.",
+        "Good night!"
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "Your friend says “Our next class is Wednesday at six.” Choose the best goodbye.",
+      "options": [
+        "See you then!",
+        "What’s your name?",
+        "Good morning!",
+        "Listen, please."
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "Type the number word for 8."
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "Which day comes after Thursday?",
+      "options": [
+        "Monday",
+        "Wednesday",
+        "Friday",
+        "Sunday"
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "You are introduced to a new classmate. What is a friendly greeting?",
+      "options": [
+        "Hello!",
+        "Good night!",
+        "Open your books!",
+        "Number four."
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 1 of 6 — Vocabulary",
+      "question": "Your classmate helps you find the right room. What do you say?",
+      "options": [
+        "Thank you!",
+        "Good night!",
+        "How do you spell it?",
+        "I am from England."
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "I ___ from Japan."
+    },
+    {
+      "type": "fill-blank",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "Mina ___ a student."
+    },
+    {
+      "type": "fill-blank",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "You ___ in the English class."
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "Choose the correct short form: I am Tom.",
+      "options": [
+        "I’m Tom.",
+        "I’s Tom.",
+        "I’re Tom.",
+        "Im is Tom."
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "You are not Tom. You are Ben. Choose the correct reply to “Are you Tom?”",
+      "options": [
+        "No, I’m not. I’m Ben.",
+        "Yes, I’m.",
+        "No, I isn’t.",
+        "He’s Tom."
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "She ___ not from Poland."
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "Choose the correct question.",
+      "options": [
+        "Are you a student?",
+        "You are student?",
+        "Is you a student?",
+        "Am you a student?"
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "Is Anna your teacher? Choose a positive short answer.",
+      "options": [
+        "Yes, she is.",
+        "Yes, she’s.",
+        "Yes, she are.",
+        "No, she is."
+      ]
+    },
+    {
+      "type": "sentence-building",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "Put the words in order to ask for a country.",
+      "words": [
+        "Where",
+        "are",
+        "you",
+        "from?"
+      ]
+    },
+    {
+      "type": "sentence-building",
+      "instructions": "Part 2 of 6 — Grammar",
+      "question": "Put the words in order to ask for a name.",
+      "words": [
+        "What",
+        "is",
+        "your",
+        "name?"
+      ]
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "What is Mina asking about?",
+      "options": [
+        "Her English class",
+        "Her country",
+        "Her name",
+        "Her teacher’s name"
+      ],
+      "dialogue": [
+        "Excuse me. Is my English class on Wednesday?",
+        "No, Mina. It’s on Thursday this week.",
+        "All right. At six?",
+        "At seven, in room two.",
+        "Sorry, room two?",
+        "Yes, that’s right.",
+        "Great. Thank you!"
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Excuse me. Is my English class on Wednesday?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "No, Mina. It’s on Thursday this week."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "All right. At six?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "At seven, in room two."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Sorry, room two?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "Yes, that’s right."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Great. Thank you!"
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-1",
+      "transcriptAfterAnswer": false,
+      "image": "assets/a1-intro-listening-reception.webp",
+      "imageAlt": "A student speaks with reception staff."
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "Which day does Mina suggest first?",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Friday"
+      ],
+      "dialogue": [
+        "Excuse me. Is my English class on Wednesday?",
+        "No, Mina. It’s on Thursday this week.",
+        "All right. At six?",
+        "At seven, in room two.",
+        "Sorry, room two?",
+        "Yes, that’s right.",
+        "Great. Thank you!"
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Excuse me. Is my English class on Wednesday?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "No, Mina. It’s on Thursday this week."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "All right. At six?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "At seven, in room two."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Sorry, room two?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "Yes, that’s right."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Great. Thank you!"
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-1",
+      "transcriptAfterAnswer": false
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "What day is her class this week?",
+      "dialogue": [
+        "Excuse me. Is my English class on Wednesday?",
+        "No, Mina. It’s on Thursday this week.",
+        "All right. At six?",
+        "At seven, in room two.",
+        "Sorry, room two?",
+        "Yes, that’s right.",
+        "Great. Thank you!"
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Excuse me. Is my English class on Wednesday?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "No, Mina. It’s on Thursday this week."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "All right. At six?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "At seven, in room two."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Sorry, room two?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "Yes, that’s right."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Great. Thank you!"
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-1",
+      "transcriptAfterAnswer": false,
+      "inputMode": "text"
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "What time is the class?",
+      "dialogue": [
+        "Excuse me. Is my English class on Wednesday?",
+        "No, Mina. It’s on Thursday this week.",
+        "All right. At six?",
+        "At seven, in room two.",
+        "Sorry, room two?",
+        "Yes, that’s right.",
+        "Great. Thank you!"
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Excuse me. Is my English class on Wednesday?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "No, Mina. It’s on Thursday this week."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "All right. At six?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "At seven, in room two."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Sorry, room two?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "Yes, that’s right."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Great. Thank you!"
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-1",
+      "transcriptAfterAnswer": false,
+      "inputMode": "text"
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "Which room is correct?",
+      "dialogue": [
+        "Excuse me. Is my English class on Wednesday?",
+        "No, Mina. It’s on Thursday this week.",
+        "All right. At six?",
+        "At seven, in room two.",
+        "Sorry, room two?",
+        "Yes, that’s right.",
+        "Great. Thank you!"
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Excuse me. Is my English class on Wednesday?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "No, Mina. It’s on Thursday this week."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "All right. At six?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "At seven, in room two."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Sorry, room two?"
+        },
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "Yes, that’s right."
+        },
+        {
+          "role": "female",
+          "speaker": "Mina",
+          "text": "Great. Thank you!"
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-1",
+      "transcriptAfterAnswer": true,
+      "inputMode": "text"
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "What is happening in the conversation?",
+      "options": [
+        "The teacher is giving classroom instructions.",
+        "The students are at reception.",
+        "The students are saying goodbye.",
+        "Two people are meeting at a café."
+      ],
+      "dialogue": [
+        "Good morning, everyone. I’m Anna, your teacher.",
+        "Good morning.",
+        "Open your books at page nine, please.",
+        "Sorry, can you repeat that? Page five?",
+        "No, page nine.",
+        "OK, thanks.",
+        "Now work with a partner. Ask your partner’s name."
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Good morning, everyone. I’m Anna, your teacher."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Good morning."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Open your books at page nine, please."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Sorry, can you repeat that? Page five?"
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "No, page nine."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "OK, thanks."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Now work with a partner. Ask your partner’s name."
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-2",
+      "transcriptAfterAnswer": false,
+      "image": "assets/a1-intro-listening-classroom.webp",
+      "imageAlt": "A learner speaks with a teacher in a classroom."
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "What is the teacher’s name?",
+      "options": [
+        "Mina",
+        "Sara",
+        "Anna",
+        "Eva"
+      ],
+      "dialogue": [
+        "Good morning, everyone. I’m Anna, your teacher.",
+        "Good morning.",
+        "Open your books at page nine, please.",
+        "Sorry, can you repeat that? Page five?",
+        "No, page nine.",
+        "OK, thanks.",
+        "Now work with a partner. Ask your partner’s name."
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Good morning, everyone. I’m Anna, your teacher."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Good morning."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Open your books at page nine, please."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Sorry, can you repeat that? Page five?"
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "No, page nine."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "OK, thanks."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Now work with a partner. Ask your partner’s name."
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-2",
+      "transcriptAfterAnswer": false
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "Which page does Tom first think he heard?",
+      "options": [
+        "Five",
+        "Six",
+        "Seven",
+        "Nine"
+      ],
+      "dialogue": [
+        "Good morning, everyone. I’m Anna, your teacher.",
+        "Good morning.",
+        "Open your books at page nine, please.",
+        "Sorry, can you repeat that? Page five?",
+        "No, page nine.",
+        "OK, thanks.",
+        "Now work with a partner. Ask your partner’s name."
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Good morning, everyone. I’m Anna, your teacher."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Good morning."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Open your books at page nine, please."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Sorry, can you repeat that? Page five?"
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "No, page nine."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "OK, thanks."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Now work with a partner. Ask your partner’s name."
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-2",
+      "transcriptAfterAnswer": false
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "Which page is correct?",
+      "dialogue": [
+        "Good morning, everyone. I’m Anna, your teacher.",
+        "Good morning.",
+        "Open your books at page nine, please.",
+        "Sorry, can you repeat that? Page five?",
+        "No, page nine.",
+        "OK, thanks.",
+        "Now work with a partner. Ask your partner’s name."
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Good morning, everyone. I’m Anna, your teacher."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Good morning."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Open your books at page nine, please."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Sorry, can you repeat that? Page five?"
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "No, page nine."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "OK, thanks."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Now work with a partner. Ask your partner’s name."
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-2",
+      "transcriptAfterAnswer": false,
+      "inputMode": "text"
+    },
+    {
+      "type": "listening",
+      "instructions": "Part 3 of 6 — Listening · Listen carefully; replay if needed.",
+      "question": "What does Anna ask the students to do next?",
+      "options": [
+        "Ask their partner’s name.",
+        "Say goodbye.",
+        "Write their country.",
+        "Go to reception."
+      ],
+      "dialogue": [
+        "Good morning, everyone. I’m Anna, your teacher.",
+        "Good morning.",
+        "Open your books at page nine, please.",
+        "Sorry, can you repeat that? Page five?",
+        "No, page nine.",
+        "OK, thanks.",
+        "Now work with a partner. Ask your partner’s name."
+      ],
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Good morning, everyone. I’m Anna, your teacher."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Good morning."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Open your books at page nine, please."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Sorry, can you repeat that? Page five?"
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "No, page nine."
+        },
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "OK, thanks."
+        },
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Now work with a partner. Ask your partner’s name."
+        }
+      ],
+      "audioGroup": "a1-intro-assessment-listening-2",
+      "transcriptAfterAnswer": true
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Why does Anna send the email?",
+      "options": [
+        "To tell students about a class change.",
+        "To introduce a new student.",
+        "To ask a student’s name.",
+        "To say the course is finished."
+      ],
+      "passage": "From: Anna\nSubject: A change to our class\n\nHi, everyone!\nNo class on Monday this week. Our English class is on Tuesday at seven in room three. Bring your book, please.\nSee you then!\nAnna",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Which day is there no class?",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "passage": "From: Anna\nSubject: A change to our class\n\nHi, everyone!\nNo class on Monday this week. Our English class is on Tuesday at seven in room three. Bring your book, please.\nSee you then!\nAnna",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "text-input",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Which day is correct for this week’s class?",
+      "passage": "From: Anna\nSubject: A change to our class\n\nHi, everyone!\nNo class on Monday this week. Our English class is on Tuesday at seven in room three. Bring your book, please.\nSee you then!\nAnna",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "text-input",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "What time does the class start?",
+      "passage": "From: Anna\nSubject: A change to our class\n\nHi, everyone!\nNo class on Monday this week. Our English class is on Tuesday at seven in room three. Bring your book, please.\nSee you then!\nAnna",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "text-input",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Which room is the class in?",
+      "passage": "From: Anna\nSubject: A change to our class\n\nHi, everyone!\nNo class on Monday this week. Our English class is on Tuesday at seven in room three. Bring your book, please.\nSee you then!\nAnna",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "What are Sara and Ben doing?",
+      "options": [
+        "Introducing themselves and checking the class day.",
+        "Saying their course is finished.",
+        "Talking to a receptionist about a room.",
+        "Asking for a page number."
+      ],
+      "passage": "English class — Group chat\n\nSara: Hi, everyone! I’m Sara. I’m from Japan, but I’m in Brno now. I’m in the A1 English class.\nBen: Hi, Sara! I’m Ben. I’m from Poland. I’m in the A1 class, too.\nSara: Is your class on Friday?\nBen: No, Wednesday. And you?\nSara: Wednesday, too. See you then!",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Where is Sara from?",
+      "options": [
+        "Japan",
+        "Poland",
+        "Spain",
+        "England"
+      ],
+      "passage": "English class — Group chat\n\nSara: Hi, everyone! I’m Sara. I’m from Japan, but I’m in Brno now. I’m in the A1 English class.\nBen: Hi, Sara! I’m Ben. I’m from Poland. I’m in the A1 class, too.\nSara: Is your class on Friday?\nBen: No, Wednesday. And you?\nSara: Wednesday, too. See you then!",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Where is Sara now?",
+      "options": [
+        "Prague",
+        "Brno",
+        "London",
+        "Tokyo"
+      ],
+      "passage": "English class — Group chat\n\nSara: Hi, everyone! I’m Sara. I’m from Japan, but I’m in Brno now. I’m in the A1 English class.\nBen: Hi, Sara! I’m Ben. I’m from Poland. I’m in the A1 class, too.\nSara: Is your class on Friday?\nBen: No, Wednesday. And you?\nSara: Wednesday, too. See you then!",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "multiple-choice",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Which country is Ben from?",
+      "options": [
+        "Japan",
+        "England",
+        "Czechia",
+        "Poland"
+      ],
+      "passage": "English class — Group chat\n\nSara: Hi, everyone! I’m Sara. I’m from Japan, but I’m in Brno now. I’m in the A1 English class.\nBen: Hi, Sara! I’m Ben. I’m from Poland. I’m in the A1 class, too.\nSara: Is your class on Friday?\nBen: No, Wednesday. And you?\nSara: Wednesday, too. See you then!",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "text-input",
+      "instructions": "Part 4 of 6 — Reading · Read the text for meaning and details.",
+      "question": "Which day are both students in class?",
+      "passage": "English class — Group chat\n\nSara: Hi, everyone! I’m Sara. I’m from Japan, but I’m in Brno now. I’m in the A1 English class.\nBen: Hi, Sara! I’m Ben. I’m from Poland. I’m in the A1 class, too.\nSara: Is your class on Friday?\nBen: No, Wednesday. And you?\nSara: Wednesday, too. See you then!",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "speaking",
+      "instructions": "Part 5 of 6 — Speaking · Listen and answer using real or invented details.",
+      "question": "Introduce yourself to the receptionist. Say hello, give your name and country.",
+      "modelAnswer": "Good morning! I’m Mina. I’m from Uzbekistan.",
+      "voiceTurns": [
+        {
+          "role": "male",
+          "speaker": "Alex (reception)",
+          "text": "Good morning. What’s your name? Where are you from?"
+        }
+      ],
+      "dialogue": [
+        "Good morning. What’s your name? Where are you from?"
+      ]
+    },
+    {
+      "type": "speaking",
+      "instructions": "Part 5 of 6 — Speaking · Start a natural conversation rather than repeating the cue.",
+      "question": "Meet a classmate. Reply politely and ask one question.",
+      "modelAnswer": "Hi, Tom. I’m Mina. Nice to meet you, too. Where are you from?",
+      "voiceTurns": [
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "Hi! I’m Tom. Nice to meet you."
+        }
+      ],
+      "dialogue": [
+        "Hi! I’m Tom. Nice to meet you."
+      ]
+    },
+    {
+      "type": "speaking",
+      "instructions": "Part 5 of 6 — Speaking · Respond politely in your own words.",
+      "question": "You did not hear your teacher. Ask her to repeat the instruction.",
+      "modelAnswer": "Sorry, can you repeat that, please?",
+      "voiceTurns": [
+        {
+          "role": "female",
+          "speaker": "Anna",
+          "text": "Open your books at page five, please."
+        }
+      ],
+      "dialogue": [
+        "Open your books at page five, please."
+      ]
+    },
+    {
+      "type": "speaking",
+      "instructions": "Part 5 of 6 — Speaking · Look at the card briefly, then look away and speak.",
+      "question": "Read the student card, then introduce the person aloud.",
+      "modelAnswer": "This is Sara. She’s from Japan. She’s in the A1 class.",
+      "passage": "Student card\nName: Sara\nCountry: Japan\nClass: A1",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "speaking",
+      "instructions": "Part 5 of 6 — Speaking · Have a mini conversation. Aim to communicate clearly; record if you wish.",
+      "question": "Your classmate suggests the wrong day. Correct it and confirm the time. Finish politely.",
+      "modelAnswer": "No, our next class is on Thursday at seven. See you then!",
+      "voiceTurns": [
+        {
+          "role": "male",
+          "speaker": "Tom",
+          "text": "See you on Friday at six?"
+        }
+      ],
+      "dialogue": [
+        "See you on Friday at six?"
+      ],
+      "passage": "Next class\nThursday · 7:00",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "writing",
+      "instructions": "Part 6 of 6 — Writing · Write your own response. Check your spelling and word order.",
+      "question": "Write a greeting and introduce yourself with your name and country.",
+      "modelAnswer": "Hi! I’m Sam. I’m from Spain.",
+      "minWords": 5
+    },
+    {
+      "type": "writing",
+      "instructions": "Part 6 of 6 — Writing · Write your own response. Check your spelling and word order.",
+      "question": "Write two questions for meeting a new classmate: ask their name and country.",
+      "modelAnswer": "What’s your name? Where are you from?",
+      "minWords": 6
+    },
+    {
+      "type": "writing",
+      "instructions": "Part 6 of 6 — Writing · Write your own response. Check your spelling and word order.",
+      "question": "Write a short message reminding a classmate of the day, time and room.",
+      "modelAnswer": "Our class is on Thursday at seven. Room two.",
+      "minWords": 7,
+      "passage": "Class reminder\nThursday · 7:00 · Room 2",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "writing",
+      "instructions": "Part 6 of 6 — Writing · Write your own response. Check your spelling and word order.",
+      "question": "Write two or three sentences introducing the student on this card.",
+      "modelAnswer": "This is Sara. She’s from Japan. She’s a student.",
+      "minWords": 8,
+      "passage": "Student card\nName: Sara\nCountry: Japan\nRole: Student",
+      "passageFormat": "lines"
+    },
+    {
+      "type": "writing",
+      "instructions": "Part 6 of 6 — Writing · Write your own response. Check your spelling and word order.",
+      "question": "Write a short first-meeting dialogue. Include a greeting, a name question, a country question and a polite reply.",
+      "modelAnswer": "A: Hello! What’s your name? B: I’m Mina. A: Where are you from? B: Uzbekistan. Nice to meet you!",
+      "minWords": 12
+    }
+  ]
+};
+})();
