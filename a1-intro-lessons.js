@@ -457,3 +457,1077 @@ const newLessons={
 };
 for(const [id,lesson] of Object.entries(newLessons)){if(Object.hasOwn(window.FluentStepsLessons,id)){console.error("Refusing to overwrite lesson ID:",id);continue;}window.FluentStepsLessons[id]=lesson;}
 })();
+
+/* Phase 20.2 — Four original A1 skill modules; Phase 20.1 content unchanged. */
+(function(){
+"use strict";
+if (!window.FluentStepsLessons) { console.error("FluentSteps catalogue unavailable."); return; }
+const newLessons={
+  "a1-intro-grammar": {
+    "level": "A1",
+    "unit": "UNIT 01",
+    "skill": "GRAMMAR",
+    "title": "Introductions & Greetings — Grammar",
+    "description": "Use am, is and are, short forms, negatives and simple questions. Practise speaking every pattern.",
+    "backLink": "a1-introductions.html",
+    "materialTitle": "Learn grammar through conversation",
+    "shuffleQuestions": false,
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><p>Use the verb be to introduce yourself, talk about another person and ask simple questions. Practise each example aloud.</p><h3>1. Say who you are</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Subject</th><th scope=\"col\">Full form</th><th scope=\"col\">Short form</th></tr></thead><tbody><tr><th scope=\"row\">I</th><td>I am</td><td>I’m</td></tr><tr><th scope=\"row\">you</th><td>you are</td><td>you’re</td></tr><tr><th scope=\"row\">he</th><td>he is</td><td>he’s</td></tr><tr><th scope=\"row\">she</th><td>she is</td><td>she’s</td></tr><tr><th scope=\"row\">it</th><td>it is</td><td>it’s</td></tr></tbody></table></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Introduce yourself</h4><p>I am Tom. I’m from England.</p><button type=\"button\" class=\"intro-audio\" data-text=\"I am Tom. I’m from England.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button></article><article class=\"intro-card\"><h4>Introduce someone else</h4><p>She is Mina. She’s from Uzbekistan.</p><button type=\"button\" class=\"intro-audio\" data-text=\"She is Mina. She’s from Uzbekistan.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button></article></div><div class=\"intro-callout\"><strong>Speak</strong><p>Say your name and country using I am. Say the same sentences again with I’m.</p></div><h3>2. Say no politely</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Full form</th><th scope=\"col\">Short form</th></tr></thead><tbody><tr><th scope=\"row\">I am not Tom.</th><td>I’m not Tom.</td></tr><tr><th scope=\"row\">You are not Tom.</th><td>You aren’t Tom.</td></tr><tr><th scope=\"row\">He is not Tom.</th><td>He isn’t Tom.</td></tr><tr><th scope=\"row\">She is not from England.</th><td>She isn’t from England.</td></tr></tbody></table></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Correct a name</h4><p>I’m not Tom. I’m Mina.</p><button type=\"button\" class=\"intro-audio\" data-text=\"I’m not Tom. I’m Mina.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button></article><article class=\"intro-card\"><h4>Correct a country</h4><p>She isn’t from England. She’s from Uzbekistan.</p><button type=\"button\" class=\"intro-audio\" data-text=\"She isn’t from England. She’s from Uzbekistan.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button></article></div><h3>3. Ask and answer</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Statement</th><th scope=\"col\">Question</th><th scope=\"col\">Short answer</th></tr></thead><tbody><tr><th scope=\"row\">You are Tom.</th><td>Are you Tom?</td><td>Yes, I am. / No, I’m not.</td></tr><tr><th scope=\"row\">He is from England.</th><td>Is he from England?</td><td>Yes, he is. / No, he isn’t.</td></tr><tr><th scope=\"row\">She is Mina.</th><td>Is she Mina?</td><td>Yes, she is. / No, she isn’t.</td></tr></tbody></table></div><div class=\"intro-callout\"><strong>Question word order</strong><p>Put am, is or are before the person in yes/no questions. With what and where, say the question word first: What is your name? Where are you from?</p></div><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Ask for a name</h4><p>What is your name? My name is Tom.</p><button type=\"button\" class=\"intro-audio\" data-text=\"What is your name? My name is Tom.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button></article><article class=\"intro-card\"><h4>Ask for a country</h4><p>Where are you from? I’m from England.</p><button type=\"button\" class=\"intro-audio\" data-text=\"Where are you from? I’m from England.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button></article></div><h3>4. Real conversation</h3><div class=\"intro-profile\"><p>Tom: Hello! Are you Mina?</p><button type=\"button\" class=\"intro-audio\" data-text=\"Tom: Hello! Are you Mina?\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button><p>Mina: Yes, I am. Are you Tom?</p><button type=\"button\" class=\"intro-audio\" data-text=\"Mina: Yes, I am. Are you Tom?\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button><p>Tom: Yes, I am. Where are you from?</p><button type=\"button\" class=\"intro-audio\" data-text=\"Tom: Yes, I am. Where are you from?\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button><p>Mina: I’m from Uzbekistan. Nice to meet you!</p><button type=\"button\" class=\"intro-audio\" data-text=\"Mina: I’m from Uzbekistan. Nice to meet you!\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button></div><div class=\"intro-callout\"><strong>Speak without reading</strong><p>Play both roles. Change the names and countries. Ask one question and answer it with a partner or on your own.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>",
+    "questions": [
+      {
+        "type": "multiple-choice",
+        "question": "I ___ Tom.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "be"
+        ],
+        "answer": "am",
+        "explanation": "Use am with I. Say: I am Tom.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "You ___ a student.",
+        "options": [
+          "is",
+          "am",
+          "are",
+          "be"
+        ],
+        "answer": "are",
+        "explanation": "Use are with you.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "He ___ from England.",
+        "options": [
+          "am",
+          "are",
+          "is",
+          "be"
+        ],
+        "answer": "is",
+        "explanation": "Use is with he.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "She ___ Mina.",
+        "options": [
+          "are",
+          "is",
+          "am",
+          "be"
+        ],
+        "answer": "is",
+        "explanation": "Use is with she.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "It ___ Monday.",
+        "options": [
+          "are",
+          "am",
+          "be",
+          "is"
+        ],
+        "answer": "is",
+        "explanation": "Use is with it.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Choose the short form of I am.",
+        "options": [
+          "I’m",
+          "I’s",
+          "I’re",
+          "I amn’t"
+        ],
+        "answer": "I’m",
+        "explanation": "I am = I’m.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Choose the short form of You are.",
+        "options": [
+          "You’s",
+          "You’re",
+          "You’m",
+          "Your"
+        ],
+        "answer": "You’re",
+        "explanation": "You are = you’re.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Choose the short form of She is.",
+        "options": [
+          "She’m",
+          "She’re",
+          "She’s",
+          "Shes are"
+        ],
+        "answer": "She’s",
+        "explanation": "She is = she’s.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "fill-blank",
+        "question": "I ___ not from Spain.",
+        "answer": "am",
+        "explanation": "Say: I am not from Spain.",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "fill-blank",
+        "question": "He is ___ Tom. He is Ali.",
+        "answer": "not",
+        "explanation": "Use not after is.",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which sentence means She is not from England?",
+        "options": [
+          "She isn’t from England.",
+          "She aren’t from England.",
+          "She’m not from England.",
+          "She’s from England."
+        ],
+        "answer": "She isn’t from England.",
+        "explanation": "Is not = isn’t.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which is a question?",
+        "options": [
+          "You are Tom.",
+          "Are you Tom?",
+          "You am Tom.",
+          "Tom you are."
+        ],
+        "answer": "Are you Tom?",
+        "explanation": "Use are before you to ask a question.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "fill-blank",
+        "question": "___ he from England?",
+        "answer": "is",
+        "explanation": "Say: Is he from England?",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "fill-blank",
+        "question": "___ you a student?",
+        "answer": "are",
+        "explanation": "Use Are you ...? to ask someone directly.",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Are you Tom? Choose a positive short answer.",
+        "options": [
+          "Yes, I am.",
+          "Yes, I is.",
+          "Yes, you are.",
+          "Yes, I’m."
+        ],
+        "answer": "Yes, I am.",
+        "explanation": "Use I am in a positive short answer, not I’m.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Is she Mina? Choose a negative short answer.",
+        "options": [
+          "No, she aren’t.",
+          "No, she isn’t.",
+          "No, I am not.",
+          "Yes, she is."
+        ],
+        "answer": "No, she isn’t.",
+        "explanation": "She is not = she isn’t.",
+        "instructions": "Say your answer aloud, then choose it."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Make an introduction.",
+        "words": [
+          "I",
+          "am",
+          "from",
+          "Japan."
+        ],
+        "answer": "I am from Japan.",
+        "explanation": "Subject + am + from + country.",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Ask for a name.",
+        "words": [
+          "What",
+          "is",
+          "your",
+          "name?"
+        ],
+        "answer": "What is your name?",
+        "explanation": "What + is + your name?",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Ask about a country.",
+        "words": [
+          "Where",
+          "are",
+          "you",
+          "from?"
+        ],
+        "answer": "Where are you from?",
+        "explanation": "Where + are + you + from?",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "multiple-choice",
+        "question": "A: Where are you from? B: ___",
+        "options": [
+          "I’m from Czechia.",
+          "My name is Czechia.",
+          "Yes, I am.",
+          "I are from Czechia."
+        ],
+        "answer": "I’m from Czechia.",
+        "explanation": "Answer with I’m from + country. Now ask and answer the question using your own or invented details.",
+        "instructions": "Say your answer aloud, then choose it."
+      }
+    ]
+  },
+  "a1-intro-listening": {
+    "level": "A1",
+    "unit": "UNIT 01",
+    "skill": "LISTENING",
+    "title": "Introductions & Greetings — Listening",
+    "description": "Listen to greetings, short messages and first-meeting dialogues. Identify key facts and answer aloud.",
+    "backLink": "a1-introductions.html",
+    "materialTitle": "Listen for meaning",
+    "shuffleQuestions": false,
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><p>Listen for the key information: a name, country, day or number. You do not need to understand every word.</p><div class=\"intro-callout\"><strong>Listen → find → say</strong><p>First, listen without reading. Say the key word you hear. Listen again, then check the transcript. Repeat one complete sentence aloud.</p></div><h3>Warm-up: three short messages</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>A first meeting</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Hello! My name is Sara. I’m from Poland.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Play message</button><details><summary>Show transcript</summary><p>Hello! My name is Sara. I’m from Poland.</p></details></article><article class=\"intro-card\"><h4>A name check</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Are you Tom? No, I’m not. I’m Ben.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Play message</button><details><summary>Show transcript</summary><p>Are you Tom? No, I’m not. I’m Ben.</p></details></article><article class=\"intro-card\"><h4>A classroom message</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Good morning! It’s Tuesday. Listen, please.\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Play message</button><details><summary>Show transcript</summary><p>Good morning! It’s Tuesday. Listen, please.</p></details></article></div><h3>What to listen for</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>A person</h4><p>My name is … / I’m …</p><p>Listen for the name. Say: Her name is … or His name is …</p></article><article class=\"intro-card\"><h4>A place</h4><p>I’m from …</p><p>Listen for the country. Say: He’s from … or She’s from …</p></article><article class=\"intro-card\"><h4>A day or number</h4><p>Today is … / Number …</p><p>Listen for the day or number and repeat it.</p></article><article class=\"intro-card\"><h4>A polite reply</h4><p>Nice to meet you. / Can you repeat that, please?</p><p>Repeat the reply, then use it in your own conversation.</p></article></div><div class=\"intro-callout\"><strong>Audio practice</strong><p>The practice exercises use your browser’s English voice. Normal speed and slow replay are available. The transcript appears after answering. If audio is unavailable, check your device or try a supported browser before starting.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>",
+    "questions": [
+      {
+        "type": "listening",
+        "question": "What greeting do you hear?",
+        "audioText": "Good afternoon!",
+        "options": [
+          "Good afternoon",
+          "Good morning",
+          "Good night",
+          "Goodbye"
+        ],
+        "answer": "Good afternoon",
+        "explanation": "Repeat: Good afternoon.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "What is the speaker’s name?",
+        "audioText": "Hi. I’m Leo.",
+        "options": [
+          "Leo",
+          "Tom",
+          "Ben",
+          "Ali"
+        ],
+        "answer": "Leo",
+        "explanation": "Say: This is Leo.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Where is the speaker from?",
+        "audioText": "My name is Aisha. I’m from Spain.",
+        "options": [
+          "Japan",
+          "Spain",
+          "Poland",
+          "England"
+        ],
+        "answer": "Spain",
+        "explanation": "Say: Aisha is from Spain.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Which day is it?",
+        "audioText": "Hello, class. Today is Wednesday.",
+        "options": [
+          "Monday",
+          "Wednesday",
+          "Friday",
+          "Sunday"
+        ],
+        "answer": "Wednesday",
+        "explanation": "Say: Today is Wednesday.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Which number do you hear?",
+        "audioText": "Number seven, please.",
+        "options": [
+          "3",
+          "5",
+          "7",
+          "9"
+        ],
+        "answer": "7",
+        "explanation": "Say: Number seven.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "What does the speaker ask?",
+        "audioText": "Can you repeat that, please?",
+        "options": [
+          "Can you repeat that, please?",
+          "What is your name?",
+          "Where are you from?",
+          "How do you spell it?"
+        ],
+        "answer": "Can you repeat that, please?",
+        "explanation": "Use this question if you need to hear something again.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Which letters do you hear?",
+        "audioText": "B. E. N.",
+        "options": [
+          "B E N",
+          "T O M",
+          "M A X",
+          "S A M"
+        ],
+        "answer": "B E N",
+        "explanation": "The name is Ben. Say the letters aloud.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "What is the correct reply?",
+        "audioText": "Nice to meet you.",
+        "options": [
+          "Nice to meet you, too.",
+          "Good night.",
+          "I don’t understand.",
+          "Number four."
+        ],
+        "answer": "Nice to meet you, too.",
+        "explanation": "Say: Nice to meet you, too.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Is the speaker Tom?",
+        "dialogue": [
+          "Are you Tom?",
+          "No, I’m not. I’m Leo."
+        ],
+        "options": [
+          "No, he isn’t.",
+          "Yes, he is.",
+          "Yes, she is.",
+          "He is Tom."
+        ],
+        "answer": "No, he isn’t.",
+        "explanation": "The speaker says he is Leo.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Where is Mina from?",
+        "dialogue": [
+          "Hello, I’m Mina.",
+          "Where are you from?",
+          "I’m from Uzbekistan."
+        ],
+        "options": [
+          "Uzbekistan",
+          "England",
+          "Czechia",
+          "Japan"
+        ],
+        "answer": "Uzbekistan",
+        "explanation": "Retell: Mina is from Uzbekistan.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Which name is spelled?",
+        "dialogue": [
+          "What is your name?",
+          "I’m Eva.",
+          "How do you spell it?",
+          "E. V. A."
+        ],
+        "options": [
+          "Mina",
+          "Eva",
+          "Sara",
+          "Anna"
+        ],
+        "answer": "Eva",
+        "explanation": "Say: Her name is Eva. E, V, A.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "What day is the class?",
+        "dialogue": [
+          "Good morning. Is it Monday?",
+          "No, it’s Tuesday."
+        ],
+        "options": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "answer": "Tuesday",
+        "explanation": "Say: The class is on Tuesday.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Which number is correct?",
+        "dialogue": [
+          "Number nine?",
+          "No, number five."
+        ],
+        "options": [
+          "9",
+          "5",
+          "8",
+          "4"
+        ],
+        "answer": "5",
+        "explanation": "The second speaker corrects the number: five.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "What is Ali’s country?",
+        "dialogue": [
+          "Hi! My name is Ali. I’m from Czechia.",
+          "Nice to meet you, Ali."
+        ],
+        "options": [
+          "England",
+          "Uzbekistan",
+          "Poland",
+          "Czechia"
+        ],
+        "answer": "Czechia",
+        "explanation": "Say: Ali is from Czechia.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "What does the student need?",
+        "dialogue": [
+          "I don’t understand. Can you repeat that, please?",
+          "Yes, of course."
+        ],
+        "options": [
+          "To hear it again",
+          "To spell a country",
+          "To say goodbye",
+          "To choose a day"
+        ],
+        "answer": "To hear it again",
+        "explanation": "Practise asking for a repeat.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "What is the name of the new student?",
+        "dialogue": [
+          "Good morning! Are you Sara?",
+          "No, I’m Emma. I’m from Poland."
+        ],
+        "options": [
+          "Sara",
+          "Emma",
+          "Mina",
+          "Aisha"
+        ],
+        "answer": "Emma",
+        "explanation": "Say: Her name is Emma.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Where is Emma from?",
+        "dialogue": [
+          "Good morning! Are you Sara?",
+          "No, I’m Emma. I’m from Poland."
+        ],
+        "options": [
+          "Japan",
+          "England",
+          "Poland",
+          "Spain"
+        ],
+        "answer": "Poland",
+        "explanation": "Retell both facts: Emma is from Poland.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Which day and number are mentioned?",
+        "audioText": "Hello, everyone. Today is Thursday. Number six, please.",
+        "options": [
+          "Thursday, six",
+          "Tuesday, six",
+          "Thursday, seven",
+          "Friday, six"
+        ],
+        "answer": "Thursday, six",
+        "explanation": "Say both details aloud: Thursday, number six.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "Who is from England?",
+        "dialogue": [
+          "Hi. I’m Tom. I’m from England.",
+          "Hello, Tom. I’m Mina. I’m from Uzbekistan."
+        ],
+        "options": [
+          "Mina",
+          "Tom",
+          "Both students",
+          "Neither student"
+        ],
+        "answer": "Tom",
+        "explanation": "Retell: Tom is from England and Mina is from Uzbekistan.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      },
+      {
+        "type": "listening",
+        "question": "How does the conversation finish?",
+        "dialogue": [
+          "Hello! My name is Sam. Where are you from?",
+          "I’m from Japan. Nice to meet you.",
+          "Nice to meet you, too. Goodbye!"
+        ],
+        "options": [
+          "Goodbye!",
+          "Good morning!",
+          "Can you repeat that?",
+          "What is your name?"
+        ],
+        "answer": "Goodbye!",
+        "explanation": "Retell the greeting, country and closing. Then play both roles with different details.",
+        "instructions": "Listen before choosing. Say your answer in a short sentence."
+      }
+    ]
+  },
+  "a1-intro-reading": {
+    "level": "A1",
+    "unit": "UNIT 01",
+    "skill": "READING",
+    "title": "Introductions & Greetings — Reading",
+    "description": "Read original profiles, a student card, messages and a dialogue. Find key facts, retell and discuss them aloud.",
+    "backLink": "a1-introductions.html",
+    "materialTitle": "Read, understand and retell",
+    "shuffleQuestions": false,
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><p>Read short personal profiles, classroom messages and dialogues. Find key information, understand meaning and retell what you read.</p><div class=\"intro-callout\"><strong>Read → understand → retell</strong><p>Read the text quietly first. Find a name, place, day or other detail. Read it again if you need to. Then close the text and tell someone the key information.</p></div><h3>1. Read a profile</h3><div class=\"intro-profile\"><strong>Tom’s class profile</strong><p>Hi! I’m Tom. I’m from England. I’m a student. Today is Monday. Nice to meet you!</p><details><summary>Check key information</summary><dl><dt>Name</dt><dd>Tom</dd><dt>Country</dt><dd>England</dd><dt>Day</dt><dd>Monday</dd></dl></details></div><div class=\"intro-callout\"><strong>Say it in your own words</strong><p>What is his name? Where is he from? What day is it? Retell: His name is Tom. He’s from England. It’s Monday.</p></div><h3>2. Read a second profile</h3><div class=\"intro-profile\"><strong>A new classmate</strong><p>Hello! My name is Mina. I’m from Uzbekistan. I’m a student. My name is M-I-N-A. Nice to meet you!</p><details><summary>Check key information</summary><dl><dt>Name</dt><dd>Mina</dd><dt>Country</dt><dd>Uzbekistan</dd><dt>Role</dt><dd>Student</dd></dl></details></div><div class=\"intro-callout\"><strong>Compare</strong><p>Who is from England? Who is from Uzbekistan? Say two sentences about the students.</p></div><h3>3. Read a dialogue</h3><div class=\"intro-profile\"><p>Sara: Good morning! Are you Tom?</p><p>Ben: No, I’m not. I’m Ben.</p><p>Sara: Nice to meet you, Ben. Where are you from?</p><p>Ben: I’m from Spain. Nice to meet you, too!</p></div><div class=\"intro-callout\"><strong>From reading to speaking</strong><p>Who says Good morning? Who is from Spain? Once you understand the dialogue, read both roles aloud. Say the conversation again without the text, using a different name and country.</p></div><h3>4. Useful reading habits</h3><ul><li>Look for names and capital letters.</li><li>Look for from before a country.</li><li>Use the question to find the right part of the text.</li><li>Retell one or two key facts in simple English.</li></ul><p>The 20 reading questions are scored. Your retell and personal answers are oral practice, not automatically scored.</p><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>",
+    "questions": [
+      {
+        "type": "multiple-choice",
+        "question": "What is the student’s name?",
+        "options": [
+          "Noor",
+          "Tom",
+          "Eva",
+          "Mina"
+        ],
+        "answer": "Noor",
+        "explanation": "Say: This is Noor.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello! I am Noor. I am from Japan. I am a student. Today is Tuesday. Nice to meet you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Where is Noor from?",
+        "options": [
+          "Spain",
+          "Japan",
+          "England",
+          "Czechia"
+        ],
+        "answer": "Japan",
+        "explanation": "Say: Noor is from Japan.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello! I am Noor. I am from Japan. I am a student. Today is Tuesday. Nice to meet you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Is Noor a student?",
+        "options": [
+          "Yes, Noor is a student.",
+          "No, Noor is a teacher.",
+          "No, Noor is not a student.",
+          "The text does not say."
+        ],
+        "answer": "Yes, Noor is a student.",
+        "explanation": "The text says: I am a student.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello! I am Noor. I am from Japan. I am a student. Today is Tuesday. Nice to meet you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which day is it?",
+        "options": [
+          "Monday",
+          "Wednesday",
+          "Tuesday",
+          "Friday"
+        ],
+        "answer": "Tuesday",
+        "explanation": "Find Today is Tuesday.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello! I am Noor. I am from Japan. I am a student. Today is Tuesday. Nice to meet you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What does Noor say at the end?",
+        "options": [
+          "Good night!",
+          "Thank you!",
+          "Can you repeat that?",
+          "Nice to meet you!"
+        ],
+        "answer": "Nice to meet you!",
+        "explanation": "Look away and retell the name, country and day in your own words.",
+        "instructions": "Read the text and choose the closing. Then retell three facts aloud.",
+        "passage": "Hello! I am Noor. I am from Japan. I am a student. Today is Tuesday. Nice to meet you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What is the name on the student card?",
+        "options": [
+          "Leo",
+          "Ben",
+          "Ali",
+          "Tom"
+        ],
+        "answer": "Leo",
+        "explanation": "Say: This is Leo.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Student card\nName: Leo\nCountry: Spain\nDay: Thursday\nClass number: 4\nRole: Student"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which country is on the card?",
+        "options": [
+          "Japan",
+          "Poland",
+          "Spain",
+          "England"
+        ],
+        "answer": "Spain",
+        "explanation": "Say: Leo is from Spain.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Student card\nName: Leo\nCountry: Spain\nDay: Thursday\nClass number: 4\nRole: Student"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which day is on the card?",
+        "options": [
+          "Tuesday",
+          "Thursday",
+          "Saturday",
+          "Sunday"
+        ],
+        "answer": "Thursday",
+        "explanation": "Find the line labelled Day.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Student card\nName: Leo\nCountry: Spain\nDay: Thursday\nClass number: 4\nRole: Student"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What is the class number?",
+        "options": [
+          "Four",
+          "Five",
+          "Six",
+          "Seven"
+        ],
+        "answer": "Four",
+        "explanation": "4 = four. Say: Class number four.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Student card\nName: Leo\nCountry: Spain\nDay: Thursday\nClass number: 4\nRole: Student"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Which introduction matches the card?",
+        "options": [
+          "I’m Leo. I’m from Spain.",
+          "I’m Leo. I’m from Japan.",
+          "I’m Tom. I’m from Spain.",
+          "I’m Ben. I’m from Poland."
+        ],
+        "answer": "I’m Leo. I’m from Spain.",
+        "explanation": "Use the card to introduce yourself as Leo. Then introduce another person with new details.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Student card\nName: Leo\nCountry: Spain\nDay: Thursday\nClass number: 4\nRole: Student"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "How does Tom start the conversation?",
+        "options": [
+          "Good evening!",
+          "Good night!",
+          "Good morning!",
+          "Goodbye!"
+        ],
+        "answer": "Good morning!",
+        "explanation": "The first line begins with Good morning.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Tom: Good morning! Are you Sara?\nEva: No, I’m not. I’m Eva.\nTom: Nice to meet you. Where are you from?\nEva: I’m from Poland. Nice to meet you, too!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Is the new person Sara?",
+        "options": [
+          "Yes, she is.",
+          "No, she isn’t.",
+          "Yes, he is.",
+          "The text does not say."
+        ],
+        "answer": "No, she isn’t.",
+        "explanation": "She corrects Tom: I’m Eva.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Tom: Good morning! Are you Sara?\nEva: No, I’m not. I’m Eva.\nTom: Nice to meet you. Where are you from?\nEva: I’m from Poland. Nice to meet you, too!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Where is Eva from?",
+        "options": [
+          "Poland",
+          "Spain",
+          "Japan",
+          "England"
+        ],
+        "answer": "Poland",
+        "explanation": "Say: Eva is from Poland.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Tom: Good morning! Are you Sara?\nEva: No, I’m not. I’m Eva.\nTom: Nice to meet you. Where are you from?\nEva: I’m from Poland. Nice to meet you, too!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What does Tom ask to find Eva’s country?",
+        "options": [
+          "How do you spell it?",
+          "What day is it?",
+          "What is your name?",
+          "Where are you from?"
+        ],
+        "answer": "Where are you from?",
+        "explanation": "Read the question aloud with a natural question intonation.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Tom: Good morning! Are you Sara?\nEva: No, I’m not. I’m Eva.\nTom: Nice to meet you. Where are you from?\nEva: I’m from Poland. Nice to meet you, too!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What is Eva’s polite reply to Nice to meet you?",
+        "options": [
+          "Good night.",
+          "Nice to meet you, too!",
+          "I’m not Tom.",
+          "Listen, please."
+        ],
+        "answer": "Nice to meet you, too!",
+        "explanation": "Retell the first meeting and act it out with a different name and country.",
+        "instructions": "Read the final line. Choose the reply, then say both roles.",
+        "passage": "Tom: Good morning! Are you Sara?\nEva: No, I’m not. I’m Eva.\nTom: Nice to meet you. Where are you from?\nEva: I’m from Poland. Nice to meet you, too!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Who wrote this message?",
+        "options": [
+          "Sara",
+          "Sam",
+          "Tom",
+          "Noor"
+        ],
+        "answer": "Sam",
+        "explanation": "Say: My name is Sam.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello, classmates! My name is Sam. I am from Czechia. My name is S-A-M. Today is Friday. Listen, please. Can you repeat your name? Thank you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "Where is Sam from?",
+        "options": [
+          "Czechia",
+          "Spain",
+          "England",
+          "Uzbekistan"
+        ],
+        "answer": "Czechia",
+        "explanation": "Say: Sam is from Czechia.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello, classmates! My name is Sam. I am from Czechia. My name is S-A-M. Today is Friday. Listen, please. Can you repeat your name? Thank you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "How does Sam spell the name?",
+        "options": [
+          "S-A-M",
+          "T-O-M",
+          "E-V-A",
+          "B-E-N"
+        ],
+        "answer": "S-A-M",
+        "explanation": "Spell S – A – M aloud, then spell your own or invented name.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello, classmates! My name is Sam. I am from Czechia. My name is S-A-M. Today is Friday. Listen, please. Can you repeat your name? Thank you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What day is it?",
+        "options": [
+          "Friday",
+          "Monday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "answer": "Friday",
+        "explanation": "Say: It’s Friday.",
+        "instructions": "Read the text quietly. Find the answer, then say it aloud.",
+        "passage": "Hello, classmates! My name is Sam. I am from Czechia. My name is S-A-M. Today is Friday. Listen, please. Can you repeat your name? Thank you!"
+      },
+      {
+        "type": "multiple-choice",
+        "question": "What does Sam ask the class to repeat?",
+        "options": [
+          "The country",
+          "The day",
+          "Their name",
+          "The class number"
+        ],
+        "answer": "Their name",
+        "explanation": "Retell Sam’s name, country and day. Then introduce yourself without reading.",
+        "instructions": "Find the final question. Answer aloud and retell the message.",
+        "passage": "Hello, classmates! My name is Sam. I am from Czechia. My name is S-A-M. Today is Friday. Listen, please. Can you repeat your name? Thank you!"
+      }
+    ]
+  },
+  "a1-intro-writing": {
+    "level": "A1",
+    "unit": "UNIT 01",
+    "skill": "WRITING",
+    "title": "Introductions & Greetings — Writing",
+    "description": "Spell words, complete sentences, write simple messages and prepare an introduction you can say without notes.",
+    "backLink": "a1-introductions.html",
+    "materialTitle": "Write to speak",
+    "shuffleQuestions": false,
+    "material": "<style>.intro-scope{color:#172033}.intro-scope h3{margin:24px 0 10px}.intro-scope p{margin:8px 0;line-height:1.55}.intro-scope ul{padding-left:22px}.intro-callout{padding:14px 18px;background:#eef2ff;border-left:4px solid #6366f1;border-radius:12px;margin:16px 0}.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.intro-card{padding:16px;background:#f8f7ff;border:1px solid #e4e1f1;border-radius:14px;min-width:0}.intro-card h4{margin:0 0 8px;color:#4338ca}.intro-card strong{color:#4338ca}.intro-audio{font:inherit;font-weight:650;font-size:13px;border:1px solid #ddd6fe;border-radius:9px;background:#eef2ff;color:#4338ca;padding:9px 13px;cursor:pointer;margin:8px 4px 0 0}.intro-audio:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.intro-status{font-size:13px;color:#475569;min-height:1em}.intro-table{overflow-x:auto;margin:12px 0}.intro-table table{border-collapse:collapse;width:100%;text-align:left}.intro-table th,.intro-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px}.intro-table th{color:#4338ca;background:#f5f3ff}.intro-profile{border:1px solid #dcd7f1;border-radius:14px;background:white;padding:16px;margin:12px 0}.intro-profile dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}.intro-profile dd{margin:4px 0 12px;font-size:16px;font-weight:600}.intro-scope details{margin-top:12px}.intro-scope summary{cursor:pointer;color:#4338ca;font-weight:650}.intro-scope label{display:block;margin:10px 0}.intro-scope input[type=checkbox]{margin-right:8px}@media(max-width:600px){.intro-grid{grid-template-columns:1fr}.intro-table th,.intro-table td{padding:8px;font-size:14px}}</style><div class=\"intro-scope\"><p>Write simple words, clear sentences and a short introduction. Use written English to prepare for a conversation, then speak without your notes.</p><h3>1. Listen and spell</h3><div class=\"intro-grid\"><article class=\"intro-card\"><h4>Hello</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Hello\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>Monday</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Monday\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>England</h4><button type=\"button\" class=\"intro-audio\" data-text=\"England\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button><p>Say it, look away, and write it from memory.</p></article><article class=\"intro-card\"><h4>Student</h4><button type=\"button\" class=\"intro-audio\" data-text=\"Student\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen</button><p>Say it, look away, and write it from memory.</p></article></div><h3>2. Capital letters and punctuation</h3><div class=\"intro-table\"><table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><th scope=\"row\">Capital I</th><td>I am Tom.</td></tr><tr><th scope=\"row\">Name</th><td>My name is Mina.</td></tr><tr><th scope=\"row\">Country</th><td>I am from Uzbekistan.</td></tr><tr><th scope=\"row\">Day</th><td>Today is Monday.</td></tr><tr><th scope=\"row\">Full stop</th><td>I am a student.</td></tr><tr><th scope=\"row\">Question mark</th><td>Where are you from?</td></tr></tbody></table></div><div class=\"intro-callout\"><strong>Writing check</strong><p>The engine checks spelling and word order in the graded tasks; it does not score capitalisation or final punctuation. Check these yourself.</p></div><h3>3. From notes to sentences</h3><div class=\"intro-profile\"><dl><dt>Name</dt><dd>Tom</dd><dt>Country</dt><dd>England</dd><dt>Role</dt><dd>Student</dd></dl><p><strong>Model:</strong> Hello! I’m Tom. I’m from England. I’m a student. Nice to meet you!</p><button type=\"button\" class=\"intro-audio\" data-text=\"Hello! I’m Tom. I’m from England. I’m a student. Nice to meet you!\" onclick=\"window.FluentStepsIntroSpeak(this.dataset.text)\">Listen to model</button></div><div class=\"intro-callout\"><strong>Write → read aloud → speak</strong><p>Write your own introduction using real or invented details. Read it aloud once. Look away and introduce yourself again without reading.</p></div><h3>4. Self-check</h3><div class=\"intro-card\"><label><input type=\"checkbox\"> I used a greeting and a name.</label><label><input type=\"checkbox\"> I used am, is or are correctly.</label><label><input type=\"checkbox\"> I checked spelling, capital letters and punctuation.</label><label><input type=\"checkbox\"> I read my writing aloud and spoke without reading.</label><p>This checklist is for practice and is not saved.</p></div><div class=\"intro-callout\"><strong>How the lesson is scored</strong><p>Complete 20 tasks: 15 scored spelling, grammar and word-order exercises, followed by 5 independent writing tasks. Compare your last five responses with model answers. Those tasks are not automatically graded. Your account saves the scored result once all tasks are complete, not your personal written texts.</p></div><div class=\"intro-status\" role=\"status\" aria-live=\"polite\"></div></div>",
+    "questions": [
+      {
+        "type": "text-input",
+        "question": "Listen to the word. Write exactly what you hear.",
+        "audioText": "Hello",
+        "answer": "Hello",
+        "explanation": "Hello is a greeting. Capitalise it at the start of a sentence.",
+        "instructions": "Listen, repeat aloud, then type the word. No extra words."
+      },
+      {
+        "type": "text-input",
+        "question": "Listen to the word. Write exactly what you hear.",
+        "audioText": "Monday",
+        "answer": "Monday",
+        "explanation": "Days of the week begin with a capital letter.",
+        "instructions": "Listen, repeat aloud, then type the word. No extra words."
+      },
+      {
+        "type": "text-input",
+        "question": "Listen to the word. Write exactly what you hear.",
+        "audioText": "Japan",
+        "answer": "Japan",
+        "explanation": "Country names begin with a capital letter.",
+        "instructions": "Listen, repeat aloud, then type the word. No extra words."
+      },
+      {
+        "type": "text-input",
+        "question": "Listen to the word. Write exactly what you hear.",
+        "audioText": "Student",
+        "answer": "Student",
+        "explanation": "A student is a person who studies.",
+        "instructions": "Listen, repeat aloud, then type the word. No extra words."
+      },
+      {
+        "type": "text-input",
+        "question": "Listen to the word. Write exactly what you hear.",
+        "audioText": "Seven",
+        "answer": "Seven",
+        "explanation": "Seven = 7. Repeat the word aloud.",
+        "instructions": "Listen, repeat aloud, then type the word. No extra words."
+      },
+      {
+        "type": "fill-blank",
+        "question": "I ___ from England.",
+        "answer": "am",
+        "explanation": "Use am with I.",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "fill-blank",
+        "question": "She ___ Mina.",
+        "answer": "is",
+        "explanation": "Use is with she.",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "fill-blank",
+        "question": "You ___ a student.",
+        "answer": "are",
+        "explanation": "Use are with you.",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "fill-blank",
+        "question": "What is ___ name?",
+        "answer": "your",
+        "explanation": "Ask: What is your name?",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "fill-blank",
+        "question": "Where are you ___?",
+        "answer": "from",
+        "explanation": "Ask: Where are you from?",
+        "instructions": "Say the complete sentence aloud, then type the missing word."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Build a statement.",
+        "words": [
+          "My",
+          "name",
+          "is",
+          "Tom."
+        ],
+        "answer": "My name is Tom.",
+        "explanation": "Use My name is + name.",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Build a sentence about a country.",
+        "words": [
+          "I",
+          "am",
+          "from",
+          "Spain."
+        ],
+        "answer": "I am from Spain.",
+        "explanation": "Use I am from + country.",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Build a sentence about a day.",
+        "words": [
+          "Today",
+          "is",
+          "Friday."
+        ],
+        "answer": "Today is Friday.",
+        "explanation": "Use Today is + day.",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Build a question.",
+        "words": [
+          "Are",
+          "you",
+          "Mina?"
+        ],
+        "answer": "Are you Mina?",
+        "explanation": "Use Are you + name?",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "sentence-building",
+        "question": "Ask for a repeat.",
+        "words": [
+          "Can",
+          "you",
+          "repeat",
+          "that,",
+          "please?"
+        ],
+        "answer": "Can you repeat that, please?",
+        "explanation": "Use this polite classroom phrase.",
+        "instructions": "Say the sentence aloud, then put the words in the correct order."
+      },
+      {
+        "type": "writing",
+        "question": "Write a greeting and introduce yourself by name.",
+        "modelAnswer": "Hello! I’m Tom.",
+        "minWords": 3,
+        "explanation": "Check that you have a greeting and name. Your name may be invented. Say the sentence aloud.",
+        "instructions": "Say your idea aloud. Write it, compare with the model, then speak again without reading."
+      },
+      {
+        "type": "writing",
+        "question": "Write two short sentences: introduce yourself and say your country.",
+        "modelAnswer": "I’m Mina. I’m from Uzbekistan.",
+        "minWords": 5,
+        "explanation": "Check I’m or I am and from + country. Read once, then speak without looking.",
+        "instructions": "Say your idea aloud. Write it, compare with the model, then speak again without reading."
+      },
+      {
+        "type": "writing",
+        "question": "Write two questions for a new classmate: ask their name and country.",
+        "modelAnswer": "What is your name? Where are you from?",
+        "minWords": 6,
+        "explanation": "Use what and where, the correct form of be, and question marks. Ask both questions aloud.",
+        "instructions": "Say your idea aloud. Write it, compare with the model, then speak again without reading."
+      },
+      {
+        "type": "writing",
+        "question": "Read this note, then write two sentences about the person.",
+        "modelAnswer": "He is Leo. He is from Spain.",
+        "minWords": 6,
+        "explanation": "Use he is or he’s instead of I am, because you are introducing another person. Retell aloud.",
+        "instructions": "Read the profile, say two facts, then write them.",
+        "passage": "Name: Leo\nCountry: Spain\nRole: Student"
+      },
+      {
+        "type": "writing",
+        "question": "Write a short first-meeting dialogue between two people. Include a greeting, a name question and a country question.",
+        "modelAnswer": "A: Hello! What is your name? B: I’m Tom. A: Where are you from? B: I’m from England. A: Nice to meet you!",
+        "minWords": 12,
+        "explanation": "Compare the greetings, questions and replies with the model. Your details may be different. Act out both roles aloud without reading.",
+        "instructions": "Plan your dialogue aloud, write it, compare it with the model, then speak both roles."
+      }
+    ]
+  }
+};
+for(const [id,lesson] of Object.entries(newLessons)){if(Object.hasOwn(window.FluentStepsLessons,id)){console.error("Refusing to overwrite lesson ID:",id);continue;}window.FluentStepsLessons[id]=lesson;}
+})();

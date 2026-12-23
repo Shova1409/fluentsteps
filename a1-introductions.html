@@ -590,7 +590,7 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
     .skill-icon { width: 76px; height: 76px; flex-basis: 76px; }
     .skill-icon img { width: 68px; height: 68px; }
 }
-.hero-image {object-fit:contain;background:#f5f0ff;}
+.hero-image {object-fit:contain;background:#f5f0ff;height:auto;aspect-ratio:16/9;}
 .pilot-note {padding:16px 20px;margin-bottom:24px;border:1px solid #dcd5ff;background:#f8f6ff;color:#37306c;border-radius:16px;line-height:1.55;}
 .pilot-note strong {display:block;margin-bottom:4px;}
 .live-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
@@ -648,7 +648,7 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
         </div>
 
         </div>
-        <img class="hero-image" src="assets/homepage/level-a1.webp" alt="Tom, your FluentSteps A1 learning companion" width="960" height="540">
+        <img class="hero-image" src="assets/homepage/level-a1.webp" alt="FluentSteps A1 beginner illustration" width="960" height="540">
     </div>
 
 </section>
@@ -677,7 +677,7 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
 
     <div id="dashboard" hidden>
 
-        <div class="pilot-note" role="note"><strong>New unit preview</strong>Vocabulary and Speaking are ready to practise. The other eight components are being developed. Your existing Home &amp; Furniture progress stays separate.</div>
+        <div class="pilot-note" role="note"><strong>New unit preview</strong>All six skill modules are ready to practise. The final assessment, Live Challenge and two Live Classrooms will be added next. Your existing Home &amp; Furniture progress stays separate.</div>
         <!-- UNIT PROGRESS -->
 
         <section class="unit-progress">
@@ -710,7 +710,7 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
             <p id="progress-caption"
                class="progress-caption">
 
-                0 of 6 planned skill modules completed · 2 available
+                0 of 6 planned skill modules completed · 6 available
 
             </p>
 
@@ -785,7 +785,7 @@ a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3
             <div class="assessment-content">
                 <h3>07 · Final assessment</h3>
                 <p>Planned unit assessment · knowledge checks and speaking practice</p>
-                <p>The assessment will become available when all six skill modules are ready.</p>
+                <p>The assessment is under development. Complete all six skill modules to prepare.</p>
                 <div id="assessment-details" aria-live="polite"></div>
                 <div id="assessment-action"></div>
             </div>
@@ -849,7 +849,7 @@ const skills = [
         "title": "Grammar",
         "duration": "15 min",
         "description": "Use am, is and are, short forms and basic questions in first-meeting conversations.",
-        "available": false
+        "available": true
     },
     {
         "id": "a1-intro-listening",
@@ -857,7 +857,7 @@ const skills = [
         "title": "Listening",
         "duration": "15 min",
         "description": "Understand simple introductions and answer aloud using key details.",
-        "available": false
+        "available": true
     },
     {
         "id": "a1-intro-reading",
@@ -865,7 +865,7 @@ const skills = [
         "title": "Reading",
         "duration": "15 min",
         "description": "Read short profiles and dialogues, check understanding, then retell and discuss them.",
-        "available": false
+        "available": true
     },
     {
         "id": "a1-intro-speaking",
@@ -881,7 +881,7 @@ const skills = [
         "title": "Writing",
         "duration": "10–15 min",
         "description": "Write a simple introduction, then use it to practise speaking without notes.",
-        "available": false
+        "available": true
     }
 ];
 
