@@ -95,7 +95,7 @@
 <section id="denied" class="status" hidden><article><img src="../assets/logo.svg" alt="FluentSteps"><h2>Teacher access unavailable</h2><p>This workspace requires a verified teacher or administrator account.</p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></article></section>
 <div id="app" hidden>
 <div id="overlay" class="overlay"></div>
-<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.11<br>Small steps. Big progress.</footer></aside>
+<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.12<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><div><button id="menu" class="outline menu" aria-label="Toggle navigation" aria-expanded="false">☰</button> <strong>Teaching Workspace</strong></div><div class="actions"><span id="role" class="role"></span><a id="admin-link" class="outline" href="../admin/dashboard.html" hidden>Admin Portal</a><button id="logout" class="outline">Log out</button></div></header>
 <div class="content"><p id="error" class="error" role="alert" hidden></p>
 <section id="overview"><div class="crumb">TEACHER STUDIO / OVERVIEW</div><div class="hero"><h1>Ready to teach, <span id="name"></span>?</h1><p>Make every lesson an opportunity to speak. Launch your classroom, guide practice and help students build confidence.</p></div>
@@ -233,7 +233,7 @@
   </div>
   <div class="card results-selection">
     <div class="classes-filters results-class-filter"><label class="class-search-label">Class<select id="homework-class"><option value="">Select an active class</option></select></label></div>
-    <p class="muted results-note">Homework uses verified attempts completed after publication. Graded work requires 80%; speaking requires 20 practice tasks. Late work is accepted.</p>
+    <p class="muted results-note">New homework follows the classroom lesson sequence. Graded work requires at least 80% on an attempt completed after publication. Late work is accepted.</p>
     <p class="muted results-note" id="homework-timezone"></p>
   </div>
   <p id="homework-status" class="data-status" role="status"></p>
@@ -403,7 +403,7 @@
     </section>
 </section>
 <section id="module" hidden><div class="crumb" id="module-crumb"></div><div class="card"><div class="icon" id="module-icon"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned">Not yet implemented</span><p>This section will be connected in a future development phase. No live data or management operations are available here yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section>
-<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.11</footer></div></main></div>
+<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.12</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-client.js"></script>
 <script src="../auth.js"></script>
@@ -1245,6 +1245,9 @@ const homeworkCatalogue=[
  ['a1-unit01-speaking','Speaking','practice_lesson'],
  ['a1-unit01-assessment','Unit assessment','assessment']
 ];
+// Keep historical labels separate from the current lesson-based publication catalogue.
+const publishableHomeworkIds=new Set([integratedHomeworkId]);
+const publishableHomeworkCatalogue=homeworkCatalogue.filter(entry=>publishableHomeworkIds.has(entry[0]));
 const homeworkStatuses={not_started:'Not started',needs_practice:'Needs practice',completed:'Completed',completed_late:'Completed late',overdue:'Overdue'};
 let selectedHomeworkClass=null,homeworkData=null,homeworkRequest=0,homeworkLoading=false,homeworkView=0;
 let homeworkReportId=null,homeworkReportData=null,homeworkReportRequest=0,homeworkReportLoading=false;
@@ -1424,7 +1427,7 @@ function openHomeworkForm(){
  $('homework-form-panel').hidden=false;syncHomeworkControls();$('homework-form-title').focus();$('homework-form-panel').scrollIntoView({block:'start',behavior:'smooth'});
 }
 function updateHomeworkActivity(){
- const a=homeworkCatalogue.find(x=>x[0]===$('homework-activity').value);
+ const a=publishableHomeworkCatalogue.find(x=>x[0]===$('homework-activity').value);
  $('homework-requirement').textContent=a?(a[0]===integratedHomeworkId?'Complete 22 activities. Passing score: at least 13/16 (80% minimum). Six speaking/writing tasks are self-checked.':a[2]==='practice_lesson'?'Completion requirement: 20 practice tasks.':'Completion requirement: at least 80%.'):'Select an activity to see its completion requirement.';
  const title=$('homework-title');const suggestion=a?(a[0]===integratedHomeworkId?'Unit 01 — '+a[1]:'Home & Furniture — '+a[1]):'';
  if(!title.value.trim()||title.value===homeworkSuggestedTitle)title.value=suggestion;homeworkSuggestedTitle=suggestion;
@@ -1433,7 +1436,7 @@ async function publishHomework(event){
  event.preventDefault();
  const id=selectedHomeworkClass;
  if(!homeworkFormOpen||!homeworkEligible(id)||!homeworkData||homeworkLoading||classLoading||homeworkBusy()||!(homeworkClass()?.active_enrolments>0))return;
- const activity=homeworkCatalogue.find(a=>a[0]===$('homework-activity').value),title=$('homework-title').value.trim(),instructions=$('homework-instructions').value.trim(),raw=$('homework-due').value,due=new Date(raw);
+ const activity=publishableHomeworkCatalogue.find(a=>a[0]===$('homework-activity').value),title=$('homework-title').value.trim(),instructions=$('homework-instructions').value.trim(),raw=$('homework-due').value,due=new Date(raw);
  if(!activity){homeworkFormStatus('Choose a learning activity.','error-text');return;}
  if(activity[0]===integratedHomeworkId&&homeworkClass()?.level!=='A1'){homeworkFormStatus('Lesson 01 Homework is available for A1 classes only.','error-text');return;}
  if(!title||title.length>120||instructions.length>1000){homeworkFormStatus('Enter a title of 1–120 characters and instructions of at most 1,000 characters.','error-text');return;}
@@ -1504,7 +1507,7 @@ async function loadHomeworkReport(){
   homeworkReportStatus('Unable to load homework results. Refresh the report and try again.','error-text');
  }finally{if(current()){homeworkReportLoading=false;syncHomeworkControls();}}
 }
-for(const a of homeworkCatalogue){const o=textNode('option','',homeworkCatalogueLabel(a));o.value=a[0];$('homework-activity').append(o);}
+for(const a of publishableHomeworkCatalogue){const o=textNode('option','',homeworkCatalogueLabel(a));o.value=a[0];$('homework-activity').append(o);}
 $('homework-timezone').textContent='Dates and deadlines use your local time zone ('+(Intl.DateTimeFormat().resolvedOptions().timeZone||'browser local time')+').';
 $('homework-class').addEventListener('change',chooseHomeworkClass);
 $('homework-refresh').addEventListener('click',()=>{homeworkNotice();loadClassOverview();});
