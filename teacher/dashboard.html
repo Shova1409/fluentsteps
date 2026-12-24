@@ -95,7 +95,7 @@
 <section id="denied" class="status" hidden><article><img src="../assets/logo.svg" alt="FluentSteps"><h2>Teacher access unavailable</h2><p>This workspace requires a verified teacher or administrator account.</p><a class="primary" href="../index.html">Return to homepage</a><p><a href="../login.html">Return to login</a></p></article></section>
 <div id="app" hidden>
 <div id="overlay" class="overlay"></div>
-<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.13<br>Small steps. Big progress.</footer></aside>
+<aside id="sidebar" class="sidebar"><div class="brand"><img src="../assets/logo.svg" alt="FluentSteps"><div><strong>FluentSteps</strong><small>Teacher Studio</small></div></div><nav id="navigation" aria-label="Teacher navigation"></nav><footer>Teacher Studio V1.14<br>Small steps. Big progress.</footer></aside>
 <main class="main"><header class="topbar"><div><button id="menu" class="outline menu" aria-label="Toggle navigation" aria-expanded="false">☰</button> <strong>Teaching Workspace</strong></div><div class="actions"><span id="role" class="role"></span><a id="admin-link" class="outline" href="../admin/dashboard.html" hidden>Admin Portal</a><button id="logout" class="outline">Log out</button></div></header>
 <div class="content"><p id="error" class="error" role="alert" hidden></p>
 <section id="overview"><div class="crumb">TEACHER STUDIO / OVERVIEW</div><div class="hero"><h1>Ready to teach, <span id="name"></span>?</h1><p>Make every lesson an opportunity to speak. Launch your classroom, guide practice and help students build confidence.</p></div>
@@ -403,7 +403,7 @@
     </section>
 </section>
 <section id="module" hidden><div class="crumb" id="module-crumb"></div><div class="card"><div class="icon" id="module-icon"></div><h1 id="module-title"></h1><p id="module-description"></p><span class="planned">Not yet implemented</span><p>This section will be connected in a future development phase. No live data or management operations are available here yet.</p><button class="primary" data-page="overview">Return to overview</button></div></section>
-<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.13</footer></div></main></div>
+<footer class="page-footer">FluentSteps Academy © 2026 · Teacher Studio V1.14</footer></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-client.js"></script>
 <script src="../auth.js"></script>
@@ -452,6 +452,11 @@ function build(){
  for(const target of ['featured','intro-lessons']){
   const card=document.createElement('article');card.className='card lesson';
   card.innerHTML='<img src="../assets/a1-intro-live02-hana-diego-meet.webp" alt="Hana and Diego meeting at their London English class"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · INTRODUCTIONS &amp; GREETINGS</div><h3>Lesson 02 — First day at school</h3><p>90-minute integrated classroom with a Live Challenge</p><a class="primary" href="../a1-intro-live02.html" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';
+  $(target).append(card);
+ }
+ for(const target of ['featured','intro-lessons']){
+  const card=document.createElement('article');card.className='card lesson';
+  card.innerHTML='<img src="../assets/a1-intro-live03-classroom-objects.webp" alt="Classroom supplies at the London English school"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · INTRODUCTIONS &amp; GREETINGS</div><h3>Lesson 03 — In the classroom</h3><p>90-minute integrated classroom with a Live Challenge</p><a class="primary" href="../a1-intro-live03.html" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';
   $(target).append(card);
  }
  for(const target of ['featured','all-lessons'])for(const number of ['01','02']){const card=document.createElement('article');card.className='card lesson';card.innerHTML='<img src="../assets/home-furniture.webp" alt="Illustrated home and furniture"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · HOME &amp; FURNITURE</div><h3></h3><p>Interactive classroom presentation</p><a class="primary" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';card.querySelector('h3').textContent='Lesson '+number;card.querySelector('a').href='../a1-unit01-live'+number+'.html';$(target).append(card);}
@@ -1235,10 +1240,11 @@ $('individual-unit').addEventListener('change',()=>{
 
 // V1.6: verified homework publication and role-scoped reporting.
 const integratedHomeworkId='a1-intro-homework01';
-const integratedHomeworkIds=new Set([integratedHomeworkId,'a1-intro-homework02']);
+const integratedHomeworkIds=new Set([integratedHomeworkId,'a1-intro-homework02','a1-intro-homework03']);
 const homeworkCatalogue=[
  ['a1-intro-homework01','Lesson 01 Homework — Meeting New People','graded_lesson'],
  ['a1-intro-homework02','Lesson 02 Homework — First Day at School','graded_lesson'],
+ ['a1-intro-homework03','Lesson 03 Homework — In the Classroom','graded_lesson'],
  ['a1-unit01-vocabulary','Vocabulary','graded_lesson'],
  ['a1-unit01-grammar','Grammar','graded_lesson'],
  ['a1-unit01-listening','Listening','graded_lesson'],
