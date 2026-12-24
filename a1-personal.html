@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Personal Information &amp; Nationalities | FluentSteps</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+header {
+    background: white;
+    padding: 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nav {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #4f46e5;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.back {
+    color: #4f46e5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logout {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: #e2e8f0;
+}
+
+.logout:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.hero {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 45px 20px;
+}
+
+.hero-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #e0e7ff;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #e0e7ff;
+    line-height: 1.6;
+}
+
+.welcome {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* UNIT PROGRESS */
+
+.unit-progress {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 12px #00000005;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.progress-heading h2 {
+    font-size: 21px;
+}
+
+.progress-percentage {
+    color: #4f46e5;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.progress-track {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #4f46e5, #818cf8);
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-caption {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.statistic {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.statistic-value {
+    color: #4f46e5;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.statistic-label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* LEARNING OBJECTIVES */
+
+.objectives {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.objective {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.objective:last-child {
+    margin-bottom: 0;
+}
+
+.check {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* SKILL CARDS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px #00000005;
+    transition: 0.2s;
+}
+
+.skill-card.available {
+    border: 2px solid #818cf8;
+}
+
+.skill-card.completed {
+    border: 2px solid #22c55e;
+}
+
+.skill-card.available:hover {
+    transform: translateY(-4px);
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.skill-icon {
+    font-size: 38px;
+}
+
+.duration {
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 8px;
+}
+
+.skill-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.skill-description {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.skill-status {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-not-started {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.status-locked {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.skill-progress {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 18px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.score-row:last-child {
+    margin-bottom: 0;
+}
+
+.score-row strong {
+    color: #1e293b;
+}
+
+.score-row .best-score {
+    color: #15803d;
+}
+
+.mini-progress-track {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.mini-progress-bar {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 10px;
+}
+
+.button {
+    display: block;
+    text-align: center;
+    background: #4f46e5;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.button:hover {
+    background: #4338ca;
+}
+
+.coming-soon {
+    display: block;
+    text-align: center;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* FINAL ASSESSMENT */
+
+.assessment {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.trophy {
+    font-size: 45px;
+}
+
+.assessment-content {
+    flex: 1;
+}
+
+.assessment h3 {
+    margin-bottom: 10px;
+}
+
+.assessment p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.status-box {
+    margin-top: 25px;
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.loading-box {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+.loading-box h2 {
+    color: #4f46e5;
+    margin-bottom: 15px;
+}
+
+.error-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    padding: 30px 20px;
+}
+
+@media (max-width: 800px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .statistics {
+        gap: 8px;
+    }
+
+    .statistic {
+        padding: 15px 5px;
+    }
+
+    .statistic-value {
+        font-size: 23px;
+    }
+
+    .statistic-label {
+        font-size: 11px;
+    }
+
+    .assessment {
+        flex-wrap: wrap;
+    }
+
+    .assessment .coming-soon {
+        width: 100%;
+    }
+
+}
+
+
+:root { --purple:#4f46e5; --ink:#172033; --muted:#64748b; }
+body {font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f3fc;color:var(--ink);}
+header {padding:16px 24px;}
+.nav,.hero-content,.container {max-width:1180px;}
+.logo {display:inline-flex;align-items:center;gap:10px;font-weight:850;font-size:24px;}
+.logo img {width:40px;height:40px;}
+.back {font-size:14px;color:#475569;}
+.logout {border:0;background:#eef0fc;color:#4338ca;}
+.hero {background:linear-gradient(120deg,#3934b9,#6949ed);padding:48px 24px;}
+.hero-content {display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;}
+.hero h1 {font-size:clamp(32px,4vw,52px);letter-spacing:-1.5px;line-height:1.12;}
+.eyebrow {display:inline-block;background:#ffffff20;border:1px solid #ffffff30;border-radius:30px;padding:8px 14px;letter-spacing:1px;font-weight:750;}
+.hero-image {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:1px solid #ffffff55;box-shadow:0 12px 30px #20156b40;}
+.welcome {padding:0;background:none;border:0;font-weight:650;}
+.container {padding:32px 24px 48px;}
+.unit-progress,.objectives,.skill-card,.assessment {border-radius:20px;box-shadow:0 5px 20px #28204d08;}
+.unit-progress {padding:28px;}
+.statistic {background:#f5f4ff;border:0;}
+.progress-bar,.button {background:linear-gradient(110deg,#4f46e5,#7938e9);}
+.button:hover {background:#4338ca;}
+.section-title {font-weight:850;letter-spacing:-.5px;}
+.objectives {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;}
+.objective {margin:0;}
+.check {background:#dcfce7;border-radius:50%;width:26px;height:26px;flex:0 0 26px;text-align:center;}
+.skill-card {padding:24px;border:1px solid #e1e4ee;}
+.skill-card.available {border:1px solid #a5a1f2;}
+.skill-card.completed {border:1px solid #58bd83;}
+.skill-icon {display:grid;place-items:center;width:58px;height:58px;border-radius:16px;font-size:30px;background:var(--skill-tint,#eef2ff);}
+.skill-card:nth-child(1){--skill-tint:#e7e5ff;}
+.skill-card:nth-child(2){--skill-tint:#fff0d6;}
+.skill-card:nth-child(3){--skill-tint:#dcecff;}
+.skill-card:nth-child(4){--skill-tint:#dcfce7;}
+.skill-card:nth-child(5){--skill-tint:#fce7f3;}
+.skill-card:nth-child(6){--skill-tint:#e0f2fe;}
+.skill-card h3 {font-weight:800;}
+.skill-progress {background:#f6f7fb;}
+.skill-card .button,.skill-card .coming-soon {margin-top:auto;}
+.assessment {background:linear-gradient(110deg,#fff,#f1edff);}
+.status-box {background:#eeedf9;color:#514b75;}
+a:focus-visible,button:focus-visible {outline:3px solid #a78bfa;outline-offset:3px;}
+@media(max-width:800px){.hero-content{grid-template-columns:1fr;gap:24px;}.hero-image{max-height:300px;}.objectives{grid-template-columns:1fr;}}
+@media(max-width:520px){header{padding:12px 16px;}.logo{font-size:20px;}.logo img{width:32px;height:32px;}.hero{padding:30px 18px;}.container{padding:24px 16px;}.unit-progress{padding:18px;}.statistic-label{overflow-wrap:anywhere;}.nav-actions{gap:10px;}.hero h1{font-size:34px;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+
+.assessment {align-items:flex-start;}
+.assessment-content {min-width:0;}
+.assessment.passed {border-color:#58bd83;}
+.assessment-details {margin-top:16px;}
+.assessment .statistics {margin:14px 0;}
+.assessment .button,.assessment .coming-soon {margin-top:16px;}
+.assessment .skill-status {margin:14px 0 0;}
+.assessment .positive {color:#15803d;}
+.assessment .negative {color:#b91c1c;}
+@media(max-width:520px){.assessment{padding:18px;gap:12px;}.assessment-content{flex:1 1 100%;}}
+
+/* Modern 3D skill icons */
+.skill-icon {
+    width: 88px;
+    height: 88px;
+    flex: 0 0 88px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.skill-icon img {
+    display: block;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+.skill-top { gap: 12px; }
+@media (max-width: 520px) {
+    .skill-icon { width: 76px; height: 76px; flex-basis: 76px; }
+    .skill-icon img { width: 68px; height: 68px; }
+}
+.hero-image {object-fit:contain;background:#f5f0ff;height:auto;aspect-ratio:16/9;}
+.pilot-note {padding:16px 20px;margin-bottom:24px;border:1px solid #dcd5ff;background:#f8f6ff;color:#37306c;border-radius:16px;line-height:1.55;}
+.pilot-note strong {display:block;margin-bottom:4px;}
+.live-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+@media(max-width:800px){.live-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="nav">
+
+        <a class="logo" href="index.html">
+            <img src="assets/logo.svg" alt="" width="40" height="40"> FluentSteps
+        </a>
+
+        <div class="nav-actions">
+
+            <a class="back" href="a1.html">
+                ← A1 Units
+            </a>
+
+            <button id="logout-button"
+                    class="logout"
+                    type="button"
+                    hidden>
+                Log out
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <div class="hero-copy">
+
+        <div class="eyebrow">
+            A1 BEGINNER · UNIT 02
+        </div>
+
+        <h1>Personal Information &amp; Nationalities</h1>
+
+        <p>
+            Join Tom, Nasiba, Hana and Diego at their London language school. Exchange fictional personal information, practise numbers and ask clear questions about people.
+        </p>
+
+        <div id="welcome-message"
+             class="welcome"
+             hidden>
+        </div>
+
+        </div>
+        <img class="hero-image" src="assets/a1-intro-live02-hana-reception.webp" alt="Hana registering at a London language school" width="960" height="540">
+    </div>
+
+</section>
+
+<main class="container">
+
+    <!-- LOADING -->
+
+    <div id="loading" class="loading-box">
+
+        <h2>Loading your progress...</h2>
+
+        <p>Connecting to your FluentSteps account.</p>
+
+    </div>
+
+    <!-- ERROR MESSAGE -->
+
+    <div id="error-message"
+         class="error-box"
+         role="alert"
+         hidden>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+
+    <div id="dashboard" hidden>
+
+        <div class="pilot-note" role="note"><strong>Unit 02 preview</strong>Vocabulary and Speaking are available now. Other components will unlock as they are developed. Your Unit 01 and Home &amp; Furniture progress remain separate. Use fictional contact information in every practice activity.</div>
+        <!-- UNIT PROGRESS -->
+
+        <section class="unit-progress">
+
+            <div class="progress-heading">
+
+                <h2>Your unit progress</h2>
+
+                <span id="unit-percentage"
+                      class="progress-percentage">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="progress-track"
+                 id="unit-progress-track"
+                 role="progressbar"
+                 aria-label="Unit completion"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div id="unit-progress-bar"
+                     class="progress-bar">
+                </div>
+
+            </div>
+
+            <p id="progress-caption"
+               class="progress-caption">
+
+                0 of 6 planned skill modules completed · 2 available
+
+            </p>
+
+            <div class="statistics">
+
+                <div class="statistic">
+
+                    <div id="completed-count"
+                         class="statistic-value">
+                        0/6
+                    </div>
+
+                    <div class="statistic-label">
+                        Completed
+                    </div>
+
+                </div>
+
+                <div class="statistic">
+
+                    <div id="average-score"
+                         class="statistic-value">
+                        —
+                    </div>
+
+                    <div class="statistic-label">
+                        Average best score
+                    </div>
+
+                </div>
+
+                <div class="statistic">
+
+                    <div id="total-attempts"
+                         class="statistic-value">
+                        0
+                    </div>
+
+                    <div class="statistic-label">
+                        Total attempts
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING OBJECTIVES -->
+<h2 class="section-title">By the end of this unit</h2>
+<div class="objectives">
+<div class="objective"><span class="check" aria-hidden="true">✓</span><span>Say common countries and nationalities in short sentences.</span></div>
+<div class="objective"><span class="check" aria-hidden="true">✓</span><span>Say and understand numbers from 11 to 100.</span></div>
+<div class="objective"><span class="check" aria-hidden="true">✓</span><span>Ask for a fictional name, age, nationality and contact details.</span></div>
+<div class="objective"><span class="check" aria-hidden="true">✓</span><span>Use we and they with are in simple questions and statements.</span></div>
+<div class="objective"><span class="check" aria-hidden="true">✓</span><span>Read a short fictional profile and exchange information aloud.</span></div>
+<div class="objective"><span class="check" aria-hidden="true">✓</span><span>Take part in a simple welcome-desk conversation.</span></div>
+</div>
+<!-- SKILL MODULES -->
+
+        <h2 class="section-title">
+            Practise your skills
+        </h2>
+
+        <div class="skills-grid" id="skills"></div>
+
+        <!-- FINAL ASSESSMENT -->
+
+        <section class="assessment" id="assessment-card" aria-label="Final assessment">
+            <div class="trophy" aria-hidden="true">🏆</div>
+            <div class="assessment-content">
+                <h3>07 · Final assessment</h3>
+                <p>Planned unit assessment · knowledge checks and speaking practice</p>
+                <p>The assessment will be released after all six skill modules are ready.</p>
+                <div id="assessment-details" aria-live="polite"></div>
+                <div id="assessment-action"></div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Live practice</h2>
+        <div class="live-grid">
+<article class="skill-card"><h3>08 · Live Challenge</h3><p class="skill-description">Practise nationalities, numbers and personal information with your class.</p><span class="coming-soon">🔒 Coming soon</span></article>
+<article class="skill-card"><h3>09 · Live Classroom 01</h3><p class="skill-description">80-minute speaking-first lesson: countries, nationalities and plural be.</p><span class="coming-soon">🔒 Coming soon</span></article>
+<article class="skill-card"><h3>10 · Live Classroom 02</h3><p class="skill-description">80-minute lesson: exchange information at a London welcome desk.</p><span class="coming-soon">🔒 Coming soon</span></article>
+</div>
+<p><a class="button" href="a1-introductions.html">← Return to Unit 01</a></p>
+</div>
+</main>
+
+<footer>
+    © 2026 FluentSteps | Small steps. Big progress.
+</footer>
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-client.js"></script>
+
+<script>
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+/* =====================================
+   SKILL DEFINITIONS
+   ===================================== */
+
+const skills = [
+    {
+        "id": "a1-personal-vocabulary",
+        "icon": "assets/vocabulary.webp",
+        "title": "Vocabulary",
+        "duration": "20–25 min",
+        "description": "Countries, nationalities, numbers 11–100 and useful personal-information phrases.",
+        "available": true
+    },
+    {
+        "id": "a1-personal-grammar",
+        "icon": "assets/grammar.webp",
+        "title": "Grammar",
+        "duration": "15–20 min",
+        "description": "Use we, you and they with are; ask simple Wh- and How questions.",
+        "available": false
+    },
+    {
+        "id": "a1-personal-listening",
+        "icon": "assets/listening.webp",
+        "title": "Listening",
+        "duration": "15–20 min",
+        "description": "Understand numbers and personal information in short London conversations.",
+        "available": false
+    },
+    {
+        "id": "a1-personal-reading",
+        "icon": "assets/reading.webp",
+        "title": "Reading",
+        "duration": "15–20 min",
+        "description": "Read a simple contact card or profile and retell key details.",
+        "available": false
+    },
+    {
+        "id": "a1-personal-speaking",
+        "icon": "assets/speaking.webp",
+        "title": "Speaking",
+        "duration": "25–30 min",
+        "description": "Complete 20 oral tasks using invented details, real questions and role-play.",
+        "available": true
+    },
+    {
+        "id": "a1-personal-writing",
+        "icon": "assets/writing.webp",
+        "title": "Writing",
+        "duration": "10–15 min",
+        "description": "Fill in a fictional contact card and write a short profile, then retell it.",
+        "available": false
+    }
+];
+
+let progressByLesson = new Map();
+
+
+/* =====================================
+   UTILITIES
+   ===================================== */
+
+function formatPercentage(value) {
+
+    if (value === null || value === undefined) {
+        return "—";
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return "—";
+    }
+
+    return `${Math.round(number)}%`;
+
+}
+
+function showError(message) {
+
+    $("loading").hidden = true;
+
+    $("error-message").textContent = message;
+
+    $("error-message").hidden = false;
+
+}
+
+function safePercentage(value) {
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) return 0;
+
+    return Math.max(0, Math.min(100, number));
+
+}
+
+/* =====================================
+   LOAD STUDENT DASHBOARD
+   ===================================== */
+
+async function loadDashboard() {
+
+    $("dashboard").hidden = true;
+    $("welcome-message").hidden = true;
+    $("loading").hidden = false;
+    $("error-message").hidden = true;
+
+    progressByLesson = new Map();
+
+    try {
+
+        if (!window.supabaseClient) {
+
+            throw new Error(
+                "Supabase connection is unavailable."
+            );
+
+        }
+
+        const client = window.supabaseClient;
+
+        // Verify the authenticated student.
+
+        const { data: userData, error: userError } =
+            await client.auth.getUser();
+
+        if (userError || !userData?.user) {
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        const user = userData.user;
+
+        $("logout-button").hidden = false;
+
+        // Retrieve the student's profile.
+
+        const { data: profile, error: profileError } =
+            await client
+                .from("profiles")
+                .select("id, username, current_level")
+                .eq("id", user.id)
+                .single();
+
+        if (profileError) throw profileError;
+
+        if (!profile) {
+
+            throw new Error(
+                "Student profile was not found."
+            );
+
+        }
+
+        $("welcome-message").textContent =
+            `👋 Welcome, ${profile.username}!`;
+
+        $("welcome-message").hidden = false;
+
+        // Retrieve only Unit 02 skill records.
+
+        const lessonIds = skills.map(skill => skill.id);
+
+        const { data: progress, error: progressError } =
+            await client
+                .from("lesson_progress")
+                .select(`
+                    lesson_id,
+                    completed,
+                    score,
+                    total_questions,
+                    percentage,
+                    best_percentage,
+                    attempts,
+                    last_completed,
+                    is_graded,
+                    practice_tasks
+                `)
+                .eq("user_id", user.id)
+                .in("lesson_id", lessonIds);
+
+        if (progressError) throw progressError;
+
+
+        // Verify the account has not changed during loading.
+
+        const { data: sessionData, error: sessionError } =
+            await client.auth.getSession();
+
+        if (
+            sessionError ||
+            sessionData?.session?.user?.id !== user.id
+        ) {
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        (progress || []).forEach(record => {
+
+            progressByLesson.set(
+                record.lesson_id,
+                record
+            );
+
+        });
+
+        renderUnitProgress();
+
+        renderSkills();
+        renderAssessment();
+
+        $("loading").hidden = true;
+
+        $("dashboard").hidden = false;
+
+    } catch (error) {
+
+        console.error(
+            "Dashboard could not be loaded.",
+            error
+        );
+
+        showError(
+            "Your progress could not be loaded. Please refresh the page and try again."
+        );
+
+    }
+
+}
+
+/* =====================================
+   UNIT STATISTICS
+   ===================================== */
+
+function renderUnitProgress() {
+
+    const records = skills
+        .map(skill => progressByLesson.get(skill.id))
+        .filter(Boolean);
+
+    const completedRecords = records.filter(
+        record => record.completed === true
+    );
+
+    const completedCount = completedRecords.length;
+
+    const totalSkills = skills.length;
+
+    const completionPercentage = Math.round(
+        completedCount / totalSkills * 100
+    );
+
+    const totalAttempts = records.reduce(
+        (sum, record) =>
+            sum + (Number(record.attempts) || 0),
+        0
+    );
+
+    const scoredRecords = completedRecords.filter(
+        record =>
+            record.is_graded !== false &&
+            Number(record.total_questions) > 0 &&
+            record.best_percentage !== null &&
+            record.best_percentage !== undefined
+    );
+
+    const averageBestScore = scoredRecords.length > 0
+        ? Math.round(
+            scoredRecords.reduce(
+                (sum, record) =>
+                    sum + safePercentage(record.best_percentage),
+                0
+            ) / scoredRecords.length
+        )
+        : null;
+
+    $("unit-percentage").textContent =
+        `${completionPercentage}%`;
+
+    $("unit-progress-bar").style.width =
+        `${completionPercentage}%`;
+
+    $("unit-progress-track").setAttribute(
+        "aria-valuenow",
+        String(completionPercentage)
+    );
+
+    $("progress-caption").textContent =
+        `${completedCount} of ${totalSkills} planned skill modules completed · ${skills.filter(skill => skill.available).length} available`;
+
+    $("completed-count").textContent =
+        `${completedCount}/${totalSkills}`;
+
+    $("average-score").textContent =
+        averageBestScore === null
+            ? "—"
+            : `${averageBestScore}%`;
+
+    $("total-attempts").textContent =
+        String(totalAttempts);
+
+}
+
+/* =====================================
+   RENDER SKILL CARDS
+   ===================================== */
+
+function renderSkills() {
+
+    const container = $("skills");
+
+    container.replaceChildren();
+
+    skills.forEach((skill, index) => {
+
+        const number = String(index + 1)
+            .padStart(2, "0");
+
+        const progress =
+            progressByLesson.get(skill.id);
+
+        const completed =
+            progress?.completed === true;
+
+        const card =
+            document.createElement("article");
+
+        card.className = "skill-card";
+
+        if (skill.available) {
+
+            card.classList.add("available");
+
+        }
+
+        if (completed) {
+
+            card.classList.add("completed");
+
+        }
+
+        let statusClass;
+        let statusText;
+
+        if (completed) {
+
+            statusClass = "status-completed";
+            statusText = "✓ Completed";
+
+        } else if (skill.available) {
+
+            statusClass = "status-not-started";
+            statusText = "Not started";
+
+        } else {
+
+            statusClass = "status-locked";
+            statusText = "Not available yet";
+
+        }
+
+        let progressHTML = "";
+
+        if (progress) {
+
+            const bestScore = safePercentage(
+                progress.best_percentage
+            );
+
+            const attempts = Math.max(
+                0,
+                Number(progress.attempts) || 0
+            );
+
+            const hasScoredQuestions =
+                progress.is_graded !== false && Number(progress.total_questions) > 0;
+
+            progressHTML = `
+
+                <div class="skill-progress">
+
+                    <div class="score-row">
+
+                        <span>Best score</span>
+
+                        <strong class="best-score">
+                            ${hasScoredQuestions
+                                ? formatPercentage(progress.best_percentage)
+                                : "—"}
+                        </strong>
+
+                    </div>
+
+                    ${hasScoredQuestions ? `
+
+                        <div class="mini-progress-track">
+
+                            <div class="mini-progress-bar"
+                                 style="width: ${bestScore}%">
+                            </div>
+
+                        </div>
+
+                    ` : ""}
+
+                    <div class="score-row">
+
+                        <span>Latest score</span>
+
+                        <strong>
+                            ${hasScoredQuestions
+                                ? formatPercentage(progress.percentage)
+                                : "—"}
+                        </strong>
+
+                    </div>
+
+                    <div class="score-row">
+
+                        <span>Attempts</span>
+
+                        <strong>
+                            ${attempts}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+        if (progress?.is_graded === false) {
+            progressHTML = `<div class="skill-progress">
+                <div class="score-row"><span>Assessment</span><strong>Self-assessed</strong></div>
+                <div class="score-row"><span>Practice tasks</span><strong>${Math.max(0, Number(progress.practice_tasks) || 0)}</strong></div>
+                <div class="score-row"><span>Attempts</span><strong>${Math.max(0, Number(progress.attempts) || 0)}</strong></div>
+            </div>`;
+        }
+
+        const lessonLink =
+            `lesson.html?id=${encodeURIComponent(skill.id)}`;
+
+        card.innerHTML = `
+
+            <div class="skill-top">
+
+                <span class="skill-icon">
+                    <img src="${skill.icon}" alt="" width="80" height="80" decoding="async">
+                </span>
+
+                <span class="duration">
+                    ${skill.duration}
+                </span>
+
+            </div>
+
+            <h3>
+                ${number} · ${skill.title}
+            </h3>
+
+            <p class="skill-description">
+                ${skill.description}
+            </p>
+
+            <span class="skill-status ${statusClass}">
+                ${statusText}
+            </span>
+
+            ${progressHTML}
+
+            ${skill.available
+
+                ? `<a class="button" href="${lessonLink}">
+                       ${completed
+                           ? "Practise again →"
+                           : "Start practice →"}
+                   </a>`
+
+                : `<span class="coming-soon">
+                       🔒 Coming soon
+                   </span>`
+
+            }
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+function renderAssessment() {
+    $("assessment-details").textContent = "";
+    const locked = document.createElement("span");
+    locked.className = "coming-soon";
+    locked.textContent = "🔒 Coming soon";
+    $("assessment-action").replaceChildren(locked);
+}
+
+/* =====================================
+   LOGOUT
+   ===================================== */
+
+$("logout-button").addEventListener(
+    "click",
+    async () => {
+
+        const button = $("logout-button");
+
+        button.disabled = true;
+
+        button.textContent = "Logging out...";
+
+        try {
+
+            const { error } =
+                await window.supabaseClient.auth.signOut({
+                    scope: "local"
+                });
+
+            if (error) throw error;
+
+            progressByLesson.clear();
+
+            $("dashboard").hidden = true;
+
+            $("welcome-message").hidden = true;
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+
+            console.error(
+                "Logout failed.",
+                error
+            );
+
+            showError(
+                "Unable to log out. Please try again."
+            );
+
+            button.disabled = false;
+
+            button.textContent = "Log out";
+
+        }
+
+    }
+);
+
+/* =====================================
+   REFRESH WHEN RETURNING TO PAGE
+   ===================================== */
+
+window.addEventListener("pageshow", event => {
+
+    if (event.persisted) {
+
+        loadDashboard();
+
+    }
+
+});
+
+window.addEventListener("pagehide", () => {
+
+    $("dashboard").hidden = true;
+
+    $("welcome-message").hidden = true;
+
+    progressByLesson.clear();
+
+});
+
+/* =====================================
+   INITIALISE
+   ===================================== */
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
