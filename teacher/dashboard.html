@@ -446,12 +446,12 @@ function build(){
  }
  for(const target of ['featured','intro-lessons']){
   const card=document.createElement('article');card.className='card lesson';
-  card.innerHTML='<img src="../assets/a1-intro-listening-meeting.webp" alt="Two learners meeting at a London English school"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · INTRODUCTIONS &amp; GREETINGS</div><h3>Lesson 01 — Meet someone new</h3><p>60-minute speaking-first classroom presentation</p><a class="primary" href="../a1-intro-live01.html" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';
+  card.innerHTML='<img src="../assets/a1-intro-listening-meeting.webp" alt="Two learners meeting at a London English school"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · INTRODUCTIONS &amp; GREETINGS</div><h3>Lesson 01 — Meet someone new</h3><p>80-minute speaking-first classroom presentation</p><a class="primary" href="../a1-intro-live01.html" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';
   $(target).append(card);
  }
  for(const target of ['featured','intro-lessons']){
   const card=document.createElement('article');card.className='card lesson';
-  card.innerHTML='<img src="../assets/a1-intro-live02-hana-diego-meet.webp" alt="Hana and Diego meeting at their London English class"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · INTRODUCTIONS &amp; GREETINGS</div><h3>Lesson 02 — First day at school</h3><p>60-minute illustrated reading, listening and speaking classroom</p><a class="primary" href="../a1-intro-live02.html" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';
+  card.innerHTML='<img src="../assets/a1-intro-live02-hana-diego-meet.webp" alt="Hana and Diego meeting at their London English class"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · INTRODUCTIONS &amp; GREETINGS</div><h3>Lesson 02 — First day at school</h3><p>80-minute illustrated reading, listening and speaking classroom</p><a class="primary" href="../a1-intro-live02.html" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';
   $(target).append(card);
  }
  for(const target of ['featured','all-lessons'])for(const number of ['01','02']){const card=document.createElement('article');card.className='card lesson';card.innerHTML='<img src="../assets/home-furniture.webp" alt="Illustrated home and furniture"><div class="lesson-body"><div class="tag">A1 · UNIT 01 · HOME &amp; FURNITURE</div><h3></h3><p>Interactive classroom presentation</p><a class="primary" target="_blank" rel="noopener noreferrer">▶ Launch lesson</a></div>';card.querySelector('h3').textContent='Lesson '+number;card.querySelector('a').href='../a1-unit01-live'+number+'.html';$(target).append(card);}
