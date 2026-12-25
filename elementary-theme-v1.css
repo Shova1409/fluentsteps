@@ -1,0 +1,245 @@
+/* FluentSteps Elementary: an independent theme for each lesson.
+   Brand navigation remains violet; teaching surfaces use lesson and skill colors.
+   Readable status text accompanies all colors. */
+body[data-elementary-page] {
+  --lesson-accent:#0f766e;
+  --lesson-strong:#115e59;
+  --lesson-tint:#e5f5f1;
+  --lesson-border:#b4dcd4;
+  --lesson-bg:#f0f7f5;
+  --ink:#172b35;
+}
+body[data-lesson-theme="b"], .lesson-card-theme-b {
+  --lesson-accent:#1d4ed8;
+  --lesson-strong:#1e40af;
+  --lesson-tint:#eaf1ff;
+  --lesson-border:#c3d6fd;
+  --lesson-bg:#f1f5fc;
+}
+body[data-lesson-theme="c"], .lesson-card-theme-c {
+  --lesson-accent:#9a3412;
+  --lesson-strong:#7c2d12;
+  --lesson-tint:#fff0e5;
+  --lesson-border:#edceb8;
+  --lesson-bg:#faf4ef;
+}
+body[data-lesson-theme="practical"], .lesson-card-theme-practical {
+  --lesson-accent:#166534;
+  --lesson-strong:#14532d;
+  --lesson-tint:#e9f5e9;
+  --lesson-border:#c6dec3;
+  --lesson-bg:#f1f7f0;
+}
+.lesson-card-theme-a {
+  --lesson-accent:#0f766e;
+  --lesson-strong:#115e59;
+  --lesson-tint:#e5f5f1;
+  --lesson-border:#b4dcd4;
+  --lesson-bg:#f0f7f5;
+}
+
+/* Classroom: the persistent lesson colour frames a predictable skill palette. */
+body[data-elementary-page="classroom"] {
+  background:var(--lesson-bg);
+  color:var(--ink);
+}
+body[data-elementary-page="classroom"] header {
+  border-bottom:3px solid var(--lesson-accent);
+}
+body[data-elementary-page="classroom"] header small {
+  color:var(--lesson-strong);
+}
+body[data-elementary-page="classroom"] header #full,
+body[data-elementary-page="classroom"] footer button {
+  background:var(--lesson-accent);
+  color:white;
+}
+body[data-elementary-page="classroom"] footer #timerControls {
+  background:var(--lesson-tint);
+}
+body[data-elementary-page="classroom"] footer select {
+  color:var(--lesson-strong);
+  border-color:var(--lesson-border);
+}
+body[data-elementary-page="classroom"] #timer {
+  color:var(--lesson-strong);
+}
+body[data-elementary-page="classroom"] #timer.warning {color:#92400e}
+body[data-elementary-page="classroom"] #timer.finished {color:#b91c1c}
+body[data-elementary-page="classroom"] main {
+  --accent:var(--lesson-accent);
+  --tint:var(--lesson-tint);
+  --accent-border:var(--lesson-border);
+  background:#fff;
+  border-color:var(--lesson-border);
+  box-shadow:0 12px 36px #172b3511;
+}
+/* Skill switches also retain printed section names, not color alone. */
+body[data-elementary-page="classroom"] main[data-kind*="Listening"],
+body[data-elementary-page="classroom"] main[data-kind*="listening"] {
+  --accent:#075985;--tint:#e7f3fa;--accent-border:#bed9ef;
+}
+body[data-elementary-page="classroom"] main[data-kind*="Vocabulary"],
+body[data-elementary-page="classroom"] main[data-kind*="Useful language"],
+body[data-elementary-page="classroom"] main[data-kind*="Practical classroom"] {
+  --accent:#854d0e;--tint:#fff4d6;--accent-border:#e9d39f;
+}
+body[data-elementary-page="classroom"] main[data-kind*="Grammar"] {
+  --accent:#1e40af;--tint:#eaf1ff;--accent-border:#c3d6fd;
+}
+body[data-elementary-page="classroom"] main[data-kind^="Pronunciation"] {
+  --accent:#9a3412;--tint:#fff0e5;--accent-border:#edceb8;
+}
+body[data-elementary-page="classroom"] main[data-kind^="Before reading"],
+body[data-elementary-page="classroom"] main[data-kind^="Reading"] {
+  --accent:#0f766e;--tint:#e5f5f1;--accent-border:#b4dcd4;
+}
+body[data-elementary-page="classroom"] main[data-kind*="Communicate"],
+body[data-elementary-page="classroom"] main[data-kind*="Role-play"],
+body[data-elementary-page="classroom"] main[data-kind="Reading to speaking"],
+body[data-elementary-page="classroom"] main[data-kind*="Guided speaking"],
+body[data-elementary-page="classroom"] main[data-kind*="Guided dialogue"],
+body[data-elementary-page="classroom"] main[data-kind*="Social English"] {
+  --accent:#166534;--tint:#e9f5e9;--accent-border:#c6dec3;
+}
+body[data-elementary-page="classroom"] main[data-kind="Live Challenge"] {
+  --accent:#92400e;--tint:#fff3d4;--accent-border:#ead19a;
+}
+body[data-elementary-page="classroom"] main #section {
+  color:var(--accent);background:var(--tint);
+}
+body[data-elementary-page="classroom"] main #progress,
+body[data-elementary-page="classroom"] main progress {
+  accent-color:var(--accent);
+}
+body[data-elementary-page="classroom"] main #stage h1,
+body[data-elementary-page="classroom"] main #stage .talk strong,
+body[data-elementary-page="classroom"] main #stage .reading-article p strong {
+  color:var(--accent);
+}
+body[data-elementary-page="classroom"] main #stage .talk,
+body[data-elementary-page="classroom"] main #stage .examples,
+body[data-elementary-page="classroom"] main #stage .vocab-cue {
+  background:var(--tint);border-color:var(--accent);
+}
+body[data-elementary-page="classroom"] main #stage .panel,
+body[data-elementary-page="classroom"] main #stage .id-card {
+  background:var(--tint);border-color:var(--accent-border);
+}
+body[data-elementary-page="classroom"] main #stage .panel h2,
+body[data-elementary-page="classroom"] main #stage .id-card h2 {
+  color:var(--accent);
+}
+body[data-elementary-page="classroom"] main #stage .reading-article {
+  background:#fffdf7;
+  border-color:#e3ddca;
+}
+body[data-elementary-page="classroom"] main #stage .reading-gist {
+  background:var(--tint);color:var(--ink);
+}
+body[data-elementary-page="classroom"] main #stage .reading-reveal {
+  background:#fffdf7;border-color:#e3ddca;
+}
+body[data-elementary-page="classroom"] main #stage button,
+body[data-elementary-page="classroom"] main #stage .challenge-launch {
+  background:var(--accent);color:white;
+}
+body[data-elementary-page="classroom"] main #stage button.secondary,
+body[data-elementary-page="classroom"] main #stage button.vocab-secondary,
+body[data-elementary-page="classroom"] main #stage button.word {
+  background:var(--tint);color:var(--accent);border:1px solid var(--accent-border);
+}
+body[data-elementary-page="classroom"] main #stage .vocab-deck .vocab-instruction,
+body[data-elementary-page="classroom"] main #stage .vocab-deck .vocab-meta {
+  color:var(--accent);
+}
+body[data-elementary-page="classroom"] main #stage .answer:not(.reading-reveal),
+body[data-elementary-page="classroom"] main #stage .vocab-model,
+body[data-elementary-page="classroom"] main #stage .vocab-deck .is-correct {
+  background:#e9f5e9;color:#14532d;border-color:#166534;
+}
+body[data-elementary-page="classroom"] main #stage .vocab-deck .is-wrong {
+  background:#fff1f2;color:#991b1b;border-color:#dc2626;
+}
+body[data-elementary-page] button:focus-visible,
+body[data-elementary-page] a:focus-visible,
+body[data-elementary-page] select:focus-visible,
+body[data-elementary-page] input:focus-visible,
+body[data-elementary-page] textarea:focus-visible {
+  outline:3px solid #d97706;outline-offset:3px;
+}
+
+/* Student Unit 01 overview: editorial hero and color-coded lesson actions. */
+body[data-elementary-page="unit"] {background:#f5f7f8}
+body[data-elementary-page="unit"] .hero-copy {
+  background:linear-gradient(125deg,#183c56,#115e59);
+}
+body[data-elementary-page="unit"] .hero p {color:#e6f4f4}
+body[data-elementary-page="unit"] .hero {border-color:#cddde0}
+body[data-elementary-page="unit"] .card {
+  border-color:var(--lesson-border);
+  border-top:4px solid var(--lesson-accent);
+}
+body[data-elementary-page="unit"] .card .eyebrow {
+  color:var(--lesson-strong);
+}
+body[data-elementary-page="unit"] .card .button {
+  background:var(--lesson-accent);color:white;
+}
+body[data-elementary-page="unit"] .card .button:hover {background:var(--lesson-strong)}
+body[data-elementary-page="unit"] .card .status:not(.passed) {
+  background:var(--lesson-tint);color:var(--lesson-strong);
+}
+body[data-elementary-page="unit"] .card .status.passed {
+  background:#dcfce7;color:#166534;
+}
+
+/* Homework: same lesson identity, accessible feedback, and warm paper for reading. */
+body[data-elementary-page="homework"] {
+  background:var(--lesson-bg);color:var(--ink);
+}
+body[data-elementary-page="homework"] .lesson-header {
+  background:linear-gradient(125deg,var(--lesson-strong),var(--lesson-accent));
+  box-shadow:0 12px 30px #172b3512;
+}
+body[data-elementary-page="homework"] .lesson-header p {color:#f2f7f7}
+body[data-elementary-page="homework"] .lesson-card {border-color:var(--lesson-border)}
+body[data-elementary-page="homework"] .quiz-information,
+body[data-elementary-page="homework"] #final-score,
+body[data-elementary-page="homework"] #result-percentage {
+  color:var(--lesson-strong);
+}
+body[data-elementary-page="homework"] #score,
+body[data-elementary-page="homework"] .secondary-button {
+  background:var(--lesson-tint);color:var(--lesson-strong);border-color:var(--lesson-border);
+}
+body[data-elementary-page="homework"] .progress-track {background:var(--lesson-tint)}
+body[data-elementary-page="homework"] .progress-bar,
+body[data-elementary-page="homework"] .primary-button {
+  background:var(--lesson-accent);color:white;
+}
+body[data-elementary-page="homework"] .primary-button:disabled {
+  background:#e5e7eb;color:#64748b;
+}
+body[data-elementary-page="homework"] .answer-option:not(.correct):not(.incorrect),
+body[data-elementary-page="homework"] .matching-row {
+  border-color:var(--lesson-border);background:var(--lesson-bg);color:var(--ink);
+}
+body[data-elementary-page="homework"] .answer-option:not(.correct):not(.incorrect):not(:disabled):hover {
+  background:var(--lesson-tint);border-color:var(--lesson-accent);
+}
+body[data-elementary-page="homework"] .audio-button,
+body[data-elementary-page="homework"] .word-button {
+  background:var(--lesson-tint);border-color:var(--lesson-border);color:var(--lesson-strong);
+}
+body[data-elementary-page="homework"] .reading-article-toggle {
+  background:#fffdf7;border-color:#e3ddca;
+}
+body[data-elementary-page="homework"] .reading-article-toggle summary {color:#115e59}
+body[data-elementary-page="homework"] .reading-article-toggle .reading-passage {
+  background:#fffdf7;color:var(--ink);
+}
+body[data-elementary-page="homework"] .matching-select {border-color:var(--lesson-border)}
+body[data-elementary-page="homework"] #material-content th {
+  background:var(--lesson-tint);color:var(--lesson-strong);
+}

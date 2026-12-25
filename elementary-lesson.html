@@ -53,9 +53,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .site-footer{text-align:center;color:#64748b;font-size:13px;padding:24px}
 @media(max-width:600px){.site-header{padding:12px 16px}.site-header .logo{font-size:19px}.logo img{width:32px;height:32px}.back-link{font-size:12px}.lesson-container{padding:16px 12px 32px}.lesson-header{padding:24px;border-radius:18px}.lesson-card{border-radius:18px}.quiz-actions>* ,.result-actions>*{flex:1 1 100%}#start-practice{width:100%}}
 @media(prefers-reduced-motion:reduce){.progress-bar{transition:none}}
-</style>
+
+.reading-article-toggle{margin:12px 0;border:1px solid #ddd9f6;border-radius:12px;background:#fbfaff;overflow:hidden}
+.reading-article-toggle summary{cursor:pointer;padding:12px 16px;color:#4338ca;font-weight:650}
+.reading-article-toggle .reading-passage{margin:0;border:0;border-radius:0;padding:16px;background:#f7f6fc;line-height:1.65}
+.matching-grid{display:grid;gap:10px}
+.matching-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:12px;align-items:center;padding:12px;border:1px solid #e2def3;border-radius:12px;background:#faf9ff}
+.matching-row span{font-weight:650}
+.matching-select{width:100%;font:inherit;color:#292449;background:#fff;padding:10px 12px;border-radius:8px;border:1px solid #c9c4e7}
+.matching-select:focus-visible{outline:2px solid #5143ce}
+.matching-status{color:#625c7f;font-size:14px}
+@media(max-width:540px){.matching-row{grid-template-columns:1fr;gap:6px}}
+</style><link rel="stylesheet" href="elementary-theme-v1.css">
 </head>
-<body>
+<body data-elementary-page="homework" data-lesson-theme="a">
+<script>
+(() => {
+ const id = new URLSearchParams(location.search).get("id");
+ document.body.dataset.lessonTheme = id === "elementary-unit01-homework02" ? "b" :
+   id === "elementary-unit01-homework03" ? "c" : "a";
+})();
+</script>
 <header class="site-header"><div class="navigation">
 <a class="logo" href="index.html"><img src="assets/logo.svg" alt="">FluentSteps</a>
 <a class="back-link" id="back-link" href="elementary.html">← Back to Unit</a>
@@ -99,7 +117,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <footer class="site-footer">© 2026 FluentSteps | Small steps. Big progress.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="supabase-client.js" defer></script>
-<script src="elementary-lessons-v2.js" defer></script>
-<script src="elementary-engine-v2.js" defer></script>
+<script src="elementary-lessons-v3.js" defer></script>
+<script src="elementary-engine-v3.js" defer></script>
 </body>
 </html>
